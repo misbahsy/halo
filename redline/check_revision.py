@@ -12,6 +12,7 @@ from audit import spans
 from lessons import PRESS, curated
 from pairs import read_rows
 from reader import read
+from recast import WRITE
 
 
 def verify(folder, run):
@@ -40,7 +41,14 @@ def verify(folder, run):
         ref = source[key]
         date = datetime.fromisoformat(row["snapshot"])
         user, answer = row["messages"]
-        terms = spans(answer["content"]) | spans(user["content"].removeprefix(PRESS).split("\n\n", 1)[-1])
+        body = user["content"].removeprefix(PRESS)
+        if row["mode"] == "notes":
+            if not body.startswith(WRITE):
+                raise ValueError("Unrecognized notes template")
+            body = body.removeprefix(WRITE)
+        else:
+            body = body.split("\n\n", 1)[-1]
+        terms = spans(answer["content"]) | spans(body)
         if key in used or terms & (seen | docs):
             raise ValueError(f"Overlapping document {key}")
         if not (

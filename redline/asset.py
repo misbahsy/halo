@@ -38,15 +38,14 @@ def prepare(folder):
     task = {"prompts": [TASK + s for s in docs[0]], "params": {"max_tokens": 160}, "batch": 32}
     (folder / "asset.request.json").write_text(json.dumps(task))
 
+
 def counts(original, answer, references):
     from sacrebleu.tokenizers.tokenizer_13a import Tokenizer13a  # noqa: PLC0415
 
     tokenize = Tokenizer13a()
     tokens = [tokenize(s.lower()).split() for s in [original, answer, *references]]
     for n in range(1, 5):
-        source, output, *refs = [
-            Counter(tuple(line[i : i + n]) for i in range(len(line) - n + 1)) for line in tokens
-        ]
+        source, output, *refs = [Counter(tuple(line[i : i + n]) for i in range(len(line) - n + 1)) for line in tokens]
         expected = sum(refs, Counter())
         add = output.keys() - source.keys()
         want = expected.keys() - source.keys()
@@ -62,12 +61,11 @@ def grade(folder, names):
     source, *refs = read(folder, "asset.sources")
     rows = {}
     result = {}
+    complete = np.ones(len(source), dtype=bool)
     for name in ["copy", *BASES, *names]:
         items = read(folder, "asset." + name) if name != "copy" else [{"text": s, "stop": "stop"} for s in source]
-        stats = [
-            list(counts(s, x["text"], gold))
-            for s, x, *gold in zip(source, items, *refs, strict=True)
-        ]
+        complete &= np.array([x["stop"] == "stop" and bool(x["text"]) for x in items])
+        stats = [list(counts(s, x["text"], gold)) for s, x, *gold in zip(source, items, *refs, strict=True)]
         rows[name] = np.array(stats).reshape(len(items), 4, 3, 3)
         result[name] = {
             "copies": sum(x["text"] == s for s, x in zip(source, items, strict=True)),
@@ -81,6 +79,11 @@ def grade(folder, names):
         correct, predicted, wanted = totals.reshape(-1, 4, 3, 3).transpose(3, 0, 1, 2)
         ops = (200 * correct / np.maximum(predicted + wanted, 1)).mean(axis=1)
         samples[name] = ops.mean(axis=1)
+        if not complete.any():
+            raise ValueError("No common completed sentences")
+        c, y, t = stats[complete].sum(axis=0).transpose(2, 0, 1)
+        result[name]["complete_n"] = int(complete.sum())
+        result[name]["complete_only"] = float((200 * c / np.maximum(1, y + t)).mean())
         result[name].update(zip(["add", "keep", "delete"], ops[0].tolist(), strict=True))
         result[name]["sari"] = float(samples[name][0])
     for name in names:

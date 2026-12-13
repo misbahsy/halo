@@ -122,3 +122,57 @@ python3.12 redline/experiment.py ../redline-data clean04 sft --training clean
 Use DeBERTa-v3-large-mnli-fever-anli-ling-wanli (Moritz Laurer, revision pinned in alignment.py), in both directions, without the instruction. Require both entailment scores to be at least 0.65. A truncated pair cannot qualify. Optionally remove the last sentence of a synthetic rough draft only if this scores better, subject to the same numeric and identifier checks. Apply the manual exclusions and cap each project at 16. Model judgments can miss factual errors. The gate applies only to rough drafts; previously selected notes and proofreading examples are carried over. The resulting 116 examples include 68 reconstructed editing inputs, 42 notes and 6 keep tasks.
 
 Use `uvx --python 3.12 modal run redline/checks.py` for the image checks. It mounts the matching repository sources, tests and documentation on top of the training image for the conventions suite. The training entry points use the Halo version in the pinned image directly.
+
+### Follow-up comparisons: plain language, simplification and writing from notes
+
+Start with the data directory from the preceding experiments on the mini. These are separate follow-ups, after earlier results were visible. Do not use the same directory for a second inference run. All commands below run from the checkout root with uv, Python 3.12 and Modal configured.
+
+```bash
+d=../redline-data
+m() { uvx --python 3.12 modal run "redline/launch.py::$@"; }
+python3.12 redline/asset.py "$d"
+python3.12 redline/length.py "$d"
+python3.12 redline/lessons.py "$d"
+python3.12 redline/check_revision.py "$d" press
+m train --folder "$d/clean" --name align05 --method aligned
+m train --folder "$d/press" --name press06 --method aligned
+m write --folder "$d" --name asset --run base --guide all
+uvx --python 3.12 modal run redline/engine.py::main --folder "$d" --name asset --model cadence,nemo
+m write --folder "$d" --name public,desk,asset --run align05
+m write --folder "$d" --name column,columnwork,columnplain --run base
+m write --folder "$d" --name column,columnwork,columnplain --run press06
+python3.12 redline/trial.py "$d" project pressbase press06
+uv run --no-project --python 3.12 --with numpy==2.2.6 --with sacrebleu==2.5.1 python redline/asset.py "$d" align05 pressbase press06
+```
+
+The ASSET files are pinned for noncommercial evaluation only. Never include them in a training set. The main score counts every output, including unfinished ones; a second column excludes all examples on which any of these systems failed to finish. See PROTOCOL.md for bootstrap details. Neither study measures search visibility. No detector is used for rewards or selection.
+
+The news experiment uses only notes as inputs, always with pre-November-2022 positive targets. Use the pinned 30B Qwen model to compress the material. The earlier input-only pilot with the 4B model led to long continuations and was discarded. Exclude 10 rows with a first-person mismatch found in the 116-row clean dataset, then filter notes again for first-person inflections, numbers, length, code literals and prompt overlap. Notes at evaluation come from Inkling to avoid an extra inference dependency, so this is also a distribution shift.
+
+```bash
+python3.12 redline/news.py "$d" pool
+python3.12 redline/news.py "$d" retry
+uvx --python 3.12 modal run redline/engine.py::main --folder "$d" --name shortnotes --model qwen
+python3.12 redline/news.py "$d" prepare
+python3.12 redline/check_revision.py "$d" news
+m train --folder "$d/news" --name news07 --method aligned
+python3.12 redline/recast.py "$d" prepare
+m write --folder "$d" --name outline --run base
+python3.12 redline/recast.py "$d" write
+for model in base choice03 news07; do
+  m write --folder "$d" --name again --run "$model"
+  python3.12 redline/recast.py "$d" assess "$model"
+done
+```
+
+The first pass records the author’s perspective, quantities, conditions and examples. The second sees only the resulting notes, except when the first fails to stop, is empty, or drops a checked literal. The fallback then uses the original draft. A generated note is not ground truth. The first pass can still introduce, omit or reassign a fact. The demo prompt at the end of the list is not scored. Run `python3.12 redline/ballots.py "$d" choice03 ballot1.json ballot2.json` to count ballots from the same panel. Use at most one per independent reader, preserving the original anonymized answers; the tool cannot identify a second vote from the same person. Partial ballots count only answered cards.
+
+### Using the editor
+
+Run from the private checkout with a short text file (at most 250 words). `--run` names the run on the private Modal volume. Provide a new destination path. Try `edit`, `draft`, `proof`, `brief`, `press`, `recast` or `tight`. In tight mode the target word count is a request, not a hard limit. Check numbers, units and conditions in the result.
+
+```bash
+uvx --python 3.12 modal run redline/launch.py::edit --source ../draft.txt --dest ../edited.txt --mode tight --run choice03
+```
+
+Use `python3.12 redline/tight.py "$d"` to create the six developer examples. Run the same three generation calls as for ASSET above with the name tight (choice03 instead of align05). These are examples, not scores. The model sees the same product-specific instruction augmented with a budget of 48% of the input length, minimum 24 words. Run `python3.12 redline/trial.py "$d" judge align05 pressbase press06 againbase againchoice03` for the follow-up comparisons. This command combines the requests so each grader only loads once.

@@ -3,6 +3,7 @@
 import pytest
 from desk import check
 from reader import verdict
+from recast import from_notes
 
 pytestmark = pytest.mark.cpu
 
@@ -20,3 +21,12 @@ def test_answer_with_wrong_number_or_missing_identifier_cannot_pass():
     assert check(task, "Set --after to 30 and --before to 60.")
     assert not check(task, "Set --after to 30 and --before to 90.")
     assert not check(task, "Set --after to 30 and finish before 60.")
+
+
+def test_reconstruction_cannot_silently_drop_a_technical_exception():
+    draft = "You can use --wait 30 to wait 30 seconds. With --wait 0 the timer is disabled."
+    incomplete = {"stop": "stop", "text": "--wait 30: 30 seconds"}
+    assert from_notes(draft, incomplete).endswith(draft)
+    full = {"stop": "stop", "text": "--wait 30: 30 seconds; --wait 0 disables timer"}
+    assert from_notes(draft, full).endswith(full["text"])
+    assert from_notes(draft, {**full, "stop": "length"}).endswith(draft)

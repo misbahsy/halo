@@ -270,11 +270,15 @@ def edit(source: str, dest: str, run: str, mode: str = "edit"):
         prompt = from_notes(original, note)
         if prompt.endswith(original):
             logging.warning("Incomplete notes: using the full draft")
+    elif mode == "tight":
+        from tight import prompt as concise  # noqa: PLC0415
+
+        prompt = concise(original)
     elif mode in ("press", "brief"):
         prompt = (PRESS if mode == "press" else PROFILE) + "Edit this for a developer:\n\n" + original
     else:
         prompt = instructions[mode] + "\n\n" + original
-    request = {"prompts": [prompt], "params": {"max_tokens": 512 if mode == "recast" else 600}}
+    request = {"prompts": [prompt], "params": {"max_tokens": {"tight": 180, "recast": 512}.get(mode, 600)}}
     answer = json.loads(generate.remote(json.dumps(request), run))[0]
     if not answer["text"] or answer["stop"] != "stop":
         raise ValueError("Incomplete generation")

@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redline / Field tests</title>
+<style>
+*{box-sizing:border-box}body{max-width:1220px;margin:auto;padding:4vw;color:#1f2d27;background:#f6f4ee;font:16px/1.55 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid;padding-bottom:12px}
+strong{font:bold italic 32px Georgia}small,h3{font:600 13px monospace;color:#98321b;letter-spacing:.05em}
+h1,h2{font:normal clamp(32px,5vw,61px)/1.1 Georgia;letter-spacing:-.035em;margin-bottom:15px}h2{font-size:34px;margin-top:46px}p{max-width:78ch}
+section{display:flex;flex-wrap:wrap;gap:16px}article{flex:1 1 360px;padding:20px;border:1px solid #d7d5cc;background:#fffefa;min-width:0}
+pre{font:18px/1.55 Georgia;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}
+details{border-left:3px solid #ab472b;padding:0 18px;margin:22px 0}details pre{font:16px/1.55 system-ui}summary{cursor:pointer}
+select,button{max-width:100%;padding:10px;border:1px solid #adb3ab;border-radius:4px;background:white;color:inherit;font:bold 14px system-ui;cursor:pointer}
+button{background:#154938;color:white}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+table{border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;width:100%;min-width:495px}
+td,th{border-bottom:1px solid #d5d3c9;padding:8px}th{text-align:right;background:#e9e7df}tr>*:first-child{text-align:left}tr:hover td{background:white}
+div{overflow-x:auto}a{color:#215744}footer{margin-top:3rem;border-top:1px solid;padding-top:1rem}
+</style>
+<header><strong>Redline</strong><small>PRIVATE RESEARCH / 13 DEC 2026</small></header>
+<h1>Which edits hold up?</h1>
+<p>Developer shows six fictional documentation examples. The length goal is approximate. Prose asks each system to humanize a draft. Desk tests editing, writing from notes and leaving finished text alone. Check numbers, conditions and the speaker before you judge the wording.</p>
+<nav><select id="set" aria-label="Study"></select><button id="prev">←</button><select id="item" aria-label="Task"></select><button id="next">→</button></nav>
+<details open><summary>Assignment &amp; source</summary><pre id="draft"></pre><a id="source"></a></details>
+<section>
+<article><select id="a" aria-label="Left model"></select><h3 id="ma"></h3><pre id="ta"></pre></article>
+<article><select id="b" aria-label="Right model"></select><h3 id="mb"></h3><pre id="tb"></pre></article>
+</section>
+<h2>Who preferred what?</h2>
+<p>Gemma 4 and Mistral Small compared answers twice, swapping sides. A grader votes only if both orders agree. These numbers are machine wins / ties / losses, from Redline’s perspective.</p>
+<p><b>The published reader panel often disagreed.</b> Across the 300 existing comparisons, our graders matched the human order 73 times, reversed it 158 times and tied 69 times. These results cannot establish a human preference.</p>
+<div id="votes"></div>
+<p>Where the readers and machines both picked a winner and the word counts differed, the readers chose the longer answer 83 times out of 226. The machines chose it 145 times. Excluding comparisons with Prose narrows that gap to 50 versus 65 out of 114.</p>
+<h2>Social writing</h2>
+<p>71 tweet ideas and 59 short video briefs. Comparisons use the archived replies, not reruns of the original specialists. They had different generation and selection budgets.</p>
+<div id="social"></div>
+<h2>What could readers recover?</h2>
+<p>Desk counts correct literals, numbers and word budgets, plus six exact proofreading cases. The next columns count facts each automated reader could recover in both question orders. This exploratory follow-up can miss errors. On the original drafts Gemma answered 42 of 42, Mistral 40.</p>
+<div id="stats"></div>
+<h2>Plain English</h2>
+<p>ASSET has ten human simplifications for each of 359 sentences. SARI measures how closely a rewrite matches the additions, deletions and retained wording in these references. Higher is better. It does not test whole articles. The last column drops any sentence where any evaluated system failed to finish.</p>
+<div id="asset"></div>
+<footer><b>Reading key.</b> No AI Slop and Stop Slop are two prompt guides used with the same Inkling base. Press uses a new brief with or without an adapter. Two-pass systems make notes with base Inkling, then write from those notes. Follow-up experiments used known public tasks. No rankings here are by new human readers.<p><a href="https://labs.slashy.com/prose-test.json">Slashy Prose data</a> · <a href="https://github.com/facebookresearch/asset">ASSET, Alva-Manchego et al. 2020 (CC BY-NC 4.0)</a>. For private research.</p></footer>
+<script>
+const d=DATA_HERE;
+const el=id=>document.getElementById(id), nameFor=k=>d.labels[k]||k;
+function options(id,choices){const box=el(id);box.replaceChildren();choices.forEach(([k,v])=>box.add(new Option(v,k)))}
+function task(){return d.sets[el('set').value]}
+function choose(){
+ const t=task();options('item',t.prompts.map((x,i)=>[i,(i+1)+' / '+t.prompts.length]));
+ for(const k of ['a','b'])options(k,Object.keys(t.systems).map(x=>[x,nameFor(x)]));
+ el('a').value='choice03';el('b').value=el('set').value==='Developer'?'base':'cadence';show()
+}
+function show(){
+ const i=Number(el('item').value),t=task(),q=t.prompts[i];
+ el('draft').textContent=q.draft;el('source').textContent='';el('source').removeAttribute('href');
+ if(q.source){el('source').textContent=q.source.author+' · '+q.source.license;if(q.source.url.startsWith("https://"))el('source').href=q.source.url}
+ for(const side of ['a','b']){
+   const r=t.systems[el(side).value][i];
+   el('m'+side).textContent=r.text.trim().split(/\s+/).length+' WORDS · '+r.stop.toUpperCase();
+   el('t'+side).textContent=r.text
+ }
+}
+options('set',Object.keys(d.sets).map(x=>[x,x]));el('set').onchange=choose;
+for(const k of ['item','a','b'])el(k).onchange=show;
+function move(n){let s=el('item');s.selectedIndex=(s.selectedIndex+n+s.length)%s.length;show()}
+el('prev').onclick=()=>move(-1);el('next').onclick=()=>move(1);choose();
+function table(id,head,rows){
+ const t=document.createElement('table');el(id).append(t);
+ for(const [j,r] of [head,...rows].entries()){
+  const tr=t.insertRow();for(const v of r){const cell=document.createElement(j?'td':'th');cell.textContent=v??'—';tr.append(cell)}
+ }
+}
+for(const id of ['votes','social']){
+ const data=d[id],models=Object.keys(data),rivals=Object.keys(data[models[0]]);
+ table(id,['Opponent',...models.map(nameFor)],rivals.map(k=>[nameFor(k),...models.map(m=>{
+  const s=data[m][k];return s?[s.wins,s.ties,s.losses].join(' / '):'—'
+ })]))
+}
+table('stats',['System','Desk /20','Gemma /42','Mistral /42'],Object.entries(d.stats).map(([k,v])=>[nameFor(k),...v]));
+table('asset',['System','SARI','Copies','Incomplete','Complete only · n='+(d.asset.base?.complete_n??0)],Object.entries(d.asset).map(([k,v])=>[nameFor(k),v.sari.toFixed(2),v.copies,v.incomplete,v.complete_only.toFixed(2)]))
+</script></html>
