@@ -54,3 +54,57 @@ Both experiments start with unmodified Inkling. For 48 or fewer rows use one ins
 Run `uvx --python 3.12 modal run redline/launch.py::skills --folder ../redline-data`. The launcher reads [Peter Yang's No AI Slop](https://github.com/petergyang/no-ai-slop/tree/000650b156983f5159695b441477f4e63b25dc85) and [Hardik Pandya's Stop Slop](https://github.com/hardikpandya/stop-slop/tree/8da1f030185bdfe8471220585162991eaeb970e9), including their linked editorial reference files, from fixed revisions. Each set of instructions precedes the same six tasks in a user message to base Inkling. Request final copy only, overriding any requested change summary. The prompt text is evaluation context, never a training target.
 
 All five variants use greedy decoding with a 160-token limit and no reranking. The two guides use longer input contexts. This tests single-pass use as writing prompts, not a multi-step agent with tools. These examples are exploratory, not the competition score; do not optimize on them and then call them a fresh test.
+
+## Third experiment: revise an imperfect draft
+
+Use the same data directory as the earlier two builds and the frozen input files when repeating the measurements. Stack Exchange votes and live query results can change. The engine uses vLLM 0.35.0 for other models; Inkling uses Transformers on the Halo 1.3.0 image. See [PROTOCOL.md](PROTOCOL.md) for the fixed grading plan. The public comparisons are for research; never redistribute a checkpoint supplied by another author as our own.
+
+```bash
+python3.12 redline/archive.py ../redline-data
+python3.12 redline/arena.py ../redline-data
+python3.12 redline/social.py ../redline-data
+python3.12 redline/desk.py ../redline-data
+python3.12 redline/revision.py ../redline-data build
+uvx --python 3.12 modal run redline/engine.py::main --folder ../redline-data --name reverse --model qwen
+python3.12 redline/revision.py ../redline-data prepare
+python3.12 redline/revision.py ../redline-data retry
+uvx --python 3.12 modal run redline/engine.py::main --folder ../redline-data --name retry --model small
+python3.12 redline/revision.py ../redline-data prepare second
+python3.12 redline/sieve.py ../redline-data
+uvx --python 3.12 modal run redline/engine.py::batch --folder ../redline-data --pairs regate:review,sieve:qwen
+python3.12 redline/revision.py ../redline-data pack review final
+python3.12 redline/check_revision.py ../redline-data round3
+```
+
+The two generators are Qwen3-30B-A3B-Instruct-2507 and Qwen3-4B-Instruct-2507; the latter retries candidates whose first inputs failed mechanical checks. Preserve the dated target. Qwen3-14B grades pairs without publisher labels. Require a standalone A on the first line; an explanation after that line isn't a new grade. A stricter Qwen3-30B pass asks two binary questions about the original's independence and the fidelity of the proposed edit. Related models can share errors. A separate short list in sieve.py covers historical revision IDs following inspection; a small number of previously curated drafting and proofreading examples are reserved first. The cap counts projects and communities, not individual authors. The split for development loss is not a representative sample of independent sources.
+
+References include high-scoring pre-November 2022 Stack Exchange answers from communities distinct from the public prose test, and [IteraTeR](https://arxiv.org/abs/2203.03802) by Du et al., October 24, 2022 snapshot. The Stack Exchange API reports the last edit timestamp, not a cryptographic history. Formatting and markup were normalized. Retain author, link, license version and modifications for each answer. IteraTeR's card marks the dataset Apache-2.0; original source terms can differ. The card alone does not establish permission to republish every embedded passage. No benchmark answer is a training target.
+
+### Build the comparison files before launching a candidate
+
+```bash
+uvx --python 3.12 modal run redline/launch.py::write --folder ../redline-data --name public --guide all
+uvx --python 3.12 modal run redline/launch.py::write --folder ../redline-data --name desk --guide all
+uvx --python 3.12 modal run redline/engine.py::main --folder ../redline-data --name public,desk --model cadence,nemo
+python3.12 redline/reader.py ../redline-data match public calibration
+uvx --python 3.12 modal run redline/engine.py::main --folder ../redline-data --name public-calibration --model gemma,mistral
+python3.12 redline/reader.py ../redline-data score public calibration
+python3.12 redline/questions.py ../redline-data create controls base baseno-ai-slop basestop-slop cadence nemo
+uvx --python 3.12 modal run redline/engine.py::main --folder ../redline-data --name controls --model gemma,mistral
+python3.12 redline/questions.py ../redline-data score controls gemma mistral
+```
+
+The Prose test comes from [Slashy](https://labs.slashy.com/prose), the Cadence comparison uses [Abhishek Eswaran's Cadence-9B](https://huggingface.co/abhisheke203/cadence-9b) (CC BY-NC 4.0), and the social assignments use released outputs from [Posel](https://huggingface.co/datasets/poseljacob/tweet-human-vs-ai-v5) and [swunicorn](https://huggingface.co/datasets/swunicorn/ugc-script-arena-v1). Model revisions are pinned in engine.py, pilot.py and launch.py. The comprehension probe (added after inspecting the baselines) asks each fact twice with reversed options plus an unknown option. Both orders have to be correct. Recovery is a separate exploratory metric based on word bigram set F1 against the original Stack Exchange answer. Reproducing the human's exact phrasing isn't necessary for a good rewrite. The two model graders disagreed with the original panel more often than they agreed in calibration. Do not treat their results as human scores.
+
+### Train, compare and use the result privately
+
+```bash
+python3.12 redline/experiment.py ../redline-data voice03 sft
+python3.12 redline/experiment.py ../redline-data choice03 smpo
+python3.12 redline/release.py ../redline-data/exports voice03
+uvx --python 3.12 modal run redline/launch.py::edit --run voice03 --mode edit --source ../draft.txt --dest ../revised.txt
+```
+
+Use unique names for a new run. The two training commands also schedule generation and scoring. Use `--phase generate`, `--phase judge`, or `--phase score` to resume at a later stage. Existing outputs aren't overwritten by generation. A private adapter is loaded on top of the pinned Inkling model; this is not a standalone model download. The writing modes are edit, draft, and proof (one short passage at a time). The reader panel in the data directory is a private review tool, not a collection of human votes.
+
+SMPO here trains from the same original model, using the editing subset only. A chosen answer is an archived passage and the rejected answer simply repeats the imperfect draft. The chosen SFT ratio is 1; this keeps cross-entropy on the chosen side, plus a scheduled pairwise loss. SMPO and SFT use different subsets, learning rates and epochs, so this comparison doesn't isolate the causal effect of the preference loss.

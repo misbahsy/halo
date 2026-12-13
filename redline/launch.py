@@ -242,3 +242,25 @@ def write(folder: str, name: str, run: str = "base", guide: str = ""):
             errors.append(exc)
     if errors:
         raise ExceptionGroup("Writer job failures", errors)
+
+
+@app.local_entrypoint()
+def edit(source: str, dest: str, run: str, mode: str = "edit"):
+    """Write a separate file. Only the named input text goes to the inference container."""
+    instructions = {
+        "edit": "Rewrite this in plain English. Keep the facts and the author's voice. Return only the revision.",
+        "draft": "Write a clear standalone paragraph from these notes. Use only the facts supplied. Return only the paragraph.",
+        "proof": "Proofread only. If it is already clear, return the original exactly. No commentary.",
+    }
+    original = Path(source).read_text()
+    output = Path(dest)
+    if output.exists():
+        raise FileExistsError(output)
+    if not original.strip() or len(original.split()) > 250:
+        raise ValueError("Supply a nonempty passage of at most 250 words")
+    request = {"prompts": [instructions[mode] + "\n\n" + original], "params": {"max_tokens": 600}}
+    answer = json.loads(generate.remote(json.dumps(request), run))[0]
+    if not answer["text"] or answer["stop"] != "stop":
+        raise ValueError("Incomplete generation")
+    with output.open("x") as out:
+        out.write(answer["text"] + "\n")

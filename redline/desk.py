@@ -129,7 +129,7 @@ def check(case, text):
     )
 
 
-def main(path, systems):
+def main(path, systems, dest="desk.report.json"):
     spec = {"prompts": list(map(assignment, CASES)), "params": {"max_tokens": 148}, "batch": 20}
     if not systems:
         (path / "desk.request.json").write_text(json.dumps(spec))
@@ -148,7 +148,7 @@ def main(path, systems):
             "failures": [i for i, v in enumerate(checks) if not v],
         }
     logging.info("%s", json.dumps(report))
-    (path / "desk.report.json").write_text(json.dumps(report, indent=2))
+    (path / dest).write_text(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":

@@ -128,9 +128,29 @@ def human():
         }
 
 
-def prepare(folder):
+def retry(folder):
+    done = {r["id"] for r in json.loads((folder / "pending.json").read_text())}
+    candidates = [r for r in json.loads((folder / "candidates.json").read_text()) if r["id"] not in done]
+    prompts = []
+    for row in candidates:
+        size = len(row["target"].split())
+        prompts.append(
+            f"Paraphrase the following text as a slightly more formal, polished assistant response in "
+            f"{round(size * 1.15)} to {round(size * 1.35)} words. "
+            "Use the same number of sentences. Keep all details including personal perspective, conditions, numbers, "
+            "names and code. No new advice, headings, introduction or conclusion. Return the paraphrase only.\n\n"
+            + row["target"]
+        )
+    request(folder, "retry", prompts, 300)
+    (folder / "second.json").write_text(json.dumps(candidates))
+
+
+def prepare(folder, variant="first"):
+    retrying = variant == "second"
     candidates = json.loads((folder / "candidates.json").read_text())
-    drafts = json.loads((folder / "reverse.qwen.json").read_text())
+    if retrying:
+        candidates = json.loads((folder / "second.json").read_text())
+    drafts = json.loads((folder / ("retry.small.json" if retrying else "reverse.qwen.json")).read_text())
     rows = []
     stats = Counter()
     for row, out in zip(candidates, drafts, strict=True):
@@ -149,15 +169,28 @@ def prepare(folder):
             continue
         rows.append({**row, "rough": a})
     stats["synthetic"] = len(rows)
-    rows.extend(human())
-    (folder / "pending.json").write_text(json.dumps(rows))
+    if retrying:
+        rows.extend(json.loads((folder / "pending.json").read_text()))
+    else:
+        rows.extend(human())
+    (folder / ("combined.json" if retrying else "pending.json")).write_text(json.dumps(rows))
     logging.info("Precheck: %s, total %d", stats, len(rows))
-    request(folder, "gate", [REVIEW % (r["rough"], r["target"]) for r in rows], 6)
+    request(folder, "regate" if retrying else "gate", [REVIEW % (r["rough"], r["target"]) for r in rows], 6)
 
 
-def pack(folder, reviewer):
-    rows = json.loads((folder / "pending.json").read_text())
-    labels = json.loads((folder / f"gate.{reviewer}.json").read_text())
+def screened(folder):
+    ids = json.loads((folder / "sieve.ids.json").read_text())
+    verdicts = json.loads((folder / "sieve.qwen.json").read_text())
+    yes = [bool(re.match(r"^YES\b", v["text"].strip(), re.I)) for v in verdicts]
+    return {key for key, a, b in zip(ids, yes[::2], yes[1::2], strict=True) if a and b}
+
+
+def pack(folder, reviewer, variant="first"):
+    retrying = variant in ("second", "final")
+    allowed = screened(folder) if variant == "final" else None
+    gate = "regate" if retrying else "gate"
+    rows = json.loads((folder / ("combined.json" if retrying else "pending.json")).read_text())
+    labels = json.loads((folder / f"{gate}.{reviewer}.json").read_text())
     logging.info("Gate %s", Counter(x["text"][:12] for x in labels))
     archive = json.loads((folder / "prose-test.json").read_text())["items"]
     reserved = set()
@@ -178,7 +211,7 @@ def pack(folder, reviewer):
         bucket = row["project"]
         doc = row.get("document", row["source"])
         terms = spans(text) | spans(prompt.split("\n\n", 1)[-1])
-        if key in keys or terms & (reserved | seen) or count[bucket] >= 50 or count[doc] >= 3:
+        if key in keys or terms & (reserved | seen) or count[bucket] >= (18 if allowed is not None else 50) or count[doc] >= 3:
             return
         if row["snapshot"] >= "2022-11-01" or hashlib.sha256(text.encode()).hexdigest() != key:
             raise ValueError("Target audit failed")
@@ -193,14 +226,26 @@ def pack(folder, reviewer):
             }
         )
 
+    if allowed is not None:
+        for r in read_rows(folder / "editorial" / "selected.jsonl"):
+            if r["mode"] in {"keep", "draft"}:
+                add(r, r["mode"], r["messages"][0]["content"])
+        for r in read_rows(folder / "selected.jsonl"):
+            if r["mode"] == "draft" and r["id"] in allowed and len(selected)<48:
+                add(r, "draft", r["messages"][0]["content"])
+    before = len(selected)
     for row, verdict in zip(rows, labels, strict=True):
-        if verdict["text"].strip() != "A":
+        if allowed is not None and row["id"] not in allowed:
+            continue
+        if verdict["text"].strip().partition("\n")[0].strip() != "A":
             continue
         instruction = INSTRUCTIONS[int(row["id"][6:12], 16) % len(INSTRUCTIONS)]
         add(row, "human-edit" if row["project"] == "IteraTeR" else "edit", instruction + "\n\n" + row["rough"])
-    edits = len(selected)
+    edits = len(selected) - before
     for row in read_rows(folder / "selected.jsonl"):
-        if row["mode"] == "draft" and len(selected) < edits * 1.22:
+        if allowed is not None and row["id"] not in allowed:
+            continue
+        if row["mode"] == "draft" and len(selected) < edits * 1.18:
             add(row, "draft", row["messages"][0]["content"])
     for row in read_rows(folder / "editorial" / "selected.jsonl"):
         if row["mode"] == "keep":
@@ -208,7 +253,7 @@ def pack(folder, reviewer):
     if edits < 85:
         raise ValueError(f"Only {edits} edits passed")
     selected.sort(key=lambda x: hashlib.sha256(x["id"].encode()).hexdigest())
-    out = folder / "revision"
+    out = folder / {"final": "round3", "second": "ungated", "first": "revision"}[variant]
     out.mkdir(exist_ok=True)
     dest = out / "selected.jsonl"
     dest.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in selected))
@@ -223,4 +268,4 @@ def pack(folder, reviewer):
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
     stage = sys.argv[2]
-    {"build": build, "prepare": prepare, "pack": pack}[stage](Path(sys.argv[1]), *sys.argv[3:])
+    {"retry": retry, "build": build, "prepare": prepare, "pack": pack}[stage](Path(sys.argv[1]), *sys.argv[3:])

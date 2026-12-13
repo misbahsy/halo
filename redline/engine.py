@@ -10,6 +10,7 @@ app = modal.App("redline-readers")
 cache = modal.Volume.from_name("halo-redline-cache", version=2)
 image = modal.Image.debian_slim(python_version="3.12").uv_pip_install("vllm==0.35.0")
 MODELS = {
+    "small": ("Qwen/Qwen3-4B-Instruct-2507", "cdbee75f17c01a7cc42f958dc650907174af0554"),
     "review": ("Qwen/Qwen3-14B", "40c069824f4251a91eefaf281ebe4c544efd3e18"),
     "mistral": ("mistralai/Mistral-Small-3.2-24B-Instruct-2506", "95a6d26c4bfb886c58daf9d3f7332c857cb27b43"),
     "cadence": ("abhisheke203/cadence-9b", "ae26f5b376361174b9a7d4cf7594e99c660a0f85"),
