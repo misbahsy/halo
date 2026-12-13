@@ -23,6 +23,7 @@ def train(source: Path, output: Path, method: str = "sft"):
     model = prepare()
     tokenizer = AutoTokenizer.from_pretrained(model)
     config = yaml.safe_load(RECIPE.read_text())
+    aligned = method == "aligned"
     rows = []
     for line in source.read_text().splitlines():
         row = json.loads(line)
@@ -31,7 +32,7 @@ def train(source: Path, output: Path, method: str = "sft"):
             raise ValueError("Out of window or evaluation document")
         if hashlib.sha256(messages[-1]["content"].encode()).hexdigest() != row["id"]:
             raise ValueError("Target changed")
-        text = tokenizer.apply_chat_template(messages, tokenize=False)
+        text = tokenizer.apply_chat_template(messages, tokenize=False, reasoning_effort="none" if aligned else None)
         if text.count(config["assistant_message_template"]) != 1 or len(tokenizer.encode(text)) > 1024:
             raise ValueError(f"Check training row {row['id']}")
         if method == "smpo":
@@ -47,7 +48,10 @@ def train(source: Path, output: Path, method: str = "sft"):
             }
             rows.append(json.dumps(pair))
         else:
-            rows.append(json.dumps({"messages": messages}))
+            item = {"messages": messages}
+            if aligned:
+                item["effort"] = "none"
+            rows.append(json.dumps(item))
     output.mkdir(parents=True)
     path = output / "train.jsonl"
     path.write_text("\n".join(rows) + "\n")
@@ -69,6 +73,8 @@ def train(source: Path, output: Path, method: str = "sft"):
         save_only_model=True,
         output_dir=str((output / "adapter").resolve()),
     )
+    if aligned:
+        config.update(reasoning_effort_field="effort")
     script = "scripts/training/sft.py"
     if method == "smpo":
         script = "scripts/training/preference/smpo.py"

@@ -31,7 +31,7 @@ def draft(request, run):
         texts = []
         for prompt in request["prompts"][start : start + size]:
             text = tok.apply_chat_template(
-                [{"role": "user", "content": prompt}], tokenize=False, reasoning_effort="none"
+                [{"role": "user", "content": prompt}], tokenize=False, reasoning_effort=request.get("effort", "none")
             )
             texts.append(text + "<|message_model|><|content_text|>")
         batch = tok(
