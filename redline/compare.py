@@ -35,7 +35,7 @@ CASES = [
 ]
 
 
-def compare(holdout, adapter):
+def compare(holdout, adapter, guides):
     source = {r["id"][:8]: r["target"] for r in holdout}
     model_path = prepare()
     tokenizer = AutoTokenizer.from_pretrained(model_path, padding_side="left")
@@ -48,18 +48,25 @@ def compare(holdout, adapter):
         .eval()
     )
     records = []
-    prompts = []
     for mode, key, instruction in CASES:
         prompt = instruction + ("\n\n" + source[key] if mode == "edit" else "")
-        messages = [{"role": "user", "content": prompt}]
-        text = tokenizer.apply_chat_template(messages, tokenize=False, reasoning_effort="none")
-        prompts.append(text + "<|message_model|><|content_text|>")
         records.append({"case": key, "mode": mode, "prompt": prompt})
-    batch = tokenizer(
-        prompts, return_tensors="pt", padding=True, add_special_tokens=False, return_token_type_ids=False
-    ).to("cuda")
-    width = batch.input_ids.shape[1]
-    for name in ["base", "redline"]:
+    for name, guide in (guides or {"base": "", "redline": ""}).items():
+        prompts = []
+        for row in records:
+            content = row["prompt"]
+            if guide:
+                content = (
+                    guide + "\n\n## Current task\nUse the guidance above. Return only the finished text, "
+                    "without notes, self-evaluation, or a change summary.\n\n" + content
+                )
+            messages = [{"role": "user", "content": content}]
+            text = tokenizer.apply_chat_template(messages, tokenize=False, reasoning_effort="none")
+            prompts.append(text + "<|message_model|><|content_text|>")
+        batch = tokenizer(
+            prompts, return_tensors="pt", padding=True, add_special_tokens=False, return_token_type_ids=False
+        ).to("cuda")
+        width = batch.input_ids.shape[1]
         if name == "redline":
             model = PeftModel.from_pretrained(model, adapter).eval()
         with torch.inference_mode():
@@ -80,8 +87,11 @@ def compare(holdout, adapter):
 
 
 if __name__ == "__main__":
-    candidates = list(Path(sys.argv[1]).rglob("adapter_model.safetensors"))
-    checkpoints = [p for p in candidates if p.parent.name.startswith("checkpoint-")]
-    final = max(checkpoints, key=lambda p: int(p.parent.name.split("-")[-1])) if checkpoints else candidates[0]
-    samples = compare(json.loads(Path(sys.argv[2]).read_text()), final.parent)
+    data = json.loads(Path(sys.argv[2]).read_text())
+    guides = data.get("guides", {})
+    adapter = None
+    if not guides:
+        checkpoints = Path(sys.argv[1]).glob("checkpoint-*/adapter_model.safetensors")
+        adapter = max(checkpoints, key=lambda p: int(p.parent.name.split("-")[-1])).parent
+    samples = compare(data["holdout"], adapter, guides)
     Path(sys.argv[3]).write_text(json.dumps(samples, indent=2, ensure_ascii=False))

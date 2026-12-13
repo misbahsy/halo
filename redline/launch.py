@@ -3,6 +3,7 @@
 import json
 import subprocess
 import sys
+import urllib.request
 from pathlib import Path
 
 import modal
@@ -147,4 +148,38 @@ def sample(name: str, heldout: str) -> str:
 def compare(folder: str, name: str):
     path = Path(folder)
     rows = list(map(json.loads, (path / "holdout.jsonl").read_text().splitlines()))
-    (path / f"examples-{name}.json").write_text(sample.remote(name, json.dumps(rows)))
+    (path / f"examples-{name}.json").write_text(sample.remote(name, json.dumps({"holdout": rows})))
+
+
+GUIDES = [
+    [
+        "petergyang/no-ai-slop",
+        "000650b156983f5159695b441477f4e63b25dc85",
+        "skills/no-ai-slop/SKILL.md",
+        "skills/no-ai-slop/eval.md",
+    ],
+    [
+        "hardikpandya/stop-slop",
+        "8da1f030185bdfe8471220585162991eaeb970e9",
+        "SKILL.md",
+        "references/phrases.md",
+        "references/structures.md",
+        "references/examples.md",
+    ],
+]
+
+
+@app.local_entrypoint()
+def skills(folder: str):
+    path = Path(folder)
+    rows = list(map(json.loads, (path / "holdout.jsonl").read_text().splitlines()))
+    guides = {}
+    for repo, revision, *files in GUIDES:
+        content = []
+        for file in files:
+            url = f"https://raw.githubusercontent.com/{repo}/{revision}/{file}"
+            with urllib.request.urlopen(url, timeout=20) as stream:
+                content.append(stream.read().decode("utf-8"))
+        guides[repo.split("/")[-1]] = "\n\n".join(content)
+    payload = json.dumps({"holdout": rows, "guides": guides})
+    (path / "examples-skills.json").write_text(sample.remote("skills", payload))
