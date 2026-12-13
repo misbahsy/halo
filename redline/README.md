@@ -32,3 +32,19 @@ Qwen3-4B-Instruct-2507 creates notes or weaker drafts. Qwen3-14B screens pairs w
 - CC BY 4.0: [OpenStax Astronomy 2e](https://openstax.org/details/books/astronomy-2e), [OpenStax Psychology 2e](https://openstax.org/details/books/psychology-2e), and content based on [Open Source Guides](https://github.com/github/opensource.guide) by its authors. Excerpts reformatted; input variants added. [License](https://creativecommons.org/licenses/by/4.0/).
 - CC BY 3.0: [Google Engineering Practices](https://github.com/google/eng-practices), excerpts reformatted with synthetic prompts. [License](https://creativecommons.org/licenses/by/3.0/).
 - CC0: text from 18F articles and content guide, and US plainlanguage.gov guidelines. Images, web design assets and quoted blocks are excluded by design.
+
+## Smaller editorial experiment
+
+After the 344-row build, run:
+
+```bash
+python3.12 redline/editorial.py ../redline-data
+uvx --python 3.12 modal run redline/launch.py::train --folder ../redline-data/editorial --name editorial01
+uvx --python 3.12 modal run redline/launch.py::compare --folder ../redline-data/editorial --name editorial01
+```
+
+The frozen selection in editorial.json uses SHA-256 keys. It requires the original 344-row input. Values are either "draft" (keep Qwen's notes), "keep" (use the archived paragraph as input too) or a new synthetic rough draft written by the coding assistant. The latter paraphrase whole passages, avoiding canned filler insertions. Labels always use the unmodified extracted passage.
+
+This is a judgment sample. Look for self-contained examples with an explanation, concrete consequence, procedure or decision. Exclude references to unseen figures or preceding arguments, inflated language, vague claims and unfaithful notes. We inspected the selected pairs; there was no independent human panel. Use a file at most once, at least eight GitHub owners, and no more than a sixth of the pool per owner. An owner is a proxy for editorial diversity, not an author. The same institution can be represented by multiple owners.
+
+Both experiments start with unmodified Inkling. For 48 or fewer rows use one instead of four microbatches per update so warmup doesn't take most of the run. The sample size, task balance, inputs and effective batch size all change, so differences cannot be attributed to curation alone. Do not compare validation losses between different splits. Preserve the original notices in ../redline-data/licenses.

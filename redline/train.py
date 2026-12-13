@@ -45,7 +45,7 @@ def train(source: Path, output: Path):
         test_size=0.04,
         packing=True,
         max_length=1024,
-        gradient_accumulation_steps=4,
+        gradient_accumulation_steps=1 if len(rows) <= 48 else 4,
         num_train_epochs=2.0,
         learning_rate=0.00008,
         warmup_steps=3,
