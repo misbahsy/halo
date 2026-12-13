@@ -9,7 +9,9 @@ python3.12 redline/shortlist.py ../redline-data
 uvx --python 3.12 modal run redline/launch.py::inputs --folder ../redline-data
 uvx --python 3.12 modal run redline/launch.py::review --folder ../redline-data
 python3.12 redline/pairs.py ../redline-data
+python3.12 redline/audit.py ../redline-data
 uvx --python 3.12 modal run redline/launch.py::train --folder ../redline-data --name first
+uvx --python 3.12 modal run redline/launch.py::compare --folder ../redline-data --name first
 ```
 
 For the two-step smoke test only, run `uvx --python 3.12 modal run redline/launch.py::main`. These artificial CLI fixtures never enter the real dataset. The training launcher reuses only the pretrained model cache. The training job writes the recipe and LoRA checkpoints to the private Volume `halo-redline-cache` under `runs/<name>`. A fresh name is required each time. To retrain with the identical corpus use the frozen selected.jsonl, since regenerated prompts and reviewer decisions can vary. On a clean Halo 1.3.0 Hopper image the single-card entry point is `python redline/train.py /path/to/selected.jsonl /path/to/new-output`; mount writable scratch at /mnt/redline and point HF_HOME to /mnt/redline/hf.
