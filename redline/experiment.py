@@ -26,9 +26,8 @@ def remote(module, entry, *args):
     )
 
 
-def experiment(folder, run, method, phase):
+def experiment(folder, run, method, phase, training):
     folder = folder.resolve()
-    training = "round3"
     verify(folder, training)
     if phase == "train":
         remote("launch", "train", "--folder", folder / training, "--name", run, "--method", method)
@@ -58,7 +57,8 @@ if __name__ == "__main__":
     parser.add_argument("run")
     parser.add_argument("method", choices=("sft", "smpo"))
     parser.add_argument("--phase", choices=("train", "generate", "judge", "score"), default="train")
+    parser.add_argument("--training", choices=("round3", "clean"), default="round3")
     args = parser.parse_args()
     if not args.run.isalnum():
         sys.exit("Use an alphanumeric run name")
-    experiment(args.folder, args.run, args.method, args.phase)
+    experiment(args.folder, args.run, args.method, args.phase, args.training)

@@ -108,3 +108,17 @@ uvx --python 3.12 modal run redline/launch.py::edit --run voice03 --mode edit --
 Use unique names for a new run. The two training commands also schedule generation and scoring. Use `--phase generate`, `--phase judge`, or `--phase score` to resume at a later stage. Existing outputs aren't overwritten by generation. A private adapter is loaded on top of the pinned Inkling model; this is not a standalone model download. The writing modes are edit, draft, and proof (one short passage at a time). The reader panel in the data directory is a private review tool, not a collection of human votes.
 
 SMPO here trains from the same original model, using the editing subset only. A chosen answer is an archived passage and the rejected answer simply repeats the imperfect draft. The chosen SFT ratio is 1; this keeps cross-entropy on the chosen side, plus a scheduled pairwise loss. SMPO and SFT use different subsets, learning rates and epochs, so this comparison doesn't isolate the causal effect of the preference loss.
+
+### Additional cleaned run
+
+After identifying instruction echoes in the reconstructed input, we added an exploratory data ablation. Reproduce only with the frozen third pool (the exclusions use indices checked against its hash):
+
+```bash
+uvx --python 3.12 modal run redline/alignment.py --folder ../redline-data
+python3.12 redline/clean.py ../redline-data
+python3.12 redline/experiment.py ../redline-data clean04 sft --training clean
+```
+
+Use DeBERTa-v3-large-mnli-fever-anli-ling-wanli (Moritz Laurer, revision pinned in alignment.py), in both directions, without the instruction. Require both entailment scores to be at least 0.65. A truncated pair cannot qualify. Optionally remove the last sentence of a synthetic rough draft only if this scores better, subject to the same numeric and identifier checks. Apply the manual exclusions and cap each project at 16. Model judgments can miss factual errors. The gate applies only to rough drafts; previously selected notes and proofreading examples are carried over. The resulting 116 examples include 68 reconstructed editing inputs, 42 notes and 6 keep tasks.
+
+Use `uvx --python 3.12 modal run redline/checks.py` for the image checks. It mounts the matching repository sources, tests and documentation on top of the training image for the conventions suite. The training entry points use the Halo version in the pinned image directly.
