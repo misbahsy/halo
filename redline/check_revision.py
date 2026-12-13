@@ -9,6 +9,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from audit import spans
+from lessons import PRESS, curated
 from pairs import read_rows
 from reader import read
 
@@ -17,6 +18,8 @@ def verify(folder, run):
     pool = read(folder, "candidates")
     pool += read_rows(folder / "selected.jsonl")
     pool += [r for r in read(folder, "pending") if r["project"] == "IteraTeR"]
+    if run == "press":
+        pool += curated(folder / "sources")
     source = {row["id"]: row for row in pool}
     docs = set()
     for task in ("desk", "social", "public"):
@@ -37,7 +40,7 @@ def verify(folder, run):
         ref = source[key]
         date = datetime.fromisoformat(row["snapshot"])
         user, answer = row["messages"]
-        terms = spans(answer["content"]) | spans(user["content"].split("\n\n", 1)[-1])
+        terms = spans(answer["content"]) | spans(user["content"].removeprefix(PRESS).split("\n\n", 1)[-1])
         if key in used or terms & (seen | docs):
             raise ValueError(f"Overlapping document {key}")
         if not (

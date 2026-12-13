@@ -1,7 +1,9 @@
-"""Conventions and Redline scoring checks inside the matching training image."""
+"""Run CPU checks on a local disk snapshot, preserving filenames and symlinks."""
 
+import io
 import subprocess
 import sys
+import tarfile
 from pathlib import Path
 
 import modal
@@ -10,40 +12,34 @@ app = modal.App("halo-redline-checks")
 image = (
     modal.Image.from_registry("public.ecr.aws/whitecircle/halo:hopper-1.3.0")
     .entrypoint([])
-    .env({"PYTHONPATH": "/workspace:/workspace/redline"})
-    .add_local_dir(Path(__file__).parent, remote_path="/workspace/redline", ignore=["__pycache__", "*.pyc"])
+    .env({"PYTHONPATH": "/tmp/halo:/tmp/halo/redline"})
 )
 
 
-for tree in (
-    "halo",
-    "tests",
-    "human-docs",
-    "agent-docs",
-    "examples",
-    "scripts",
-    "skills",
-    "packages",
-    "launcher-configs",
-    ".github",
-):
-    image = image.add_local_dir(
-        Path(__file__).parents[1] / tree, remote_path="/workspace/" + tree, ignore=["__pycache__", "*.pyc"]
-    )
-for file in ("AGENTS.md", "CLAUDE.md", "README.md", "pyproject.toml", "Makefile"):
-    image = image.add_local_file(Path(__file__).parents[1] / file, remote_path="/workspace/" + file)
-
-
-@app.function(image=image, timeout=480, cpu=6, memory=24576, retries=0)
-def verify():
-    subprocess.run(["ruff", "check", "redline"], cwd="/workspace", check=True)
+@app.function(image=image, timeout=1500, cpu=6, memory=24576, retries=0)
+def verify(snapshot: bytes):
+    work = Path("/tmp/halo")
+    work.mkdir()
+    with tarfile.open(fileobj=io.BytesIO(snapshot)) as tar:
+        tar.extractall(work, filter="data")
+    subprocess.run(["git", "init", "-q"], cwd=work, check=True)
+    subprocess.run(["git", "add", "-f", "."], cwd=work, check=True)
+    subprocess.run(["ruff", "check", "redline"], cwd=work, check=True)
     subprocess.run(
-        [sys.executable, "-m", "pytest", "-q", "-m", "cpu", "tests/cpu/conventions", "redline/test_scoring.py"],
-        cwd="/workspace",
+        [sys.executable, "-m", "pytest", "-q", "--tb=short", "-m", "cpu", "tests/cpu/conventions", "redline/test_scoring.py"],
+        cwd=work,
         check=True,
     )
 
 
 @app.local_entrypoint()
 def main():
-    verify.remote()
+    root = Path(__file__).resolve().parents[1]
+    files = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode().split("\0")
+    paths = {root / name for name in files if name}
+    paths.update(p for p in (root / "redline").iterdir() if p.suffix in {".py", ".md", ".html", ".json"})
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz") as tar:
+        for p in sorted(paths):
+            tar.add(p, arcname=str(p.relative_to(root)), recursive=False)
+    verify.remote(buf.getvalue())

@@ -1,6 +1,7 @@
 """Launch the private Inkling pilot from MPL mini with modal run redline/launch.py."""
 
 import json
+import logging
 import subprocess
 import sys
 import urllib.request
@@ -258,9 +259,26 @@ def edit(source: str, dest: str, run: str, mode: str = "edit"):
         raise FileExistsError(output)
     if not original.strip() or len(original.split()) > 250:
         raise ValueError("Supply a nonempty passage of at most 250 words")
-    request = {"prompts": [instructions[mode] + "\n\n" + original], "params": {"max_tokens": 600}}
+    sys.path.insert(0, str(HERE))
+    from editor_profile import PROFILE  # noqa: PLC0415
+    from lessons import PRESS  # noqa: PLC0415
+    from recast import NOTES, anchors, from_notes  # noqa: PLC0415
+
+    if mode == "recast":
+        outline = {"prompts": [NOTES + original], "params": {"max_tokens": 512}}
+        note = json.loads(generate.remote(json.dumps(outline), "base"))[0]
+        prompt = from_notes(original, note)
+        if prompt.endswith(original):
+            logging.warning("Incomplete notes: using the full draft")
+    elif mode in ("press", "brief"):
+        prompt = (PRESS if mode == "press" else PROFILE) + "Edit this for a developer:\n\n" + original
+    else:
+        prompt = instructions[mode] + "\n\n" + original
+    request = {"prompts": [prompt], "params": {"max_tokens": 512 if mode == "recast" else 600}}
     answer = json.loads(generate.remote(json.dumps(request), run))[0]
     if not answer["text"] or answer["stop"] != "stop":
         raise ValueError("Incomplete generation")
+    if anchors(original) - anchors(answer["text"]):
+        logging.warning("Check for omitted numbers, options or code before using the draft.")
     with output.open("x") as out:
         out.write(answer["text"] + "\n")

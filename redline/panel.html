@@ -28,11 +28,15 @@ function shuffle(arr){
 }
 make('h1','Which rewrite would you publish?');
 make('p','Read the assignment, then two anonymous answers. Check the facts before judging the writing. A shorter answer can still be wrong. Pick a tie when neither has a clear edge.');
-make('p','Each round covers all 30 drafts in random order. One answer comes from Redline. The other comes from the same randomly chosen rival throughout the round. You can download a partial ballot at any point.');
-button('Start a blind round',()=>{
- const rival=shuffle(Object.keys(data.cards[0].answers).filter(k=>k!==data.run))[0];
- order=shuffle(data.cards.map((r,i)=>({id:r.id,i,systems:shuffle([data.run,rival]),vote:null,note:''})));view();
-});
+make('p','Every comparison includes Redline. Try ten different rivals, three drafts each, or compare one random rival across all 30. The order changes each time. Names appear at the end. Save a partial ballot before leaving.');
+function start(mixed){
+ const rivals=shuffle(Object.keys(data.cards[0].answers).filter(k=>k!==data.run));
+ const topics=shuffle(data.cards.map((r,i)=>i));
+ order=topics.map((i,j)=>({id:data.cards[i].id,i,systems:shuffle([data.run,rivals[mixed?j%rivals.length:0]]),vote:null,note:''}));view();
+}
+const options=make('nav');
+button('Try all rivals',()=>start(true),options);
+button('One rival in depth',()=>start(false),options);
 function download(){
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([JSON.stringify(order,null,2)],{type:'application/json'}));a.download='reader-ballot.json';a.click()
@@ -42,9 +46,16 @@ function view(){
  if(index===order.length){
   step.textContent='ROUND COMPLETE';make('h1','Your choices');
   const n=order.filter(r=>r.systems[r.vote]===data.run).length,ties=order.filter(r=>r.vote<0).length;
-  const rival=order[0].systems.find(k=>k!==data.run);
-  make('p','Redline ('+data.run+'): '+n+'   /   '+rival+': '+(30-n-ties)+'   /   Ties: '+ties);
-  make('p','One reader, one comparison. Use independent readers to estimate how others would choose.');
+  make('p','Redline ('+data.run+'): '+n+' wins, '+(order.length-n-ties)+' losses, '+ties+' ties.');
+  const grouped={};
+  for(const item of order){
+    const other=item.systems.find(k=>k!==data.run);
+    const row=grouped[other]??=[0,0,0];
+    row[item.vote<0?1:item.systems[item.vote]===data.run?0:2]++;
+  }
+  make('h3','Redline wins / ties / losses');
+  for(const [key,v] of Object.entries(grouped))make('pre',key+'   '+v.join(' / '));
+  make('p','One reader, one round. Use independent readers to estimate how others would choose.');
   button('Download ballot',download);return
  }
  const item=order[index],c=data.cards[item.i];
