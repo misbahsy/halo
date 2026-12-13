@@ -1,5 +1,6 @@
 """Launch the private Inkling pilot from MPL mini with modal run redline/launch.py."""
 
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -53,3 +54,97 @@ def main(cpu_only: bool = False):
     prepare.remote()
     if not cpu_only:
         smoke.remote()
+
+
+@app.function(
+    image=image.add_local_file(HERE / "author.py", "/opt/redline/author.py").add_local_file(
+        HERE / "review.py", "/opt/redline/review.py"
+    ),
+    gpu="H100",
+    cpu=6,
+    memory=49152,
+    timeout=1200,
+    retries=0,
+    max_containers=1,
+)
+def make_inputs(shortlist: str, module: str = "author") -> str:
+    if module not in ("author", "review"):
+        raise ValueError(module)
+    source = Path("/tmp/shortlist.jsonl")
+    source.write_text(shortlist)
+    output = Path("/tmp/prompts.jsonl")
+    subprocess.run([sys.executable, f"/opt/redline/{module}.py", str(source), str(output)], check=True)
+    return output.read_text()
+
+
+@app.local_entrypoint()
+def inputs(folder: str):
+    path = Path(folder)
+    result = make_inputs.remote((path / "review.jsonl").read_text())
+    (path / "prompts.jsonl").write_text(result)
+
+
+@app.function(
+    image=image.add_local_file(HERE / "train.py", "/opt/redline/train.py"),
+    gpu="H200",
+    cpu=8,
+    memory=98304,
+    timeout=1800,
+    max_containers=1,
+    retries=0,
+    volumes={"/mnt/redline": cache},
+)
+def fit(selected: str, name: str):
+    if not name.isalnum():
+        raise ValueError("Use a short alphanumeric run name")
+    source = Path(f"/tmp/{name}.jsonl")
+    source.write_text(selected)
+    output = Path("/mnt/redline/runs") / name
+    subprocess.run([sys.executable, "/opt/redline/train.py", str(source), str(output)], check=True)
+    cache.commit()
+
+
+@app.local_entrypoint()
+def train(folder: str, name: str):
+    fit.remote((Path(folder) / "selected.jsonl").read_text(), name)
+
+
+@app.local_entrypoint()
+def review(folder: str):
+    path = Path(folder)
+    pool = {r["id"]: r for r in map(json.loads, (path / "review.jsonl").read_text().splitlines())}
+    items = [
+        {**p, "target": pool[p["id"]]["target"]}
+        for p in map(json.loads, (path / "prompts.jsonl").read_text().splitlines())
+        if "reject" not in p["input"][:25].lower()
+    ]
+    result = make_inputs.remote(json.dumps(items), "review")
+    (path / "verdicts.json").write_text(result)
+
+
+@app.function(
+    image=image.add_local_file(HERE / "compare.py", "/opt/redline/compare.py"),
+    gpu="H200",
+    cpu=8,
+    memory=98304,
+    timeout=900,
+    max_containers=1,
+    retries=0,
+    volumes={"/mnt/redline": cache},
+)
+def sample(name: str, heldout: str) -> str:
+    if not name.isalnum():
+        raise ValueError("Invalid run name")
+    source = Path("/tmp/heldout.json")
+    source.write_text(heldout)
+    output = Path("/tmp/examples.json")
+    run = Path("/mnt/redline/runs") / name / "adapter"
+    subprocess.run([sys.executable, "/opt/redline/compare.py", str(run), str(source), str(output)], check=True)
+    return output.read_text()
+
+
+@app.local_entrypoint()
+def compare(folder: str, name: str):
+    path = Path(folder)
+    rows = list(map(json.loads, (path / "holdout.jsonl").read_text().splitlines()))
+    (path / f"examples-{name}.json").write_text(sample.remote(name, json.dumps(rows)))

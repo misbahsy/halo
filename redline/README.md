@@ -1,0 +1,32 @@
+# Redline: one-GPU writing experiment
+
+Use Python 3.12 and Git for source preparation. Run from the root of the competition checkout. Use an empty data directory outside it. No login tokens are needed inside Modal: every input model is public and pinned. No code in the source repositories is executed.
+
+```bash
+python3.12 redline/snapshots.py ../redline-data/sources
+python3.12 redline/corpus.py ../redline-data
+python3.12 redline/shortlist.py ../redline-data
+uvx --python 3.12 modal run redline/launch.py::inputs --folder ../redline-data
+uvx --python 3.12 modal run redline/launch.py::review --folder ../redline-data
+python3.12 redline/pairs.py ../redline-data
+uvx --python 3.12 modal run redline/launch.py::train --folder ../redline-data --name first
+```
+
+For the two-step smoke test only, run `uvx --python 3.12 modal run redline/launch.py::main`. These artificial CLI fixtures never enter the real dataset. The training launcher reuses only the pretrained model cache. The training job writes the recipe and LoRA checkpoints to the private Volume `halo-redline-cache` under `runs/<name>`. A fresh name is required each time. To retrain with the identical corpus use the frozen selected.jsonl, since regenerated prompts and reviewer decisions can vary. On a clean Halo 1.3.0 Hopper image the single-card entry point is `python redline/train.py /path/to/selected.jsonl /path/to/new-output`; mount writable scratch at /mnt/redline and point HF_HOME to /mnt/redline/hf.
+
+## Data lineage
+
+The author and committer timestamps of every pinned snapshot must be earlier than 2022-11-01 UTC. The date is the snapshot date, not the first publication date of each paragraph. Markdown and CNXML extraction drops markup and normalizes whitespace. The target's SHA-256 identifies it. Each row keeps its source URL, license, section, and date. Copy the generated licenses directory with any exported corpus.
+
+Deno is reserved for transfer evaluation. Any 12-word span already encountered gives the earlier example priority; Deno is scanned first. The development split used for validation loss is separate from this reserved collection. The overlap check can't rule out paraphrases or prior exposure during pretraining.
+
+## Editorial criteria and limits
+
+Qwen3-4B-Instruct-2507 creates notes or weaker drafts. Qwen3-14B screens pairs without publisher labels. These are related models, so their judgments can share errors. Label A means a strong paragraph and usable input; B means a strong paragraph with a flawed input; C is rejected. We exclude additional passages after spot review. A pairs must pass lexical checks, including matching numbers and preserving inline code. For a subset of B paragraphs we discard the input completely, then use either the original or a deliberately padded version as the editing assignment. The additions are synthetic, and padded examples should be evaluated separately from real editing. The last stage limits any project to at most one sixth of a sufficiently large pool. The pipeline does not infer the provenance of the base model's pretraining data or guarantee every target is error-free.
+
+## Attribution and scope
+
+- MIT: The Rust Programming Language by Steve Klabnik, Carol Nichols and contributors (MIT option), Vue guide, FastAPI, Jekyll, Deno manual. See included notices.
+- CC BY 4.0: [OpenStax Astronomy 2e](https://openstax.org/details/books/astronomy-2e), [OpenStax Psychology 2e](https://openstax.org/details/books/psychology-2e), and content based on [Open Source Guides](https://github.com/github/opensource.guide) by its authors. Excerpts reformatted; input variants added. [License](https://creativecommons.org/licenses/by/4.0/).
+- CC BY 3.0: [Google Engineering Practices](https://github.com/google/eng-practices), excerpts reformatted with synthetic prompts. [License](https://creativecommons.org/licenses/by/3.0/).
+- CC0: text from 18F articles and content guide, and US plainlanguage.gov guidelines. Images, web design assets and quoted blocks are excluded by design.
