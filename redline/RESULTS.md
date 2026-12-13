@@ -57,3 +57,9 @@ The two-pass answers made with base, choice03 and news07 average 175.0, 153.8 an
 | Source unedited |20.73|20.64|
 
 The 95% paired bootstrap interval for align05 minus Stop Slop is [−0.08, +0.99]; for align05 minus Inkling it is [−0.56, −0.01]. The comparison on the subset of completed responses was added after seeing truncations. Cadence had 36 unfinished outputs, press06 two and No AI Slop one.
+
+## Engineering verification
+
+The six exported adapter files were checked against their SHA-256 digests. Ruff passed. Three focused editor/scorer tests passed. We exercised the editor on a new file through the Modal CLI, and checked task navigation, side-by-side output selection, claim rendering and private voting in headless Chrome on the mini. No smoke-test votes are counted as preferences.
+
+The Halo 1.3.0 Hopper image on Modal reported 725 passes, 26 failures, 19 errors and four skips in the conventions/Redline run. Issues included the container's kernel port range and missing /proc/self/clear_refs. A separate ARM Linux CPU environment on the mini reran the eleven affected Halo modules: 197 passed and three failed. We ran those three on untouched base d18283633f241412d888c2d9a3c3858698be38bd with public model configuration access. The two configuration fetches then passed. The gpt_oss case in test_ep_grad_scoring.py::test_routing_pinned_on_its_own_picks_changes_nothing still failed the >0.9999 cosine threshold for model.layers.0.self_attn.k_proj.bias, as it did in the Hopper image. There were no changes under halo/ or tests/. Do not describe the entire suite as green.
