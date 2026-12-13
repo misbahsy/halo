@@ -21,9 +21,10 @@ div{overflow-x:auto}a{color:#215744}footer{margin-top:3rem;border-top:1px solid;
 <nav><select id="set" aria-label="Study"></select><button id="prev">←</button><select id="item" aria-label="Task"></select><button id="next">→</button></nav>
 <details open><summary>Assignment &amp; source</summary><pre id="draft"></pre><a id="source"></a></details>
 <section>
-<article><select id="a" aria-label="Left model"></select><h3 id="ma"></h3><pre id="ta"></pre></article>
-<article><select id="b" aria-label="Right model"></select><h3 id="mb"></h3><pre id="tb"></pre></article>
+<article><select id="a" aria-label="Left model"></select><h3 id="ma"></h3><pre id="ta"></pre><div id="qa"></div></article>
+<article><select id="b" aria-label="Right model"></select><h3 id="mb"></h3><pre id="tb"></pre><div id="qb"></div></article>
 </section>
+<p id="criteria">Sentence review shows the two least supported passages in each direction according to DeBERTa. This is a reading aid, not a verdict. Short sentences, lists and pronouns can confuse it. Available for eight systems in Prose.</p>
 <h2>Who preferred what?</h2>
 <p>Gemma 4 and Mistral Small compared answers twice, swapping sides. A grader votes only if both orders agree. These numbers are machine wins / ties / losses, from Redline’s perspective.</p>
 <p><b>The published reader panel often disagreed.</b> Across the 300 existing comparisons, our graders matched the human order 73 times, reversed it 158 times and tied 69 times. These results cannot establish a human preference.</p>
@@ -56,7 +57,19 @@ function show(){
  for(const side of ['a','b']){
    const r=t.systems[el(side).value][i];
    el('m'+side).textContent=r.text.trim().split(/\s+/).length+' WORDS · '+r.stop.toUpperCase();
-   el('t'+side).textContent=r.text
+   el('t'+side).textContent=r.text;
+   const area=el('q'+side);area.replaceChildren();
+   const prose=el('set').value==='Prose';el('criteria').hidden=!prose;
+   const review=d.review[el(side).value]?.[i];
+   if(!prose||!review)continue;
+   const box=document.createElement('details'),title=document.createElement('summary');
+   title.textContent='Review possible changes';box.append(title);area.append(box);
+   for(const [key,prompt] of [['revision','Does the source support this?'],['source','Did the rewrite keep this?']]){
+    const head=document.createElement('h4');head.textContent=prompt;box.append(head);
+    for(const claim of [...review[key]].sort((u,v)=>u.support-v.support).slice(0,2)){
+      const p=document.createElement('p');p.textContent=claim.text;box.append(p);
+    }
+   }
  }
 }
 options('set',Object.keys(d.sets).map(x=>[x,x]));el('set').onchange=choose;

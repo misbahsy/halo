@@ -66,6 +66,7 @@ def build(folder, models):
         else {}
     )
     payload = {"sets": sets, "labels": labels, "stats": stats, "votes": votes, "social": social, "asset": asset}
+    payload["review"] = read(folder, "claim-audit")
     template = Path(__file__).with_name("book.html").read_text()
     (folder / "redline-results.html").write_text(
         template.replace("DATA_HERE", json.dumps(payload).replace("<", r"\u003c"))

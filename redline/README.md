@@ -114,7 +114,7 @@ SMPO here trains from the same original model, using the editing subset only. A 
 After identifying instruction echoes in the reconstructed input, we added an exploratory data ablation. Reproduce only with the frozen third pool (the exclusions use indices checked against its hash):
 
 ```bash
-uvx --python 3.12 modal run redline/alignment.py --folder ../redline-data
+uvx --python 3.12 modal run redline/alignment.py::main --folder ../redline-data
 python3.12 redline/clean.py ../redline-data
 python3.12 redline/experiment.py ../redline-data clean04 sft --training clean
 ```
@@ -129,7 +129,7 @@ Start with the data directory from the preceding experiments on the mini. These 
 
 ```bash
 d=../redline-data
-m() { uvx --python 3.12 modal run "redline/launch.py::$@"; }
+m() { local entry="$1"; shift; uvx --python 3.12 modal run "redline/launch.py::$entry" "$@"; }
 python3.12 redline/asset.py "$d"
 python3.12 redline/length.py "$d"
 python3.12 redline/lessons.py "$d"
@@ -176,3 +176,20 @@ uvx --python 3.12 modal run redline/launch.py::edit --source ../draft.txt --dest
 ```
 
 Use `python3.12 redline/tight.py "$d"` to create the six developer examples. Run the same three generation calls as for ASSET above with the name tight (choice03 instead of align05). These are examples, not scores. The model sees the same product-specific instruction augmented with a budget of 48% of the input length, minimum 24 words. Run `python3.12 redline/trial.py "$d" judge align05 pressbase press06 againbase againchoice03` for the follow-up comparisons. This command combines the requests so each grader only loads once.
+
+### Inspecting fidelity and comparing runs
+
+All public reruns with an "again" prefix use the two-pass method. The first prompt makes notes with frozen Inkling. The second writes the answer with the indicated weights. This uses more compute than the single-pass rivals. The Press prompt is distinct. Finish with:
+
+```bash
+python3.12 redline/reader.py "$d" match public againnews07
+uvx --python 3.12 modal run redline/engine.py::main --folder "$d" --name public-againnews07 --model gemma,mistral
+python3.12 redline/reader.py "$d" score public againnews07
+python3.12 redline/panel.py "$d" againnews07
+uvx --python 3.12 modal run redline/alignment.py::inspect_edits --folder "$d"
+python3.12 redline/book.py "$d" choice03 clean04 voice03 align05 pressbase press06 againbase againchoice03 againnews07
+```
+
+The private report is one offline HTML file. Select Prose for the 30 rewrites or Developer for the six documentation samples. The sentence inspection compares each source sentence to the entire rewrite and vice versa, within the model’s 512-token limit. For an overlength pair the code returns zero to trigger inspection. The two lowest scores in each direction are shown even if both are high. If the automated reader thinks a sentence is supported, that still does not certify it as true. No scores or drafts were changed by this analysis.
+
+To repeat the original cleanup run, use `alignment.py::main` as the entry point now that this file serves two purposes. See weights.json for the adapter fingerprints. The full-size model and intermediate data remain outside this checkout.

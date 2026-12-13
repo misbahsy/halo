@@ -1,0 +1,80 @@
+[
+  {
+    "run": "voice03",
+    "method": "sft",
+    "base_model": "thinkingmachines/Inkling-2-Mini",
+    "base_revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+    "rank": 16,
+    "size_bytes": 15471984,
+    "sha256": "7bd9b3981e89ff4f19ac6e156f015e533727771842dc08b8ed451803f54aa082",
+    "pool": "round3",
+    "pool_sha256": "7a0b93b7ca943a139b6bdf5561ae284e946ac5b4c07fd1f5bcea2498d7440e4d",
+    "rows_before_split": 174,
+    "seed": 42
+  },
+  {
+    "run": "choice03",
+    "method": "smpo",
+    "base_model": "thinkingmachines/Inkling-2-Mini",
+    "base_revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+    "rank": 16,
+    "size_bytes": 15471984,
+    "sha256": "c029d861042819eaa6601c3ce3fca79680e5f0787aa5716369da25c62eed4260",
+    "pool": "round3",
+    "pool_sha256": "7a0b93b7ca943a139b6bdf5561ae284e946ac5b4c07fd1f5bcea2498d7440e4d",
+    "rows_before_split": 126,
+    "seed": 42
+  },
+  {
+    "run": "clean04",
+    "method": "sft",
+    "base_model": "thinkingmachines/Inkling-2-Mini",
+    "base_revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+    "rank": 16,
+    "size_bytes": 15471984,
+    "sha256": "e0e8d7c6fd78e0a1229870631496e9a6680101e811e976ae025cb198ab340bfd",
+    "pool": "clean",
+    "pool_sha256": "90eff87f8ffbea5547ef87a2e306932087d617b81042151e5047d6ddfea2bf99",
+    "rows_before_split": 116,
+    "seed": 42
+  },
+  {
+    "run": "align05",
+    "method": "aligned",
+    "base_model": "thinkingmachines/Inkling-2-Mini",
+    "base_revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+    "rank": 16,
+    "size_bytes": 15471984,
+    "sha256": "15e886ccc2b828d3cbec97c8ed6295a4d5bdc4167b16a0846ed9afdf9016107e",
+    "pool": "clean",
+    "pool_sha256": "90eff87f8ffbea5547ef87a2e306932087d617b81042151e5047d6ddfea2bf99",
+    "rows_before_split": 116,
+    "seed": 42
+  },
+  {
+    "run": "press06",
+    "method": "aligned",
+    "base_model": "thinkingmachines/Inkling-2-Mini",
+    "base_revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+    "rank": 16,
+    "size_bytes": 15471984,
+    "sha256": "4257b5ba225df932d63e0aa37913ada2503371a4320f4ef627371a5db8d591ce",
+    "pool": "press",
+    "pool_sha256": "73758c8cb9055e2cc136b154fb48b9c660b7258789ba690aee1300595b828ee5",
+    "rows_before_split": 135,
+    "seed": 42
+  },
+  {
+    "run": "news07",
+    "method": "aligned",
+    "base_model": "thinkingmachines/Inkling-2-Mini",
+    "base_revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+    "rank": 16,
+    "size_bytes": 15471984,
+    "sha256": "81996a497d36bbdcc397721afbb47675c456014163881b4beb9532814a74c55b",
+    "pool": "news",
+    "pool_sha256": "a5e6cdb10670382a292b89c2e2b1afb413c7e5cf9453a7091c5b46324e981ae6",
+    "rows_before_split": 321,
+    "seed": 42
+  }
+]

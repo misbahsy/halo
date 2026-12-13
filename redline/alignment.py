@@ -69,3 +69,32 @@ def main(folder: str):
         record.update(forward=forward, reverse=reverse)
     logging.info("Scored %d pairs", len(records))
     (root / "alignment.json").write_text(json.dumps(records))
+
+
+def claims(s):
+    return [c for c in re.split(r"(?<=[.!?])\s+(?=[A-Z])|\n+", s.strip()) if len(c.split()) >= 4]
+
+
+@app.local_entrypoint()
+def inspect_edits(folder: str):
+    """Flag uncertain claims for review. Do not remove or modify the candidate response."""
+    path = Path(folder)
+    items = json.loads((path / "prose-test.json").read_text())["items"]
+    names = ["base", "choice03", "againchoice03", "againnews07", "basestop-slop", "baseno-ai-slop", "cadence", "nemo"]
+    pairs = []
+    keys = []
+    result = {}
+    for name in names:
+        data = json.loads((path / f"public.{name}.json").read_text())
+        result[name] = []
+        for i, (item, out) in enumerate(zip(items, data, strict=True)):
+            a, b = item["draft"], out["text"]
+            result[name].append({"revision": [], "source": []})
+            for role, premise, hyp in [("revision", a, b), ("source", b, a)]:
+                for claim in claims(hyp):
+                    pairs.append((premise, claim))
+                    keys.append((name, i, role, claim))
+    scores = predict.remote(pairs)
+    for (name, i, role, claim), score in zip(keys, scores, strict=True):
+        result[name][i][role].append({"text": claim, "support": score})
+    (path / "claim-audit.json").write_text(json.dumps(result))

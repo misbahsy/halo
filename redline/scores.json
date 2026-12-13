@@ -1,0 +1,2744 @@
+{
+  "asset-align05-pressbase-press06.report": {
+    "align05": {
+      "add": 17.168197755849924,
+      "complete_n": 321,
+      "complete_only": 48.89626451291034,
+      "copies": 7,
+      "delete": 67.52230843798479,
+      "delta95": {
+        "base": [
+          -0.5553084976740411,
+          -0.013689541812465953
+        ],
+        "baseno-ai-slop": [
+          0.2829951469938095,
+          1.342353326591146
+        ],
+        "basestop-slop": [
+          -0.07762395511455242,
+          0.9927112627696794
+        ],
+        "cadence": [
+          11.638870889180417,
+          13.818251244242823
+        ],
+        "nemo": [
+          0.9068486498093392,
+          2.3938309659386707
+        ]
+      },
+      "incomplete": 0,
+      "keep": 62.25924602938168,
+      "sari": 48.98325074107213
+    },
+    "base": {
+      "add": 17.241298330871327,
+      "complete_n": 321,
+      "complete_only": 49.23793621488067,
+      "copies": 4,
+      "delete": 68.4284236863342,
+      "incomplete": 0,
+      "keep": 62.10998158143527,
+      "sari": 49.25990119954693
+    },
+    "baseno-ai-slop": {
+      "add": 15.296483435413109,
+      "complete_n": 321,
+      "complete_only": 48.22259535030771,
+      "copies": 11,
+      "delete": 66.14781261019618,
+      "incomplete": 1,
+      "keep": 63.08344268190868,
+      "sari": 48.17591290917266
+    },
+    "basestop-slop": {
+      "add": 15.463395844536416,
+      "complete_n": 321,
+      "complete_only": 48.638778238071886,
+      "copies": 8,
+      "delete": 68.12504024385751,
+      "incomplete": 0,
+      "keep": 61.97922484745947,
+      "sari": 48.52255364528446
+    },
+    "cadence": {
+      "add": 5.5028388709279294,
+      "complete_n": 321,
+      "complete_only": 36.50334385852031,
+      "copies": 19,
+      "delete": 40.997659196005834,
+      "incomplete": 36,
+      "keep": 62.30227294555434,
+      "sari": 36.26759033749604
+    },
+    "copy": {
+      "add": 0.0,
+      "complete_n": 321,
+      "complete_only": 20.639579996441057,
+      "copies": 359,
+      "delete": 0.0,
+      "incomplete": 0,
+      "keep": 62.20147904061501,
+      "sari": 20.73382634687167
+    },
+    "nemo": {
+      "add": 15.269142151474492,
+      "complete_n": 321,
+      "complete_only": 47.233147797226856,
+      "copies": 2,
+      "delete": 71.30793824853123,
+      "incomplete": 0,
+      "keep": 55.33517782442336,
+      "sari": 47.304086074809696
+    },
+    "press06": {
+      "add": 15.23663703635722,
+      "complete_n": 321,
+      "complete_only": 47.05305641885803,
+      "copies": 41,
+      "delete": 62.543822647062484,
+      "delta95": {
+        "base": [
+          -2.8384426334486736,
+          -1.4163381924594762
+        ],
+        "baseno-ai-slop": [
+          -1.695319791266249,
+          -0.3931978434830376
+        ],
+        "basestop-slop": [
+          -2.052552881586975,
+          -0.7019562992422597
+        ],
+        "cadence": [
+          9.656248247502361,
+          12.125222061582177
+        ],
+        "nemo": [
+          -1.091174890657587,
+          0.7445961128444394
+        ]
+      },
+      "incomplete": 2,
+      "keep": 63.705238260558346,
+      "sari": 47.161899314659344
+    },
+    "pressbase": {
+      "add": 16.173268827744437,
+      "complete_n": 321,
+      "complete_only": 48.933181255466764,
+      "copies": 13,
+      "delete": 68.37022154082061,
+      "delta95": {
+        "base": [
+          -0.6980260933501258,
+          0.1193867790377291
+        ],
+        "baseno-ai-slop": [
+          0.2940443773444866,
+          1.2667138078069828
+        ],
+        "basestop-slop": [
+          -0.06725371144981461,
+          0.93080964540321
+        ],
+        "cadence": [
+          11.598503836182273,
+          13.764628453591126
+        ],
+        "nemo": [
+          0.990362718571143,
+          2.282069334962598
+        ]
+      },
+      "incomplete": 0,
+      "keep": 62.30297895751901,
+      "sari": 48.94882310869468
+    }
+  },
+  "controls.report": {
+    "gemma": {
+      "base": 42,
+      "baseno-ai-slop": 41,
+      "basestop-slop": 40,
+      "cadence": 41,
+      "missing": 42,
+      "nemo": 41,
+      "original": 42
+    },
+    "mistral": {
+      "base": 39,
+      "baseno-ai-slop": 38,
+      "basestop-slop": 37,
+      "cadence": 38,
+      "missing": 42,
+      "nemo": 40,
+      "original": 40
+    }
+  },
+  "desk-choice03.report": {
+    "base": {
+      "draft": 6,
+      "edit": 7,
+      "failures": [
+        7
+      ],
+      "keep": 6,
+      "pass": 19
+    },
+    "baseno-ai-slop": {
+      "draft": 6,
+      "edit": 7,
+      "failures": [
+        7,
+        15
+      ],
+      "keep": 5,
+      "pass": 18
+    },
+    "basestop-slop": {
+      "draft": 6,
+      "edit": 7,
+      "failures": [
+        7,
+        15
+      ],
+      "keep": 5,
+      "pass": 18
+    },
+    "cadence": {
+      "draft": 1,
+      "edit": 0,
+      "failures": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "keep": 0,
+      "pass": 1
+    },
+    "choice03": {
+      "draft": 6,
+      "edit": 7,
+      "failures": [
+        7,
+        18
+      ],
+      "keep": 5,
+      "pass": 18
+    },
+    "nemo": {
+      "draft": 6,
+      "edit": 8,
+      "failures": [],
+      "keep": 6,
+      "pass": 20
+    }
+  },
+  "desk-clean04.report": {
+    "base": {
+      "draft": 6,
+      "edit": 7,
+      "failures": [
+        7
+      ],
+      "keep": 6,
+      "pass": 19
+    },
+    "baseno-ai-slop": {
+      "draft": 6,
+      "edit": 7,
+      "failures": [
+        7,
+        15
+      ],
+      "keep": 5,
+      "pass": 18
+    },
+    "basestop-slop": {
+      "draft": 6,
+      "edit": 7,
+      "failures": [
+        7,
+        15
+      ],
+      "keep": 5,
+      "pass": 18
+    },
+    "cadence": {
+      "draft": 1,
+      "edit": 0,
+      "failures": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "keep": 0,
+      "pass": 1
+    },
+    "clean04": {
+      "draft": 6,
+      "edit": 7,
+      "failures": [
+        7,
+        18
+      ],
+      "keep": 5,
+      "pass": 18
+    },
+    "nemo": {
+      "draft": 6,
+      "edit": 8,
+      "failures": [],
+      "keep": 6,
+      "pass": 20
+    }
+  },
+  "desk-extra.report": {
+    "align05": {
+      "draft": 6,
+      "edit": 7,
+      "failures": [
+        7
+      ],
+      "keep": 6,
+      "pass": 19
+    },
+    "base": {
+      "draft": 6,
+      "edit": 7,
+      "failures": [
+        7
+      ],
+      "keep": 6,
+      "pass": 19
+    },
+    "baseno-ai-slop": {
+      "draft": 6,
+      "edit": 7,
+      "failures": [
+        7,
+        15
+      ],
+      "keep": 5,
+      "pass": 18
+    },
+    "basestop-slop": {
+      "draft": 6,
+      "edit": 7,
+      "failures": [
+        7,
+        15
+      ],
+      "keep": 5,
+      "pass": 18
+    },
+    "cadence": {
+      "draft": 1,
+      "edit": 0,
+      "failures": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "keep": 0,
+      "pass": 1
+    },
+    "nemo": {
+      "draft": 6,
+      "edit": 8,
+      "failures": [],
+      "keep": 6,
+      "pass": 20
+    },
+    "press06": {
+      "draft": 6,
+      "edit": 7,
+      "failures": [
+        7,
+        18
+      ],
+      "keep": 5,
+      "pass": 18
+    },
+    "pressbase": {
+      "draft": 6,
+      "edit": 7,
+      "failures": [
+        7
+      ],
+      "keep": 6,
+      "pass": 19
+    }
+  },
+  "desk-voice03.report": {
+    "base": {
+      "draft": 6,
+      "edit": 7,
+      "failures": [
+        7
+      ],
+      "keep": 6,
+      "pass": 19
+    },
+    "baseno-ai-slop": {
+      "draft": 6,
+      "edit": 7,
+      "failures": [
+        7,
+        15
+      ],
+      "keep": 5,
+      "pass": 18
+    },
+    "basestop-slop": {
+      "draft": 6,
+      "edit": 7,
+      "failures": [
+        7,
+        15
+      ],
+      "keep": 5,
+      "pass": 18
+    },
+    "cadence": {
+      "draft": 1,
+      "edit": 0,
+      "failures": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "keep": 0,
+      "pass": 1
+    },
+    "nemo": {
+      "draft": 6,
+      "edit": 8,
+      "failures": [],
+      "keep": 6,
+      "pass": 20
+    },
+    "voice03": {
+      "draft": 6,
+      "edit": 7,
+      "failures": [
+        7
+      ],
+      "keep": 6,
+      "pass": 19
+    }
+  },
+  "desk.report": {
+    "base": {
+      "draft": 6,
+      "edit": 7,
+      "failures": [
+        7
+      ],
+      "keep": 6,
+      "pass": 19
+    },
+    "baseno-ai-slop": {
+      "draft": 6,
+      "edit": 7,
+      "failures": [
+        7,
+        15
+      ],
+      "keep": 5,
+      "pass": 18
+    },
+    "basestop-slop": {
+      "draft": 6,
+      "edit": 7,
+      "failures": [
+        7,
+        15
+      ],
+      "keep": 5,
+      "pass": 18
+    },
+    "cadence": {
+      "draft": 1,
+      "edit": 0,
+      "failures": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "keep": 0,
+      "pass": 1
+    },
+    "nemo": {
+      "draft": 6,
+      "edit": 8,
+      "failures": [],
+      "keep": 6,
+      "pass": 20
+    }
+  },
+  "facts-extra.report": {
+    "gemma": {
+      "align05": 41,
+      "missing": 42,
+      "original": 42,
+      "press06": 42,
+      "pressbase": 40
+    },
+    "mistral": {
+      "align05": 37,
+      "missing": 42,
+      "original": 40,
+      "press06": 40,
+      "pressbase": 38
+    }
+  },
+  "length.report": {
+    "all": {
+      "agree": 70,
+      "gap": 0.2743362831858407,
+      "human_long": 83,
+      "interval": [
+        0.1382488479262673,
+        0.39826839826839827
+      ],
+      "machine_long": 145,
+      "median_gap": 0.2928571428571428,
+      "pairs": 226,
+      "positive_gap_tasks": 22,
+      "tasks": 30
+    },
+    "without_prose": {
+      "agree": 61,
+      "gap": 0.13157894736842105,
+      "human_long": 50,
+      "interval": [
+        -0.019801980198019802,
+        0.2767857142857143
+      ],
+      "machine_long": 65,
+      "median_gap": 0.0,
+      "pairs": 114,
+      "positive_gap_tasks": 12,
+      "tasks": 29
+    }
+  },
+  "public-againbase.report": {
+    "combined": {
+      "base": {
+        "losses": 20,
+        "sign_p": 0.000488,
+        "ties": 7,
+        "wins": 3
+      },
+      "baseno-ai-slop": {
+        "losses": 3,
+        "sign_p": 0.004425,
+        "ties": 11,
+        "wins": 16
+      },
+      "basestop-slop": {
+        "losses": 3,
+        "sign_p": 0.000157,
+        "ties": 5,
+        "wins": 22
+      },
+      "cadence": {
+        "losses": 4,
+        "sign_p": 0.004344,
+        "ties": 8,
+        "wins": 18
+      },
+      "claude-opus-5.5": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "gpt-6.2-astra": {
+        "losses": 28,
+        "sign_p": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 24,
+        "sign_p": 1e-05,
+        "ties": 4,
+        "wins": 2
+      },
+      "prose": {
+        "losses": 16,
+        "sign_p": 0.571588,
+        "ties": 2,
+        "wins": 12
+      },
+      "qwen3.8-27b": {
+        "losses": 29,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 1
+      }
+    },
+    "gemma": {
+      "base": {
+        "losses": 18,
+        "sign_p": 0.004344,
+        "ties": 8,
+        "wins": 4
+      },
+      "baseno-ai-slop": {
+        "losses": 4,
+        "sign_p": 0.011818,
+        "ties": 10,
+        "wins": 16
+      },
+      "basestop-slop": {
+        "losses": 4,
+        "sign_p": 0.000534,
+        "ties": 4,
+        "wins": 22
+      },
+      "cadence": {
+        "losses": 4,
+        "sign_p": 0.030884,
+        "ties": 12,
+        "wins": 14
+      },
+      "checks": {
+        "consistent": 243,
+        "unstable": 57
+      },
+      "claude-opus-5.5": {
+        "losses": 29,
+        "sign_p": 0.0,
+        "ties": 1,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "gpt-6.2-astra": {
+        "losses": 28,
+        "sign_p": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 15,
+        "sign_p": 0.00235,
+        "ties": 13,
+        "wins": 2
+      },
+      "prose": {
+        "losses": 16,
+        "sign_p": 0.229523,
+        "ties": 5,
+        "wins": 9
+      },
+      "qwen3.8-27b": {
+        "losses": 27,
+        "sign_p": 0.0,
+        "ties": 2,
+        "wins": 1
+      }
+    },
+    "mistral": {
+      "base": {
+        "losses": 15,
+        "sign_p": 0.000519,
+        "ties": 14,
+        "wins": 1
+      },
+      "baseno-ai-slop": {
+        "losses": 2,
+        "sign_p": 0.6875,
+        "ties": 24,
+        "wins": 4
+      },
+      "basestop-slop": {
+        "losses": 0,
+        "sign_p": 0.125,
+        "ties": 26,
+        "wins": 4
+      },
+      "cadence": {
+        "losses": 1,
+        "sign_p": 0.001831,
+        "ties": 16,
+        "wins": 13
+      },
+      "checks": {
+        "consistent": 151,
+        "invalid": 8,
+        "tied": 23,
+        "unstable": 118
+      },
+      "claude-opus-5.5": {
+        "losses": 18,
+        "sign_p": 8e-06,
+        "ties": 12,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 21,
+        "sign_p": 1e-06,
+        "ties": 9,
+        "wins": 0
+      },
+      "gpt-6.2-astra": {
+        "losses": 22,
+        "sign_p": 6e-06,
+        "ties": 7,
+        "wins": 1
+      },
+      "nemo": {
+        "losses": 18,
+        "sign_p": 0.000402,
+        "ties": 10,
+        "wins": 2
+      },
+      "prose": {
+        "losses": 4,
+        "sign_p": 0.387695,
+        "ties": 18,
+        "wins": 8
+      },
+      "qwen3.8-27b": {
+        "losses": 17,
+        "sign_p": 1.5e-05,
+        "ties": 13,
+        "wins": 0
+      }
+    }
+  },
+  "public-againchoice03.report": {
+    "combined": {
+      "base": {
+        "losses": 22,
+        "sign_p": 0.000534,
+        "ties": 4,
+        "wins": 4
+      },
+      "baseno-ai-slop": {
+        "losses": 4,
+        "sign_p": 0.001544,
+        "ties": 6,
+        "wins": 20
+      },
+      "basestop-slop": {
+        "losses": 4,
+        "sign_p": 0.000911,
+        "ties": 5,
+        "wins": 21
+      },
+      "cadence": {
+        "losses": 6,
+        "sign_p": 0.002316,
+        "ties": 1,
+        "wins": 23
+      },
+      "claude-opus-5.5": {
+        "losses": 29,
+        "sign_p": 0.0,
+        "ties": 1,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "gpt-6.2-astra": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 21,
+        "sign_p": 0.000277,
+        "ties": 6,
+        "wins": 3
+      },
+      "prose": {
+        "losses": 16,
+        "sign_p": 0.571588,
+        "ties": 2,
+        "wins": 12
+      },
+      "qwen3.8-27b": {
+        "losses": 28,
+        "sign_p": 0.0,
+        "ties": 1,
+        "wins": 1
+      }
+    },
+    "gemma": {
+      "base": {
+        "losses": 19,
+        "sign_p": 0.000855,
+        "ties": 8,
+        "wins": 3
+      },
+      "baseno-ai-slop": {
+        "losses": 4,
+        "sign_p": 0.002599,
+        "ties": 7,
+        "wins": 19
+      },
+      "basestop-slop": {
+        "losses": 4,
+        "sign_p": 0.000911,
+        "ties": 5,
+        "wins": 21
+      },
+      "cadence": {
+        "losses": 5,
+        "sign_p": 0.002494,
+        "ties": 4,
+        "wins": 21
+      },
+      "checks": {
+        "consistent": 255,
+        "unstable": 45
+      },
+      "claude-opus-5.5": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "gpt-6.2-astra": {
+        "losses": 28,
+        "sign_p": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 14,
+        "sign_p": 0.004181,
+        "ties": 14,
+        "wins": 2
+      },
+      "prose": {
+        "losses": 17,
+        "sign_p": 0.168638,
+        "ties": 4,
+        "wins": 9
+      },
+      "qwen3.8-27b": {
+        "losses": 29,
+        "sign_p": 0.0,
+        "ties": 1,
+        "wins": 0
+      }
+    },
+    "mistral": {
+      "base": {
+        "losses": 11,
+        "sign_p": 0.006348,
+        "ties": 18,
+        "wins": 1
+      },
+      "baseno-ai-slop": {
+        "losses": 0,
+        "sign_p": 0.25,
+        "ties": 27,
+        "wins": 3
+      },
+      "basestop-slop": {
+        "losses": 0,
+        "sign_p": 0.25,
+        "ties": 27,
+        "wins": 3
+      },
+      "cadence": {
+        "losses": 2,
+        "sign_p": 0.001312,
+        "ties": 12,
+        "wins": 16
+      },
+      "checks": {
+        "consistent": 149,
+        "invalid": 8,
+        "tied": 39,
+        "unstable": 104
+      },
+      "claude-opus-5.5": {
+        "losses": 21,
+        "sign_p": 1.1e-05,
+        "ties": 8,
+        "wins": 1
+      },
+      "gemini-4-neon": {
+        "losses": 18,
+        "sign_p": 8e-06,
+        "ties": 12,
+        "wins": 0
+      },
+      "gpt-6.2-astra": {
+        "losses": 20,
+        "sign_p": 2e-06,
+        "ties": 10,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 17,
+        "sign_p": 0.000729,
+        "ties": 11,
+        "wins": 2
+      },
+      "prose": {
+        "losses": 3,
+        "sign_p": 0.145996,
+        "ties": 18,
+        "wins": 9
+      },
+      "qwen3.8-27b": {
+        "losses": 20,
+        "sign_p": 0.000121,
+        "ties": 8,
+        "wins": 2
+      }
+    }
+  },
+  "public-againnews07.report": {
+    "combined": {
+      "base": {
+        "losses": 29,
+        "sign_p": 0.0,
+        "ties": 1,
+        "wins": 0
+      },
+      "baseno-ai-slop": {
+        "losses": 15,
+        "sign_p": 0.00235,
+        "ties": 13,
+        "wins": 2
+      },
+      "basestop-slop": {
+        "losses": 15,
+        "sign_p": 0.019211,
+        "ties": 11,
+        "wins": 4
+      },
+      "cadence": {
+        "losses": 19,
+        "sign_p": 0.002599,
+        "ties": 7,
+        "wins": 4
+      },
+      "claude-opus-5.5": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "gpt-6.2-astra": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 29,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 1
+      },
+      "prose": {
+        "losses": 26,
+        "sign_p": 0.0,
+        "ties": 3,
+        "wins": 1
+      },
+      "qwen3.8-27b": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      }
+    },
+    "gemma": {
+      "base": {
+        "losses": 27,
+        "sign_p": 0.0,
+        "ties": 3,
+        "wins": 0
+      },
+      "baseno-ai-slop": {
+        "losses": 15,
+        "sign_p": 0.00235,
+        "ties": 13,
+        "wins": 2
+      },
+      "basestop-slop": {
+        "losses": 15,
+        "sign_p": 0.019211,
+        "ties": 11,
+        "wins": 4
+      },
+      "cadence": {
+        "losses": 19,
+        "sign_p": 0.002599,
+        "ties": 7,
+        "wins": 4
+      },
+      "checks": {
+        "consistent": 257,
+        "tied": 2,
+        "unstable": 41
+      },
+      "claude-opus-5.5": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "gpt-6.2-astra": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 24,
+        "sign_p": 2e-06,
+        "ties": 5,
+        "wins": 1
+      },
+      "prose": {
+        "losses": 25,
+        "sign_p": 1e-06,
+        "ties": 4,
+        "wins": 1
+      },
+      "qwen3.8-27b": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      }
+    },
+    "mistral": {
+      "base": {
+        "losses": 22,
+        "sign_p": 0.0,
+        "ties": 8,
+        "wins": 0
+      },
+      "baseno-ai-slop": {
+        "losses": 1,
+        "sign_p": 1,
+        "ties": 29,
+        "wins": 0
+      },
+      "basestop-slop": {
+        "losses": 5,
+        "sign_p": 0.21875,
+        "ties": 24,
+        "wins": 1
+      },
+      "cadence": {
+        "losses": 4,
+        "sign_p": 0.6875,
+        "ties": 24,
+        "wins": 2
+      },
+      "checks": {
+        "consistent": 174,
+        "tied": 68,
+        "unstable": 58
+      },
+      "claude-opus-5.5": {
+        "losses": 27,
+        "sign_p": 0.0,
+        "ties": 3,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 25,
+        "sign_p": 0.0,
+        "ties": 5,
+        "wins": 0
+      },
+      "gpt-6.2-astra": {
+        "losses": 28,
+        "sign_p": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 26,
+        "sign_p": 0.0,
+        "ties": 4,
+        "wins": 0
+      },
+      "prose": {
+        "losses": 9,
+        "sign_p": 0.003906,
+        "ties": 21,
+        "wins": 0
+      },
+      "qwen3.8-27b": {
+        "losses": 24,
+        "sign_p": 0.0,
+        "ties": 6,
+        "wins": 0
+      }
+    }
+  },
+  "public-align05.report": {
+    "combined": {
+      "base": {
+        "losses": 24,
+        "sign_p": 4.9e-05,
+        "ties": 3,
+        "wins": 3
+      },
+      "baseno-ai-slop": {
+        "losses": 7,
+        "sign_p": 0.189247,
+        "ties": 9,
+        "wins": 14
+      },
+      "basestop-slop": {
+        "losses": 9,
+        "sign_p": 0.307456,
+        "ties": 6,
+        "wins": 15
+      },
+      "cadence": {
+        "losses": 13,
+        "sign_p": 0.83882,
+        "ties": 6,
+        "wins": 11
+      },
+      "claude-opus-5.5": {
+        "losses": 29,
+        "sign_p": 0.0,
+        "ties": 1,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 28,
+        "sign_p": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "gpt-6.2-astra": {
+        "losses": 28,
+        "sign_p": 0.0,
+        "ties": 1,
+        "wins": 1
+      },
+      "nemo": {
+        "losses": 21,
+        "sign_p": 0.000911,
+        "ties": 5,
+        "wins": 4
+      },
+      "prose": {
+        "losses": 17,
+        "sign_p": 0.03469,
+        "ties": 7,
+        "wins": 6
+      },
+      "qwen3.8-27b": {
+        "losses": 26,
+        "sign_p": 3e-06,
+        "ties": 2,
+        "wins": 2
+      }
+    },
+    "gemma": {
+      "base": {
+        "losses": 24,
+        "sign_p": 4.9e-05,
+        "ties": 3,
+        "wins": 3
+      },
+      "baseno-ai-slop": {
+        "losses": 7,
+        "sign_p": 0.263176,
+        "ties": 10,
+        "wins": 13
+      },
+      "basestop-slop": {
+        "losses": 9,
+        "sign_p": 0.523467,
+        "ties": 8,
+        "wins": 13
+      },
+      "cadence": {
+        "losses": 13,
+        "sign_p": 0.523467,
+        "ties": 8,
+        "wins": 9
+      },
+      "checks": {
+        "consistent": 254,
+        "identical": 5,
+        "tied": 4,
+        "unstable": 37
+      },
+      "claude-opus-5.5": {
+        "losses": 29,
+        "sign_p": 0.0,
+        "ties": 1,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 28,
+        "sign_p": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "gpt-6.2-astra": {
+        "losses": 28,
+        "sign_p": 0.0,
+        "ties": 1,
+        "wins": 1
+      },
+      "nemo": {
+        "losses": 21,
+        "sign_p": 0.000911,
+        "ties": 5,
+        "wins": 4
+      },
+      "prose": {
+        "losses": 19,
+        "sign_p": 0.006611,
+        "ties": 6,
+        "wins": 5
+      },
+      "qwen3.8-27b": {
+        "losses": 26,
+        "sign_p": 3e-06,
+        "ties": 2,
+        "wins": 2
+      }
+    },
+    "mistral": {
+      "base": {
+        "losses": 2,
+        "sign_p": 0.5,
+        "ties": 28,
+        "wins": 0
+      },
+      "baseno-ai-slop": {
+        "losses": 0,
+        "sign_p": 0.5,
+        "ties": 28,
+        "wins": 2
+      },
+      "basestop-slop": {
+        "losses": 0,
+        "sign_p": 0.25,
+        "ties": 27,
+        "wins": 3
+      },
+      "cadence": {
+        "losses": 0,
+        "sign_p": 0.003906,
+        "ties": 21,
+        "wins": 9
+      },
+      "checks": {
+        "consistent": 66,
+        "identical": 5,
+        "invalid": 2,
+        "tied": 120,
+        "unstable": 107
+      },
+      "claude-opus-5.5": {
+        "losses": 9,
+        "sign_p": 0.003906,
+        "ties": 21,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 6,
+        "sign_p": 0.03125,
+        "ties": 24,
+        "wins": 0
+      },
+      "gpt-6.2-astra": {
+        "losses": 12,
+        "sign_p": 0.000488,
+        "ties": 18,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 8,
+        "sign_p": 0.039062,
+        "ties": 21,
+        "wins": 1
+      },
+      "prose": {
+        "losses": 2,
+        "sign_p": 0.179688,
+        "ties": 21,
+        "wins": 7
+      },
+      "qwen3.8-27b": {
+        "losses": 5,
+        "sign_p": 0.0625,
+        "ties": 25,
+        "wins": 0
+      }
+    }
+  },
+  "public-calibration.report": {
+    "combined": {
+      "reader-order": {
+        "losses": 158,
+        "ties": 69,
+        "wins": 73
+      }
+    },
+    "gemma": {
+      "checks": {
+        "consistent": 228,
+        "unstable": 72
+      },
+      "reader-order": {
+        "losses": 155,
+        "ties": 72,
+        "wins": 73
+      }
+    },
+    "mistral": {
+      "checks": {
+        "consistent": 107,
+        "invalid": 4,
+        "tied": 75,
+        "unstable": 114
+      },
+      "reader-order": {
+        "losses": 86,
+        "ties": 193,
+        "wins": 21
+      }
+    }
+  },
+  "public-choice03.report": {
+    "combined": {
+      "base": {
+        "losses": 23,
+        "sign_p": 3e-06,
+        "ties": 6,
+        "wins": 1
+      },
+      "baseno-ai-slop": {
+        "losses": 8,
+        "sign_p": 0.286279,
+        "ties": 8,
+        "wins": 14
+      },
+      "basestop-slop": {
+        "losses": 8,
+        "sign_p": 0.075519,
+        "ties": 4,
+        "wins": 18
+      },
+      "cadence": {
+        "losses": 10,
+        "sign_p": 0.424356,
+        "ties": 5,
+        "wins": 15
+      },
+      "claude-opus-5.5": {
+        "losses": 28,
+        "sign_p": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 28,
+        "sign_p": 0.0,
+        "ties": 1,
+        "wins": 1
+      },
+      "gpt-6.2-astra": {
+        "losses": 27,
+        "sign_p": 0.0,
+        "ties": 3,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 15,
+        "sign_p": 0.21004,
+        "ties": 7,
+        "wins": 8
+      },
+      "prose": {
+        "losses": 17,
+        "sign_p": 0.168638,
+        "ties": 4,
+        "wins": 9
+      },
+      "qwen3.8-27b": {
+        "losses": 24,
+        "sign_p": 4.9e-05,
+        "ties": 3,
+        "wins": 3
+      }
+    },
+    "gemma": {
+      "base": {
+        "losses": 24,
+        "sign_p": 2e-06,
+        "ties": 5,
+        "wins": 1
+      },
+      "baseno-ai-slop": {
+        "losses": 8,
+        "sign_p": 0.286279,
+        "ties": 8,
+        "wins": 14
+      },
+      "basestop-slop": {
+        "losses": 8,
+        "sign_p": 0.075519,
+        "ties": 4,
+        "wins": 18
+      },
+      "cadence": {
+        "losses": 10,
+        "sign_p": 0.677639,
+        "ties": 7,
+        "wins": 13
+      },
+      "checks": {
+        "consistent": 251,
+        "identical": 2,
+        "tied": 5,
+        "unstable": 42
+      },
+      "claude-opus-5.5": {
+        "losses": 28,
+        "sign_p": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 28,
+        "sign_p": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "gpt-6.2-astra": {
+        "losses": 26,
+        "sign_p": 0.0,
+        "ties": 4,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 16,
+        "sign_p": 0.052479,
+        "ties": 8,
+        "wins": 6
+      },
+      "prose": {
+        "losses": 17,
+        "sign_p": 0.03469,
+        "ties": 7,
+        "wins": 6
+      },
+      "qwen3.8-27b": {
+        "losses": 25,
+        "sign_p": 2.7e-05,
+        "ties": 2,
+        "wins": 3
+      }
+    },
+    "mistral": {
+      "base": {
+        "losses": 2,
+        "sign_p": 1,
+        "ties": 27,
+        "wins": 1
+      },
+      "baseno-ai-slop": {
+        "losses": 0,
+        "sign_p": 0.125,
+        "ties": 26,
+        "wins": 4
+      },
+      "basestop-slop": {
+        "losses": 1,
+        "sign_p": 0.125,
+        "ties": 23,
+        "wins": 6
+      },
+      "cadence": {
+        "losses": 1,
+        "sign_p": 0.006348,
+        "ties": 18,
+        "wins": 11
+      },
+      "checks": {
+        "consistent": 73,
+        "identical": 2,
+        "invalid": 3,
+        "tied": 125,
+        "unstable": 97
+      },
+      "claude-opus-5.5": {
+        "losses": 6,
+        "sign_p": 0.03125,
+        "ties": 24,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 4,
+        "sign_p": 0.375,
+        "ties": 25,
+        "wins": 1
+      },
+      "gpt-6.2-astra": {
+        "losses": 11,
+        "sign_p": 0.000977,
+        "ties": 19,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 7,
+        "sign_p": 0.548828,
+        "ties": 19,
+        "wins": 4
+      },
+      "prose": {
+        "losses": 2,
+        "sign_p": 0.109375,
+        "ties": 20,
+        "wins": 8
+      },
+      "qwen3.8-27b": {
+        "losses": 3,
+        "sign_p": 0.625,
+        "ties": 26,
+        "wins": 1
+      }
+    }
+  },
+  "public-clean04.report": {
+    "combined": {
+      "base": {
+        "losses": 23,
+        "sign_p": 3e-06,
+        "ties": 6,
+        "wins": 1
+      },
+      "baseno-ai-slop": {
+        "losses": 9,
+        "sign_p": 0.307456,
+        "ties": 6,
+        "wins": 15
+      },
+      "basestop-slop": {
+        "losses": 8,
+        "sign_p": 0.107752,
+        "ties": 5,
+        "wins": 17
+      },
+      "cadence": {
+        "losses": 10,
+        "sign_p": 0.541256,
+        "ties": 6,
+        "wins": 14
+      },
+      "claude-opus-5.5": {
+        "losses": 29,
+        "sign_p": 0.0,
+        "ties": 1,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 28,
+        "sign_p": 0.0,
+        "ties": 1,
+        "wins": 1
+      },
+      "gpt-6.2-astra": {
+        "losses": 29,
+        "sign_p": 0.0,
+        "ties": 1,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 20,
+        "sign_p": 0.004077,
+        "ties": 5,
+        "wins": 5
+      },
+      "prose": {
+        "losses": 15,
+        "sign_p": 0.078354,
+        "ties": 9,
+        "wins": 6
+      },
+      "qwen3.8-27b": {
+        "losses": 26,
+        "sign_p": 3e-06,
+        "ties": 2,
+        "wins": 2
+      }
+    },
+    "gemma": {
+      "base": {
+        "losses": 24,
+        "sign_p": 2e-06,
+        "ties": 5,
+        "wins": 1
+      },
+      "baseno-ai-slop": {
+        "losses": 9,
+        "sign_p": 0.404873,
+        "ties": 7,
+        "wins": 14
+      },
+      "basestop-slop": {
+        "losses": 8,
+        "sign_p": 0.15159,
+        "ties": 6,
+        "wins": 16
+      },
+      "cadence": {
+        "losses": 11,
+        "sign_p": 1,
+        "ties": 8,
+        "wins": 11
+      },
+      "checks": {
+        "consistent": 256,
+        "identical": 3,
+        "tied": 4,
+        "unstable": 37
+      },
+      "claude-opus-5.5": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 29,
+        "sign_p": 0.0,
+        "ties": 1,
+        "wins": 0
+      },
+      "gpt-6.2-astra": {
+        "losses": 28,
+        "sign_p": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 21,
+        "sign_p": 0.000911,
+        "ties": 5,
+        "wins": 4
+      },
+      "prose": {
+        "losses": 17,
+        "sign_p": 0.007197,
+        "ties": 9,
+        "wins": 4
+      },
+      "qwen3.8-27b": {
+        "losses": 27,
+        "sign_p": 2e-06,
+        "ties": 1,
+        "wins": 2
+      }
+    },
+    "mistral": {
+      "base": {
+        "losses": 1,
+        "sign_p": 1,
+        "ties": 28,
+        "wins": 1
+      },
+      "baseno-ai-slop": {
+        "losses": 0,
+        "sign_p": 0.0625,
+        "ties": 25,
+        "wins": 5
+      },
+      "basestop-slop": {
+        "losses": 0,
+        "sign_p": 0.0625,
+        "ties": 25,
+        "wins": 5
+      },
+      "cadence": {
+        "losses": 0,
+        "sign_p": 0.000488,
+        "ties": 18,
+        "wins": 12
+      },
+      "checks": {
+        "consistent": 76,
+        "identical": 3,
+        "tied": 123,
+        "unstable": 98
+      },
+      "claude-opus-5.5": {
+        "losses": 7,
+        "sign_p": 0.070312,
+        "ties": 22,
+        "wins": 1
+      },
+      "gemini-4-neon": {
+        "losses": 5,
+        "sign_p": 0.453125,
+        "ties": 23,
+        "wins": 2
+      },
+      "gpt-6.2-astra": {
+        "losses": 12,
+        "sign_p": 0.000488,
+        "ties": 18,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 8,
+        "sign_p": 0.109375,
+        "ties": 20,
+        "wins": 2
+      },
+      "prose": {
+        "losses": 2,
+        "sign_p": 0.179688,
+        "ties": 21,
+        "wins": 7
+      },
+      "qwen3.8-27b": {
+        "losses": 5,
+        "sign_p": 0.21875,
+        "ties": 24,
+        "wins": 1
+      }
+    }
+  },
+  "public-press06.report": {
+    "combined": {
+      "base": {
+        "losses": 28,
+        "sign_p": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "baseno-ai-slop": {
+        "losses": 11,
+        "sign_p": 0.022461,
+        "ties": 17,
+        "wins": 2
+      },
+      "basestop-slop": {
+        "losses": 11,
+        "sign_p": 0.118469,
+        "ties": 15,
+        "wins": 4
+      },
+      "cadence": {
+        "losses": 17,
+        "sign_p": 0.007197,
+        "ties": 9,
+        "wins": 4
+      },
+      "claude-opus-5.5": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "gpt-6.2-astra": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 28,
+        "sign_p": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "prose": {
+        "losses": 23,
+        "sign_p": 1.9e-05,
+        "ties": 5,
+        "wins": 2
+      },
+      "qwen3.8-27b": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      }
+    },
+    "gemma": {
+      "base": {
+        "losses": 28,
+        "sign_p": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "baseno-ai-slop": {
+        "losses": 11,
+        "sign_p": 0.022461,
+        "ties": 17,
+        "wins": 2
+      },
+      "basestop-slop": {
+        "losses": 11,
+        "sign_p": 0.118469,
+        "ties": 15,
+        "wins": 4
+      },
+      "cadence": {
+        "losses": 17,
+        "sign_p": 0.007197,
+        "ties": 9,
+        "wins": 4
+      },
+      "checks": {
+        "consistent": 249,
+        "identical": 16,
+        "tied": 8,
+        "unstable": 27
+      },
+      "claude-opus-5.5": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "gpt-6.2-astra": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 27,
+        "sign_p": 0.0,
+        "ties": 3,
+        "wins": 0
+      },
+      "prose": {
+        "losses": 23,
+        "sign_p": 1.9e-05,
+        "ties": 5,
+        "wins": 2
+      },
+      "qwen3.8-27b": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      }
+    },
+    "mistral": {
+      "base": {
+        "losses": 7,
+        "sign_p": 0.015625,
+        "ties": 23,
+        "wins": 0
+      },
+      "baseno-ai-slop": {
+        "losses": 0,
+        "sign_p": 1,
+        "ties": 30,
+        "wins": 0
+      },
+      "basestop-slop": {
+        "losses": 0,
+        "sign_p": 1,
+        "ties": 30,
+        "wins": 0
+      },
+      "cadence": {
+        "losses": 0,
+        "sign_p": 1,
+        "ties": 30,
+        "wins": 0
+      },
+      "checks": {
+        "consistent": 60,
+        "identical": 16,
+        "invalid": 2,
+        "tied": 118,
+        "unstable": 104
+      },
+      "claude-opus-5.5": {
+        "losses": 9,
+        "sign_p": 0.003906,
+        "ties": 21,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 7,
+        "sign_p": 0.015625,
+        "ties": 23,
+        "wins": 0
+      },
+      "gpt-6.2-astra": {
+        "losses": 14,
+        "sign_p": 0.000122,
+        "ties": 16,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 13,
+        "sign_p": 0.000244,
+        "ties": 17,
+        "wins": 0
+      },
+      "prose": {
+        "losses": 2,
+        "sign_p": 0.5,
+        "ties": 28,
+        "wins": 0
+      },
+      "qwen3.8-27b": {
+        "losses": 8,
+        "sign_p": 0.007812,
+        "ties": 22,
+        "wins": 0
+      }
+    }
+  },
+  "public-pressbase.report": {
+    "combined": {
+      "base": {
+        "losses": 20,
+        "sign_p": 0.000488,
+        "ties": 7,
+        "wins": 3
+      },
+      "baseno-ai-slop": {
+        "losses": 6,
+        "sign_p": 0.167068,
+        "ties": 11,
+        "wins": 13
+      },
+      "basestop-slop": {
+        "losses": 3,
+        "sign_p": 0.00149,
+        "ties": 9,
+        "wins": 18
+      },
+      "cadence": {
+        "losses": 9,
+        "sign_p": 0.229523,
+        "ties": 5,
+        "wins": 16
+      },
+      "claude-opus-5.5": {
+        "losses": 29,
+        "sign_p": 0.0,
+        "ties": 1,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "gpt-6.2-astra": {
+        "losses": 27,
+        "sign_p": 0.0,
+        "ties": 3,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 20,
+        "sign_p": 0.001544,
+        "ties": 6,
+        "wins": 4
+      },
+      "prose": {
+        "losses": 16,
+        "sign_p": 0.32694,
+        "ties": 4,
+        "wins": 10
+      },
+      "qwen3.8-27b": {
+        "losses": 24,
+        "sign_p": 1e-05,
+        "ties": 4,
+        "wins": 2
+      }
+    },
+    "gemma": {
+      "base": {
+        "losses": 20,
+        "sign_p": 0.000488,
+        "ties": 7,
+        "wins": 3
+      },
+      "baseno-ai-slop": {
+        "losses": 5,
+        "sign_p": 0.096252,
+        "ties": 12,
+        "wins": 13
+      },
+      "basestop-slop": {
+        "losses": 3,
+        "sign_p": 0.000855,
+        "ties": 8,
+        "wins": 19
+      },
+      "cadence": {
+        "losses": 9,
+        "sign_p": 0.229523,
+        "ties": 5,
+        "wins": 16
+      },
+      "checks": {
+        "consistent": 246,
+        "identical": 2,
+        "tied": 9,
+        "unstable": 43
+      },
+      "claude-opus-5.5": {
+        "losses": 29,
+        "sign_p": 0.0,
+        "ties": 1,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "gpt-6.2-astra": {
+        "losses": 27,
+        "sign_p": 0.0,
+        "ties": 3,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 17,
+        "sign_p": 0.007197,
+        "ties": 9,
+        "wins": 4
+      },
+      "prose": {
+        "losses": 16,
+        "sign_p": 0.229523,
+        "ties": 5,
+        "wins": 9
+      },
+      "qwen3.8-27b": {
+        "losses": 24,
+        "sign_p": 1e-05,
+        "ties": 4,
+        "wins": 2
+      }
+    },
+    "mistral": {
+      "base": {
+        "losses": 1,
+        "sign_p": 1,
+        "ties": 29,
+        "wins": 0
+      },
+      "baseno-ai-slop": {
+        "losses": 1,
+        "sign_p": 1,
+        "ties": 28,
+        "wins": 1
+      },
+      "basestop-slop": {
+        "losses": 1,
+        "sign_p": 1,
+        "ties": 28,
+        "wins": 1
+      },
+      "cadence": {
+        "losses": 0,
+        "sign_p": 0.0625,
+        "ties": 25,
+        "wins": 5
+      },
+      "checks": {
+        "consistent": 50,
+        "identical": 2,
+        "invalid": 1,
+        "tied": 126,
+        "unstable": 121
+      },
+      "claude-opus-5.5": {
+        "losses": 7,
+        "sign_p": 0.015625,
+        "ties": 23,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 4,
+        "sign_p": 0.125,
+        "ties": 26,
+        "wins": 0
+      },
+      "gpt-6.2-astra": {
+        "losses": 9,
+        "sign_p": 0.003906,
+        "ties": 21,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 9,
+        "sign_p": 0.06543,
+        "ties": 19,
+        "wins": 2
+      },
+      "prose": {
+        "losses": 2,
+        "sign_p": 0.453125,
+        "ties": 23,
+        "wins": 5
+      },
+      "qwen3.8-27b": {
+        "losses": 2,
+        "sign_p": 0.5,
+        "ties": 28,
+        "wins": 0
+      }
+    }
+  },
+  "public-voice03.report": {
+    "combined": {
+      "base": {
+        "losses": 28,
+        "sign_p": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "baseno-ai-slop": {
+        "losses": 10,
+        "sign_p": 0.454498,
+        "ties": 14,
+        "wins": 6
+      },
+      "basestop-slop": {
+        "losses": 12,
+        "sign_p": 0.503445,
+        "ties": 10,
+        "wins": 8
+      },
+      "cadence": {
+        "losses": 17,
+        "sign_p": 0.03469,
+        "ties": 7,
+        "wins": 6
+      },
+      "claude-opus-5.5": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 29,
+        "sign_p": 0.0,
+        "ties": 1,
+        "wins": 0
+      },
+      "gpt-6.2-astra": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 26,
+        "sign_p": 0.0,
+        "ties": 4,
+        "wins": 0
+      },
+      "prose": {
+        "losses": 20,
+        "sign_p": 0.004077,
+        "ties": 5,
+        "wins": 5
+      },
+      "qwen3.8-27b": {
+        "losses": 28,
+        "sign_p": 0.0,
+        "ties": 1,
+        "wins": 1
+      }
+    },
+    "gemma": {
+      "base": {
+        "losses": 28,
+        "sign_p": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "baseno-ai-slop": {
+        "losses": 10,
+        "sign_p": 0.454498,
+        "ties": 14,
+        "wins": 6
+      },
+      "basestop-slop": {
+        "losses": 12,
+        "sign_p": 0.359283,
+        "ties": 11,
+        "wins": 7
+      },
+      "cadence": {
+        "losses": 17,
+        "sign_p": 0.016901,
+        "ties": 8,
+        "wins": 5
+      },
+      "checks": {
+        "consistent": 251,
+        "identical": 11,
+        "tied": 2,
+        "unstable": 36
+      },
+      "claude-opus-5.5": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 29,
+        "sign_p": 0.0,
+        "ties": 1,
+        "wins": 0
+      },
+      "gpt-6.2-astra": {
+        "losses": 30,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 24,
+        "sign_p": 0.0,
+        "ties": 6,
+        "wins": 0
+      },
+      "prose": {
+        "losses": 20,
+        "sign_p": 0.001544,
+        "ties": 6,
+        "wins": 4
+      },
+      "qwen3.8-27b": {
+        "losses": 28,
+        "sign_p": 0.0,
+        "ties": 1,
+        "wins": 1
+      }
+    },
+    "mistral": {
+      "base": {
+        "losses": 4,
+        "sign_p": 0.125,
+        "ties": 26,
+        "wins": 0
+      },
+      "baseno-ai-slop": {
+        "losses": 0,
+        "sign_p": 1,
+        "ties": 30,
+        "wins": 0
+      },
+      "basestop-slop": {
+        "losses": 0,
+        "sign_p": 1,
+        "ties": 29,
+        "wins": 1
+      },
+      "cadence": {
+        "losses": 0,
+        "sign_p": 0.25,
+        "ties": 27,
+        "wins": 3
+      },
+      "checks": {
+        "consistent": 66,
+        "identical": 11,
+        "invalid": 1,
+        "tied": 106,
+        "unstable": 116
+      },
+      "claude-opus-5.5": {
+        "losses": 11,
+        "sign_p": 0.000977,
+        "ties": 19,
+        "wins": 0
+      },
+      "gemini-4-neon": {
+        "losses": 7,
+        "sign_p": 0.015625,
+        "ties": 23,
+        "wins": 0
+      },
+      "gpt-6.2-astra": {
+        "losses": 16,
+        "sign_p": 3.1e-05,
+        "ties": 14,
+        "wins": 0
+      },
+      "nemo": {
+        "losses": 13,
+        "sign_p": 0.000244,
+        "ties": 17,
+        "wins": 0
+      },
+      "prose": {
+        "losses": 2,
+        "sign_p": 0.6875,
+        "ties": 24,
+        "wins": 4
+      },
+      "qwen3.8-27b": {
+        "losses": 5,
+        "sign_p": 0.0625,
+        "ties": 25,
+        "wins": 0
+      }
+    }
+  },
+  "quiz-choice03.report": {
+    "gemma": {
+      "choice03": 42,
+      "missing": 42,
+      "original": 42
+    },
+    "mistral": {
+      "choice03": 37,
+      "missing": 42,
+      "original": 40
+    }
+  },
+  "quiz-clean04.report": {
+    "gemma": {
+      "clean04": 41,
+      "missing": 42,
+      "original": 42
+    },
+    "mistral": {
+      "clean04": 36,
+      "missing": 42,
+      "original": 40
+    }
+  },
+  "quiz-voice03.report": {
+    "gemma": {
+      "missing": 42,
+      "original": 42,
+      "voice03": 42
+    },
+    "mistral": {
+      "missing": 42,
+      "original": 40,
+      "voice03": 38
+    }
+  },
+  "social-choice03.report": {
+    "combined": {
+      "claude-social": {
+        "losses": 56,
+        "sign_p": 0.0,
+        "ties": 2,
+        "wins": 1
+      },
+      "tweet-v5": {
+        "losses": 10,
+        "sign_p": 0.0,
+        "ties": 7,
+        "wins": 54
+      },
+      "ugc-first": {
+        "losses": 2,
+        "sign_p": 0.0,
+        "ties": 0,
+        "wins": 57
+      },
+      "ugc-picked": {
+        "losses": 2,
+        "sign_p": 0.0,
+        "ties": 2,
+        "wins": 55
+      }
+    },
+    "gemma": {
+      "checks": {
+        "consistent": 209,
+        "unstable": 39
+      },
+      "claude-social": {
+        "losses": 52,
+        "sign_p": 0.0,
+        "ties": 6,
+        "wins": 1
+      },
+      "tweet-v5": {
+        "losses": 13,
+        "sign_p": 5e-06,
+        "ties": 9,
+        "wins": 49
+      },
+      "ugc-first": {
+        "losses": 1,
+        "sign_p": 0.0,
+        "ties": 13,
+        "wins": 45
+      },
+      "ugc-picked": {
+        "losses": 3,
+        "sign_p": 0.0,
+        "ties": 11,
+        "wins": 45
+      }
+    },
+    "mistral": {
+      "checks": {
+        "consistent": 215,
+        "invalid": 1,
+        "tied": 6,
+        "unstable": 26
+      },
+      "claude-social": {
+        "losses": 53,
+        "sign_p": 0.0,
+        "ties": 4,
+        "wins": 2
+      },
+      "tweet-v5": {
+        "losses": 1,
+        "sign_p": 0.0,
+        "ties": 25,
+        "wins": 45
+      },
+      "ugc-first": {
+        "losses": 2,
+        "sign_p": 0.0,
+        "ties": 1,
+        "wins": 56
+      },
+      "ugc-picked": {
+        "losses": 1,
+        "sign_p": 0.0,
+        "ties": 3,
+        "wins": 55
+      }
+    }
+  },
+  "social-clean04.report": {
+    "combined": {
+      "claude-social": {
+        "losses": 56,
+        "sign_p": 0.0,
+        "ties": 1,
+        "wins": 2
+      },
+      "tweet-v5": {
+        "losses": 12,
+        "sign_p": 0.0,
+        "ties": 6,
+        "wins": 53
+      },
+      "ugc-first": {
+        "losses": 4,
+        "sign_p": 0.0,
+        "ties": 4,
+        "wins": 51
+      },
+      "ugc-picked": {
+        "losses": 7,
+        "sign_p": 0.0,
+        "ties": 4,
+        "wins": 48
+      }
+    },
+    "gemma": {
+      "checks": {
+        "consistent": 199,
+        "unstable": 49
+      },
+      "claude-social": {
+        "losses": 54,
+        "sign_p": 0.0,
+        "ties": 3,
+        "wins": 2
+      },
+      "tweet-v5": {
+        "losses": 13,
+        "sign_p": 7.3e-05,
+        "ties": 15,
+        "wins": 43
+      },
+      "ugc-first": {
+        "losses": 5,
+        "sign_p": 0.0,
+        "ties": 15,
+        "wins": 39
+      },
+      "ugc-picked": {
+        "losses": 7,
+        "sign_p": 9e-06,
+        "ties": 16,
+        "wins": 36
+      }
+    },
+    "mistral": {
+      "checks": {
+        "consistent": 208,
+        "tied": 7,
+        "unstable": 33
+      },
+      "claude-social": {
+        "losses": 55,
+        "sign_p": 0.0,
+        "ties": 2,
+        "wins": 2
+      },
+      "tweet-v5": {
+        "losses": 2,
+        "sign_p": 0.0,
+        "ties": 26,
+        "wins": 43
+      },
+      "ugc-first": {
+        "losses": 2,
+        "sign_p": 0.0,
+        "ties": 6,
+        "wins": 51
+      },
+      "ugc-picked": {
+        "losses": 4,
+        "sign_p": 0.0,
+        "ties": 6,
+        "wins": 49
+      }
+    }
+  },
+  "social-voice03.report": {
+    "combined": {
+      "claude-social": {
+        "losses": 57,
+        "sign_p": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "tweet-v5": {
+        "losses": 18,
+        "sign_p": 0.00267,
+        "ties": 11,
+        "wins": 42
+      },
+      "ugc-first": {
+        "losses": 8,
+        "sign_p": 0.0,
+        "ties": 6,
+        "wins": 45
+      },
+      "ugc-picked": {
+        "losses": 10,
+        "sign_p": 2e-06,
+        "ties": 4,
+        "wins": 45
+      }
+    },
+    "gemma": {
+      "checks": {
+        "consistent": 192,
+        "unstable": 56
+      },
+      "claude-social": {
+        "losses": 54,
+        "sign_p": 0.0,
+        "ties": 4,
+        "wins": 1
+      },
+      "tweet-v5": {
+        "losses": 20,
+        "sign_p": 0.024746,
+        "ties": 13,
+        "wins": 38
+      },
+      "ugc-first": {
+        "losses": 6,
+        "sign_p": 8e-06,
+        "ties": 19,
+        "wins": 34
+      },
+      "ugc-picked": {
+        "losses": 9,
+        "sign_p": 0.001065,
+        "ties": 20,
+        "wins": 30
+      }
+    },
+    "mistral": {
+      "checks": {
+        "consistent": 207,
+        "tied": 9,
+        "unstable": 32
+      },
+      "claude-social": {
+        "losses": 55,
+        "sign_p": 0.0,
+        "ties": 4,
+        "wins": 0
+      },
+      "tweet-v5": {
+        "losses": 7,
+        "sign_p": 9e-06,
+        "ties": 28,
+        "wins": 36
+      },
+      "ugc-first": {
+        "losses": 7,
+        "sign_p": 0.0,
+        "ties": 5,
+        "wins": 47
+      },
+      "ugc-picked": {
+        "losses": 8,
+        "sign_p": 0.0,
+        "ties": 4,
+        "wins": 47
+      }
+    }
+  }
+}
