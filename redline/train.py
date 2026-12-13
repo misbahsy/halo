@@ -1,4 +1,4 @@
-"""A reproducible, single-GPU Halo SFT run over historical targets."""
+"""A reproducible, single-GPU Halo SFT or SMPO run over historical targets."""
 
 import hashlib
 import json
@@ -13,7 +13,7 @@ from pilot import RECIPE, prepare
 from transformers import AutoTokenizer
 
 
-def train(source: Path, output: Path):
+def train(source: Path, output: Path, method: str = "sft"):
     if output.exists():
         raise FileExistsError(output)
     subprocess.run(["nvidia-smi", "--query-gpu=name,memory.free", "--format=csv"], check=True)
@@ -34,7 +34,20 @@ def train(source: Path, output: Path):
         text = tokenizer.apply_chat_template(messages, tokenize=False)
         if text.count(config["assistant_message_template"]) != 1 or len(tokenizer.encode(text)) > 1024:
             raise ValueError(f"Check training row {row['id']}")
-        rows.append(json.dumps({"messages": messages}))
+        if method == "smpo":
+            if row["mode"] not in {"edit", "human-edit"}:
+                continue
+            rough = messages[0]["content"].split("\n\n", 1)[1]
+            if rough == messages[1]["content"]:
+                raise ValueError("Identical candidates")
+            pair = {
+                "prompt": messages[:1],
+                "chosen": messages[1:],
+                "rejected": [{"role": "assistant", "content": rough}],
+            }
+            rows.append(json.dumps(pair))
+        else:
+            rows.append(json.dumps({"messages": messages}))
     output.mkdir(parents=True)
     path = output / "train.jsonl"
     path.write_text("\n".join(rows) + "\n")
@@ -56,16 +69,32 @@ def train(source: Path, output: Path):
         save_only_model=True,
         output_dir=str((output / "adapter").resolve()),
     )
+    script = "scripts/training/sft.py"
+    if method == "smpo":
+        script = "scripts/training/preference/smpo.py"
+        for field in ("assistant_message_template", "conversation_field", "packing"):
+            config.pop(field)
+        config.update(
+            max_length=1536,
+            max_prompt_length=768,
+            learning_rate=0.000045,
+            num_train_epochs=1,
+            per_device_train_batch_size=2,
+            gradient_accumulation_steps=2,
+            chosen_sft_ratio=1.0,
+            beta=0.35,
+            initial_margin=0.0,
+            target_margin=0.12,
+            loss_type="smooth_lower_bound",
+        )
     config_path = output / "train.yaml"
     config_path.write_text(yaml.safe_dump(config, sort_keys=False))
     logging.info("Data SHA256 %s, %s rows before split", hashlib.sha256(source.read_bytes()).hexdigest(), len(rows))
-    subprocess.run(
-        [sys.executable, "scripts/training/sft.py", str(config_path.resolve())], cwd="/workspace", check=True
-    )
+    subprocess.run([sys.executable, script, str(config_path.resolve())], cwd="/workspace", check=True)
     if not list((output / "adapter").rglob("adapter_model.safetensors")):
         raise RuntimeError("No adapter saved")
 
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
-    train(Path(sys.argv[1]), Path(sys.argv[2]))
+    train(Path(sys.argv[1]), Path(sys.argv[2]), *sys.argv[3:])

@@ -95,19 +95,21 @@ def inputs(folder: str):
     retries=0,
     volumes={"/mnt/redline": cache},
 )
-def fit(selected: str, name: str):
+def fit(selected: str, name: str, method: str = "sft"):
+    if method not in ("sft", "smpo"):
+        raise ValueError(method)
     if not name.isalnum():
         raise ValueError("Use a short alphanumeric run name")
     source = Path(f"/tmp/{name}.jsonl")
     source.write_text(selected)
     output = Path("/mnt/redline/runs") / name
-    subprocess.run([sys.executable, "/opt/redline/train.py", str(source), str(output)], check=True)
+    subprocess.run([sys.executable, "/opt/redline/train.py", str(source), str(output), method], check=True)
     cache.commit()
 
 
 @app.local_entrypoint()
-def train(folder: str, name: str):
-    fit.remote((Path(folder) / "selected.jsonl").read_text(), name)
+def train(folder: str, name: str, method: str = "sft"):
+    fit.remote((Path(folder) / "selected.jsonl").read_text(), name, method)
 
 
 @app.local_entrypoint()
@@ -183,3 +185,60 @@ def skills(folder: str):
         guides[repo.split("/")[-1]] = "\n\n".join(content)
     payload = json.dumps({"holdout": rows, "guides": guides})
     (path / "examples-skills.json").write_text(sample.remote("skills", payload))
+
+
+@app.function(
+    image=image.add_local_file(HERE / "writer.py", "/opt/redline/writer.py"),
+    gpu="H200",
+    volumes={"/mnt/redline": cache},
+    timeout=1500,
+    cpu=8,
+    memory=98304,
+    max_containers=5,
+    retries=0,
+)
+def generate(request: str, run: str):
+    if not run.isalnum():
+        raise ValueError(run)
+    task = Path("/tmp/task.json")
+    task.write_text(request)
+    output = Path("/tmp/result.json")
+    subprocess.run([sys.executable, "/opt/redline/writer.py", str(task), run, str(output)], check=True)
+    return output.read_text()
+
+
+def queue(folder: str, name: str, run: str = "base", guide: str = ""):
+    path = Path(folder)
+    spec = json.loads((path / f"{name}.request.json").read_text())
+    if guide:
+        repo, revision, *files = next(r for r in GUIDES if r[0].endswith("/" + guide))
+        content = []
+        for file in files:
+            with urllib.request.urlopen(
+                f"https://raw.githubusercontent.com/{repo}/{revision}/{file}", timeout=20
+            ) as stream:
+                content.append(stream.read().decode())
+        pre = (
+            "\n\n".join(content)
+            + "\n\n## Current task\nUse the guidance above. Return only the finished text, without notes, self-evaluation, or a change summary.\n\n"
+        )
+        spec["prompts"] = [pre + p for p in spec["prompts"]]
+        spec["batch"] = 8
+    dest = path / f"{name}.{run}{guide}.json"
+    if dest.exists():
+        raise FileExistsError(dest)
+    return dest, generate.spawn(json.dumps(spec), run)
+
+
+@app.local_entrypoint()
+def write(folder: str, name: str, run: str = "base", guide: str = ""):
+    guides = ["", "stop-slop", "no-ai-slop"] if guide == "all" else [guide]
+    calls = [queue(folder, n, run, g) for g in guides for n in name.split(",")]
+    errors = []
+    for dest, job in calls:
+        try:
+            dest.write_text(job.get())
+        except Exception as exc:
+            errors.append(exc)
+    if errors:
+        raise ExceptionGroup("Writer job failures", errors)
