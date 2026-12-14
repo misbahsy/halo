@@ -1,0 +1,44 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Redline · The restraint test</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:30px 5vw;background:#f8f7ef;color:#202e25;font:16px/1.55 system-ui}header,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding-bottom:16px;border-bottom:2px solid}header b{font:italic bold 30px Georgia}small,h3{font:600 13px/1.5 monospace;color:#993e26;text-transform:uppercase;letter-spacing:.05em}h1,h2{font:normal clamp(32px,5.5vw,56px)/1.03 Georgia;letter-spacing:-.03em;margin:35px 0 14px}h2{font-size:30px}p{max-width:80ch}a{color:#194934}.scroll{overflow:auto}table{border-spacing:0;width:100%;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:9px 10px;border-bottom:1px solid #c9c9ba}th{font-size:14px}th:first-child,td:first-child{text-align:left}tr.focal{background:#174a37;color:white}button,select{background:#fffefa;border:1px solid #b7b4a7;border-radius:4px;font:inherit;padding:8px;max-width:100%;color:inherit}button{cursor:pointer}button:hover,button:focus{background:#154e39;color:white}label{font-size:14px;display:flex;align-items:center;gap:9px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:15px 0}article{padding:18px;background:#fffefa;border:1px solid #d9d6c8;border-radius:4px;min-width:0}h3{margin:0 0 10px}article div{font:18px/1.52 Georgia;white-space:pre-wrap;overflow-wrap:anywhere}article hr{border:0;border-top:1px solid #c9c9ba;margin:14px 0}.sub{color:#535c50;font-size:14px}footer{padding:22px 0;border-top:2px solid;font-size:14px;margin-top:32px}button:disabled{opacity:.5}@media(max-width:680px){.pair{grid-template-columns:1fr}header small{font-size:11px}}
+</style>
+<header><b>Redline</b><small>Private evaluation / technical editing</small></header>
+<h1>When should an editor stop?</h1>
+<p>We gave the same model the same instruction twice, in separate requests. One input was an archived paragraph. The other was a wordy version made by Gemma. The model never saw a label telling it which was which.</p>
+<div class=scroll><table id=switches></table></div>
+<p class=sub>270 pairs from Python, Prometheus and Click. “Both” means the model left the archive untouched and shortened the draft without a flagged number, code span, acronym or option change. These are mechanical checks. Some archived paragraphs benefit from editing; shorter answers can still lose facts.</p>
+<h2>Compare a pair</h2>
+<nav><label>Editor <select id=model></select></label><label>Show <select id=subset><option value=all>All pairs</option><option value=changed>Rewrote the archive</option><option value=copied>Copied the wordy input</option></select></label></nav>
+<div id=case><section class=pair><article><h3>Original archive</h3><div id=orig></div><hr><h3>Editor’s answer</h3><div id=clean></div></article><article><h3>Wordy version</h3><div id=draft></div><hr><h3>Editor’s answer</h3><div id=edited></div></article></section><a id=source target=_blank rel=noreferrer></a></div>
+<nav><button id=back>← Back</button><small id=count></small><button id=next>Next →</button></nav>
+<h2>Fresh draft test</h2>
+<p>200 more paragraphs from the same projects, disjoint from the first study. Higher SARI means closer agreement with the archived text about what to add, keep and delete. Lower flag counts are better.</p>
+<div class=scroll><table id=trial></table></div>
+<h2>Where the gains transfer</h2>
+<div class=scroll><table id=general></table></div>
+<p class=sub>Each column is its own SARI task. A dash means not evaluated. The main study includes 150 reconstructed drafts and 30 actual historical revisions. The external checks use 359 ASSET simplifications and 265 clarity or fluency edits from IteraTeR. No combined score.</p>
+<footer>White Circle Halo · private research · <a href="https://github.com/misbahsy/halo-private/tree/work/redline">Code and method</a> · <a href="https://huggingface.co/datasets/misbahsy/redline-cutline">Source attribution</a>. These results do not measure human preference.</footer>
+<script>
+const d=DATA_HERE, e=id=>document.getElementById(id);
+function show(id,rows){
+ for(const [i,r] of rows.entries()){
+  const tr=e(id).insertRow(); if(r[0]==='Cutline 08')tr.className='focal';
+  for(const x of r){let cell=document.createElement(i?'td':'th');cell.textContent=x;tr.append(cell)}
+ }
+}
+show('switches',d.switches);show('trial',d.trial);show('general',d.general);
+for(const [name,label] of Object.entries(d.labels))e('model').add(new Option(label,name));
+let i=0;
+function render(){
+ const name=e('model').value,k=e('subset').value;
+ const rows=d.cards.filter(c=>k==='all'||(k==='changed'?c[name][0]!==c.orig:c[name][1]===c.draft));
+ const c=rows[i];e('case').hidden=!c;e('count').textContent=c?(i+1)+' / '+rows.length:'No matching pairs';
+ e('back').disabled=!i;e('next').disabled=i+1>=rows.length;
+ if(!c)return;
+ e('source').href=c.url;e('source').textContent=c.source;
+ e('orig').textContent=c.orig;e('draft').textContent=c.draft;
+ e('clean').textContent=c[name][0]===c.orig?'Unchanged.':c[name][0];e('edited').textContent=c[name][1]===c.draft?'Unchanged.':c[name][1]
+}
+e('next').onclick=()=>{i++;render()};e('back').onclick=()=>{i--;render()};e('model').onchange=e('subset').onchange=()=>{i=0;render()};render();
+</script></html>

@@ -89,5 +89,18 @@
     "pool_sha256": "a0c6afaa2531882af0c3cbe79b7f6c25c84a2b735f8507a5fa6de6277e281f48",
     "rows_before_split": 1641,
     "seed": 42
+  },
+  {
+    "run": "line09",
+    "method": "lineedit",
+    "base_model": "thinkingmachines/Inkling-2-Mini",
+    "base_revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+    "rank": 16,
+    "size_bytes": 15471984,
+    "sha256": "5845e5fc975687f8408f0cf873bc8880d76ae79323053f99080f248770c687fa",
+    "pool": "lineedit",
+    "pool_sha256": "3584b2341c60a7140c6be5ccd88de36c273f7183eb190e574b20dc8e15a9a543",
+    "rows_before_split": 760,
+    "seed": 42
   }
 ]

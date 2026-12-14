@@ -332,3 +332,13 @@ def matched(folder: str, run: str):
             failures.append(exc)
     if failures:
         raise ExceptionGroup("Matched study", failures)
+
+
+@app.local_entrypoint()
+def paired(folder: str, name: str, run: str):
+    """Compare one adapter and the base model in one Modal app."""
+    tasks = [queue(folder, name, candidate) for candidate in ("base", run)]
+    for dest, job in tasks:
+        data = job.get()
+        with dest.open("x") as out:
+            out.write(data)
