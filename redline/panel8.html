@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redline | Cutline · Reader trial</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:2.5rem 5vw;max-width:1270px;background:#f9f7f0;color:#22271f;font:16px/1.55 system-ui,sans-serif}
+header,nav,section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:2px solid #20291f;padding-bottom:18px}b{font:italic bold 29px Georgia,serif}
+small,h3{font:600 13px monospace;letter-spacing:.07em;color:#a63325}h1{font:normal clamp(32px,5vw,56px)/1.03 Georgia,serif;margin:28px 0 16px;letter-spacing:-.03em}
+p{max-width:82ch}article{padding:22px;background:#fffefa;border:1px solid #d6d2c5;border-radius:5px;flex:1 1 360px;align-self:stretch;min-width:0}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:18px/1.54 Georgia,serif}h3{margin:0 0 12px}
+#source{margin:24px 0;border-left:3px solid #a63325;padding:0 18px}#source pre{font:16px/1.45 system-ui,sans-serif}
+button,select{border:1px solid #b1b0a6;background:#fffefa;color:#22271f;border-radius:5px;padding:12px 18px;font:600 15px system-ui;cursor:pointer}
+button:hover,button:focus-visible,button.on{background:#174935;color:white}button:disabled{opacity:.45;cursor:default}
+nav{margin:20px 0;justify-content:flex-start}footer{border-top:1px solid #bcb9b0;padding:18px 0;margin-top:28px;color:#575951;font-size:14px}
+a{color:inherit}label{display:block;margin:14px 0}textarea{font:inherit;width:100%;padding:8px;background:#fffefa;border:1px solid #bbb9aa}
+</style>
+<header><b>Redline</b><small id="step">READER STUDY</small></header>
+<main id="main"></main>
+<footer>Private research · Each input is a generated draft based on the credited documentation. Answers stay in this tab. Download your ballot before closing.</footer>
+<script>
+const data=DATA_HERE;
+const main=document.getElementById('main');
+const step=document.getElementById('step');
+let order=[],index=0;
+function make(tag,txt='',el=main){const n=document.createElement(tag);n.textContent=txt;el.append(n);return n}
+function button(label,action,el=main){const n=make('button',label,el);n.onclick=action;return n}
+function shuffle(arr){
+ for(let j=arr.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[arr[j],arr[k]]=[arr[k],arr[j]]}return arr
+}
+make('h1','Which rewrite would you publish?');
+make('p','Read the assignment, then two anonymous answers. Check the facts before judging the writing. A shorter answer can still be wrong. Pick a tie when neither has a clear edge.');
+make('p','Each round draws fresh paragraphs at random. Compare the trained model with plain Inkling, or sample all five alternatives. Names appear after the last vote. Save partial ballots before leaving.');
+function start(mixed){
+ const rivals=shuffle(Object.keys(data.cards[0].answers).filter(k=>k!==data.run));
+ const topics=shuffle(data.cards.map((r,i)=>i));
+ if(!mixed)rivals[0]='base';
+ order=topics.slice(0,mixed?15:12).map((i,j)=>({id:data.cards[i].id,i,systems:shuffle([data.run,rivals[mixed?j%rivals.length:0]]),vote:null,note:''}));view();
+}
+const options=make('nav');
+button('Matched pair · 12 drafts',()=>start(false),options);
+button('Five rivals · 15 drafts',()=>start(true),options);
+function download(){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(order,null,2)],{type:'application/json'}));a.download='cutline-'+Date.now()+'.json';a.click()
+}
+function view(){
+ main.replaceChildren();window.scrollTo(0,0);
+ if(index===order.length){
+  step.textContent='ROUND COMPLETE';make('h1','Your choices');
+  const n=order.filter(r=>r.systems[r.vote]===data.run).length,ties=order.filter(r=>r.vote<0).length;
+  make('p','Redline ('+data.run+'): '+n+' wins, '+(order.length-n-ties)+' losses, '+ties+' ties.');
+  const grouped={};
+  for(const item of order){
+    const other=item.systems.find(k=>k!==data.run);
+    const row=grouped[other]??=[0,0,0];
+    row[item.vote<0?1:item.systems[item.vote]===data.run?0:2]++;
+  }
+  make('h3','Redline wins / ties / losses');
+  for(const [key,v] of Object.entries(grouped))make('pre',key+'   '+v.join(' / '));
+  make('p','One reader, one round. Use independent readers to estimate how others would choose.');
+  button('Download ballot',download);return
+ }
+ const item=order[index],c=data.cards[item.i];
+ step.textContent='DRAFT '+(index+1)+' / '+order.length;
+ make('h1','Which reads better?');
+ const src=make('div');src.id='source';make('pre',c.task,src);
+ const a=make('a',c.source.author+' · '+c.source.license,src);
+ if(c.source.url.startsWith('https://')){a.href=c.source.url;a.target='_blank';a.rel='noreferrer'}
+ const pair=make('section');
+ for(let j=0;j<2;j++){
+  const card=make('article','',pair);make('h3',j?'B':'A',card);
+  make('pre',c.answers[item.systems[j]],card)
+ }
+ const vote=make('nav');
+ const controls=['Prefer A','Prefer B','Tie'].map((name,j)=>button(name,()=>{
+   item.vote=j===2?-1:j;refresh()
+ },vote));
+ const notes=make('label','Which fact or phrase mattered? (optional)');const input=make('textarea','',notes);
+ input.value=item.note;input.oninput=()=>item.note=input.value;
+ const nav=make('nav');button('Back',()=>{index--;view()},nav).disabled=!index;
+ const next=button(index===order.length-1?'Reveal results':'Next',()=>{index++;view()},nav);
+ button('Save ballot',download,nav);
+ function refresh(){
+  controls.forEach((b,j)=>{const selected=item.vote===(j===2?-1:j);b.classList.toggle('on',selected);b.setAttribute('aria-pressed',String(selected))});
+  next.disabled=item.vote===null
+ }
+ refresh()
+}
+</script></html>

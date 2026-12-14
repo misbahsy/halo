@@ -23,7 +23,7 @@ def train(source: Path, output: Path, method: str = "sft"):
     model = prepare()
     tokenizer = AutoTokenizer.from_pretrained(model)
     config = yaml.safe_load(RECIPE.read_text())
-    aligned = method in ("aligned", "cutline")
+    aligned = method in ("aligned", "cutline", "lineedit")
     cutline = method == "cutline"
     rows = []
     for line in source.read_text().splitlines():
@@ -31,15 +31,21 @@ def train(source: Path, output: Path, method: str = "sft"):
         messages = row["messages"]
         if row["snapshot"] >= "2022-11-01" or row["project"] == "denoland/manual":
             raise ValueError("Out of window or evaluation document")
-        if cutline and row["project"] in {"prometheus/docs", "pallets/click", "python/cpython"}:
+        if method in ("lineedit", "cutline") and row["project"] in {
+            "prometheus/docs",
+            "pallets/click",
+            "python/cpython",
+        }:
             raise ValueError("Held-out project")
         if hashlib.sha256(messages[-1]["content"].encode()).hexdigest() != row["id"]:
             raise ValueError("Target changed")
         text = tokenizer.apply_chat_template(messages, tokenize=False, reasoning_effort="none" if aligned else None)
         if text.count(config["assistant_message_template"]) != 1 or len(tokenizer.encode(text)) > 1024:
             raise ValueError(f"Check training row {row['id']}")
-        if method == "smpo":
-            if row["mode"] not in {"edit", "human-edit"}:
+        if method in ("smpo", "lineedit"):
+            if method == "lineedit" and row["kind"] not in ("assistant", "clutter"):
+                raise ValueError("Unexpected pair")
+            if method == "smpo" and row["mode"] not in {"edit", "human-edit"}:
                 continue
             rough = messages[0]["content"].split("\n\n", 1)[1]
             if rough == messages[1]["content"]:
@@ -49,6 +55,8 @@ def train(source: Path, output: Path, method: str = "sft"):
                 "chosen": messages[1:],
                 "rejected": [{"role": "assistant", "content": rough}],
             }
+            if method == "lineedit":
+                pair["effort"] = "none"
             rows.append(json.dumps(pair))
         else:
             item = {"messages": messages}
@@ -88,7 +96,7 @@ def train(source: Path, output: Path, method: str = "sft"):
             warmup_steps=6,
         )
     script = "scripts/training/sft.py"
-    if method == "smpo":
+    if method in ("smpo", "lineedit"):
         script = "scripts/training/preference/smpo.py"
         for field in ("assistant_message_template", "conversation_field", "packing"):
             config.pop(field)
@@ -104,6 +112,15 @@ def train(source: Path, output: Path, method: str = "sft"):
             initial_margin=0.0,
             target_margin=0.12,
             loss_type="smooth_lower_bound",
+        )
+    if method == "lineedit":
+        config.update(
+            per_device_train_batch_size=6,
+            gradient_accumulation_steps=1,
+            learning_rate=0.000032,
+            warmup_steps=6,
+            chosen_sft_ratio=0.6,
+            beta=0.5,
         )
     config_path = output / "train.yaml"
     config_path.write_text(yaml.safe_dump(config, sort_keys=False))

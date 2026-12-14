@@ -94,17 +94,21 @@ def ci(diff):
     }
 
 
-def score(folder, models):
-    key = read(folder / "edition", "key")
-    if Counter(r["kind"] for r in key) != {"assistant": 150, "clutter": 60, "proof": 60, "history": 30}:
+def score(folder, models, study="cut8"):
+    path, sizes = {
+        "cut8": ("edition", {"assistant": 150, "clutter": 60, "proof": 60, "history": 30}),
+        "line9": ("lineedit", {"assistant": 120, "clutter": 40, "proof": 40}),
+    }[study]
+    key = read(folder / path, "key")
+    if Counter(r["kind"] for r in key) != sizes:
         raise ValueError("Wrong key")
     replies = {"copy": [{"text": r["rough"], "stop": "stop"} for r in key]}
     for name in models:
-        replies[name] = read(folder, "cut8." + name)
+        replies[name] = read(folder, study + "." + name)
         if len(replies[name]) != len(key):
             raise ValueError(name)
     table = {}
-    for group in ["all", "assistant", "proof", "clutter", "history"]:
+    for group in ["all", *sizes]:
         ids = [i for i, r in enumerate(key) if r["kind"] == group or group == "all"]
         rows = [key[i] for i in ids]
         results = {}
@@ -118,7 +122,9 @@ def score(folder, models):
                 results[name].update(sari=float(scores[name][0]), operations=ops)
         for name, values in scores.items():
             if name not in (*BASES, "copy"):
-                results[name]["vs"] = {other: ci(values - scores[other]) for other in BASES if other in scores}
+                results[name]["vs"] = {
+                    other: ci(values - scores[other]) for other in scores if other not in (name, "copy")
+                }
         table[group] = results
     return table
 

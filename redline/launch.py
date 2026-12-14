@@ -97,7 +97,7 @@ def inputs(folder: str):
     volumes={"/mnt/redline": cache},
 )
 def fit(selected: str, name: str, method: str = "sft"):
-    if method not in ("sft", "smpo", "aligned", "cutline"):
+    if method not in ("sft", "smpo", "aligned", "cutline", "lineedit"):
         raise ValueError(method)
     if not name.isalnum():
         raise ValueError("Use a short alphanumeric run name")

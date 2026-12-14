@@ -1,0 +1,57 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Redline / Cutline · Editorial trials</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1200px;padding:26px 4vw;background:#f9f7f1;color:#202b23;font:16px/1.52 system-ui}header,nav,.flex{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{padding-bottom:15px;border-bottom:2px solid}header b{font:italic bold 30px Georgia}small,summary,h3{font:600 13px/1.5 monospace;color:#8e3526;text-transform:uppercase;letter-spacing:.06em}h1,h2{font:normal clamp(32px,5.5vw,56px)/1 Georgia;letter-spacing:-.03em;margin:32px 0 18px}h2{font-size:32px}p{max-width:80ch}a{color:#1a513b}a:hover{text-decoration-thickness:2px}.scroll{overflow:auto}table{border-spacing:0;width:100%;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:10px 13px;border-bottom:1px solid #c9c9ba}th{font-size:13px;font-weight:600}th:first-child,td:first-child{text-align:left}tr.focal{background:#154e39;color:white}tr.control{background:#ebe7dd}button,select,input{background:#fffefa;border:1px solid #b7b4a7;border-radius:4px;font:inherit;padding:9px;max-width:100%;color:inherit}button{cursor:pointer}button:hover,button:focus{background:#154e39;color:white}label{font-size:14px;display:flex;align-items:center;gap:9px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{padding:19px;background:#fffefa;border:1px solid #d9d6c8;border-radius:4px;min-width:0}article h3{margin-top:0}.prose{font:19px/1.5 Georgia;white-space:pre-wrap;overflow-wrap:anywhere}.src{padding:12px 0 12px 17px;border-left:3px solid #a13725;margin:20px 0}.sub{color:#545b52;font-size:14px}.tag{margin-top:16px;font-size:14px}details{margin:20px 0;border-top:1px solid #d9d6c8;padding:18px 0}summary{cursor:pointer}nav{justify-content:flex-start}footer{padding:24px 0;border-top:2px solid;font-size:14px;margin-top:36px}button:disabled{opacity:.5}@media(max-width:690px){.pair{grid-template-columns:1fr}button{padding:7px}header small{font-size:11px}}
+</style>
+<header><b>Redline</b><small>Cutline 08 &nbsp; / &nbsp; Private study</small></header>
+<h1>Editing developer documentation</h1>
+<p id=lead></p>
+<div class=scroll><table id=scores></table></div>
+<p class=sub>Draft and history: corpus SARI, higher is closer to a published edit. Flags: passages with any changed number, code span, long option or uppercase abbreviation. These include changes in formatting. Clean and clutter count exact matches. No unfinished answer was removed.</p>
+<details><summary>What changed across runs?</summary><div class=scroll><table id=seeds></table></div><p id=repeat class=sub></p></details>
+<h2>Read the edits</h2>
+<nav><label>Task <select id=group></select></label><label>Compare <select id=rival></select></label><label><input type=checkbox id=flags>Flagged Cutline edits only</label></nav>
+<div id=examples>
+<div class=src><small id=task></small><p class=prose id=original></p><a id=source rel=noreferrer target=_blank></a></div>
+<div class=pair><article><h3 id=leftname></h3><div class=prose id=left></div><div class=tag id=leftstat></div></article><article><h3>Cutline 08</h3><div class=prose id=right></div><div class=tag id=rightstat></div></article></div>
+<details id=ref><summary>Archived reference</summary><p class=prose id=gold></p></details></div>
+<div class=flex><button id=back>← Previous</button><small id=pos></small><button id=next>Next →</button></div>
+<footer>White Circle Halo · ft-inkling · <a href="https://huggingface.co/misbahsy/redline-cutline-inkling">Adapter</a> · <a href="https://huggingface.co/datasets/misbahsy/redline-cutline">Data and attribution</a> · <a href="https://github.com/misbahsy/halo-private/tree/work/redline">Code</a><p>Archived targets predate November 2022. Historical behavior may no longer apply. This page works offline and sends no votes. A reference score is not a human preference rating.</p></footer>
+<script>
+const d=DATA_HERE, el=id=>document.getElementById(id), f=n=>n.toFixed(2), r=d.scores;
+function row(table,cells,cls=''){
+ const tr=el(table).insertRow();tr.className=cls;
+ for(const value of cells){const cell=document.createElement(cls==='head'?'th':'td');cell.textContent=value;tr.append(cell)}
+}
+const delta=r.assistant.cut08.vs.base;
+el('lead').textContent='On 150 wordy drafts, the tuned model scored '+f(r.assistant.cut08.sari)+' and unmodified Inkling scored '+f(r.assistant.base.sari)+'. Difference: '+f(delta.delta)+' points. Paired 95% interval: '+delta.sentence95.map(f).join(' to ')+'; grouped by source file: '+delta.file95.map(f).join(' to ')+'.';
+row('scores',['System','Draft · 150','Flags / 300','Clean / 60','Clutter / 60','History · 30','Incomplete'],'head');
+for(const [k,v] of Object.entries(d.labels)){
+ row('scores',[v,f(r.assistant[k].sari),r.all[k].literals,r.proof[k].exact,r.clutter[k].exact,f(r.history[k].sari),r.all[k].incomplete],k==='cut08'?'focal':k==='base'?'control':'');
+ if(k!=='cut08')el('rival').add(new Option(v,k));
+}
+row('seeds',['Batch seed','Inkling','Cutline','Difference'],'head');
+for(const [seed,b] of Object.entries(d.repeat.base)){
+ const a=d.repeat.cut08[seed];row('seeds',[seed,f(b.assistant),f(a.assistant),f(a.assistant-b.assistant)]);
+}
+el('repeat').textContent='Greedy decoding, one training seed. The first run uses the original order. The other two shuffle examples before batching to check numerical sensitivity. They are not independent training runs.';
+for(const [k,v] of Object.entries(d.groups))el('group').add(new Option(v,k));
+let i=0;
+function render(){
+ const k=el('group').value, rival=el('rival').value, rows=d.cards.filter(c=>c.kind===k&&(!el('flags').checked||c.answers.cut08.flag));
+ const c=rows[i];el('examples').hidden=!c;
+ el('pos').textContent=c?(i+1)+' / '+rows.length:'No matching passages';el('next').disabled=i+1>=rows.length;el('back').disabled=i<=0;
+ if(!c)return;
+ el('original').textContent=c.rough;el('task').textContent=d.groups[k]+' · '+c.rough.trim().split(/\s+/).length+' words';
+ el('ref').hidden=!c.target;el('ref').open=false;el('gold').textContent=c.target;
+ el('source').textContent=c.author;el('source').href=c.url;
+ el('leftname').textContent=d.labels[rival];
+ for(const [id,name] of [['left',rival],['right','cut08']]){
+  const o=c.answers[name];el(id).textContent=o.text;
+  el(id+'stat').textContent=(o.text.match(/\S+/g)||[]).length+' words'+(o.flag?' · Check literals':'')+(o.stop!=='stop'?' · Incomplete':'');
+ }
+}
+el('back').onclick=()=>{i--;render()};el('next').onclick=()=>{i++;render()};
+for(const id of ['rival','flags','group'])el(id).onchange=()=>{if(id!=='rival')i=0;render()};
+render();
+</script></html>

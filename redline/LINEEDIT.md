@@ -1,0 +1,7 @@
+# Line edit / preference trial
+
+Cut08's separate notes check invented a flag, and five of its eight short editing challenges were copied. This is an unsatisfactory editor even if the archival score improves. Keep that trial and report it.
+
+Test the hypothesis that a focused preference adapter edits rough inputs more decisively. Start again at Inkling. Select up to 640 screened assistant pairs across projects plus up to 120 clutter edits from the same training pool. Teach the published answer over verbatim copying. No simulated claims of human preference. Do not train it on note expansion. SMPO, seed 42, one epoch. No selection among checkpoints.
+
+Before viewing any answers for this trial, set aside a fresh 120 assistant drafts, 40 clean controls and 40 clutter edits. Block overlaps with both sides of the old study and all prior training rows of Cutline. Same source projects and generator as before: this tests fresh paragraphs, not a new population of authors. Use a matched single-pass prompt. Compare to base Inkling, Cut08, Cadence, Nemotron and both editorial prompts. Keep the same primary SARI, paired bootstrap and guardrails as Cutline. Also report unchanged rough drafts, text length, and regenerated code or numbers. A copy can't win by being safe; a model that loses important information can't win by compressing harder. Prior test items are only regressions, not confirmation. The earlier study remains the original primary comparison.
