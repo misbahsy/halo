@@ -42,3 +42,15 @@ def test_missing_literal_and_truncated_output_are_counted():
     rows = [{"rough": "Use --limit 20. Never skip ID.", "target": "Use --limit 20. Never skip ID."}]
     obs = diagnostics(rows, [{"text": "Use --limit 10.", "stop": "length"}])
     assert obs["n"] == obs["incomplete"] == obs["literals"] == obs["cues"] == 1
+
+
+def test_fallback_never_uses_invented_switch():
+    from routes9 import choose  # noqa: PLC0415
+
+    doc = "It is important to set the --ttl flag to 60."
+    first = {"text": doc, "stop": "stop"}
+    good = {"text": "Set --ttl to 60.", "stop": "stop"}
+    bad = {"text": "Set --cache-ttl to 60.", "stop": "stop"}
+    assert choose(doc, first, bad) == (first, "original")
+    assert choose(doc, bad, good) == (good, "retry")
+    assert choose(doc, good, bad) == (good, "first")

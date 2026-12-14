@@ -63,3 +63,29 @@ The 95% paired bootstrap interval for align05 minus Stop Slop is [−0.08, +0.99
 The six exported adapter files were checked against their SHA-256 digests. Ruff passed. Three focused editor/scorer tests passed. We exercised the editor on a new file through the Modal CLI, and checked task navigation, side-by-side output selection, claim rendering and private voting in headless Chrome on the mini. No smoke-test votes are counted as preferences.
 
 The Halo 1.3.0 Hopper image on Modal reported 725 passes, 26 failures, 19 errors and four skips in the conventions/Redline run. Issues included the container's kernel port range and missing /proc/self/clear_refs. A separate ARM Linux CPU environment on the mini reran the eleven affected Halo modules: 197 passed and three failed. We ran those three on untouched base d18283633f241412d888c2d9a3c3858698be38bd with public model configuration access. The two configuration fetches then passed. The gpt_oss case in test_ep_grad_scoring.py::test_routing_pinned_on_its_own_picks_changes_nothing still failed the >0.9999 cosine threshold for model.layers.0.self_attn.k_proj.bias, as it did in the Hopper image. There were no changes under halo/ or tests/. Do not describe the entire suite as green.
+
+## Cutline · single-pass technical editing
+
+Protocol: [def300fe](CUTLINE.md). The first complete one-epoch candidate was cut08. This is a positive result on matching archival prose **for reconstructed assistant drafts**. It is not a win on real revision histories, ASSET simplification or demonstrated reader preference.
+
+| System | Draft SARI (150) | Strict flags on drafts | Flags overall (300) | Exact proof (60) | Exact recovery (60) | History SARI (30) |
+|---|---:|---:|---:|---:|---:|---:|
+| Cutline | 64.57 | 2 | 3 | 57 | 48 | 37.64 |
+| Inkling | 53.46 | 5 | 12 | 46 | 1 | 41.27 |
+| No AI Slop + Inkling | 55.15 | 8 | 17 | 39 | 2 | 43.27 |
+| Stop Slop + Inkling | 53.56 | 4 | 14 | 37 | 2 | 41.98 |
+| Cadence | 50.93 | 77 | 151 | 0 | 0 | 35.63 |
+| Nemotron | 41.59 | 26 | 50 | 38 | 0 | 31.15 |
+| Unedited input | 23.54 | 0 | 0 | 60 | 0 | 30.10 |
+
+The primary lift is +11.11 SARI over the original model, with a 95% matched bootstrap interval of +8.45 to +13.73 by paragraph and +8.53 to +13.53 by file. Against No AI Slop, the strongest other system, it was +9.42 (+6.80 to +11.99 by paragraph). Intervals are unadjusted. Full scores are included in cut08-results.json. The controlled recovery result was measured on scripted filler; don't generalize it to natural edits. Prompt guides wrap the same task in the source author's instructions. The two external models use the pinned settings in engine.py, not Inkling's greedy decoder.
+
+On 150 reconstructed drafts, the adapter reduced 9,673 words to 7,490. It copied 17 inputs unchanged, reproduced one archive text exactly, and had 35 cue mismatches. Reference phrasing is not uniquely correct. Our strict checker counts formatting differences: in 69 of Cadence's 77 flagged drafts the second pass over the raw strings found no unmatched number, option, abbreviation or code substring after ignoring spacing and backticks. That secondary heuristic cannot confirm factual fidelity. Rejecting unfinished generations, changed literals, odd backticks or changed counts of numbers withheld three Cutline drafts, for 64.15 guarded SARI. This fallback is separate from the model score.
+
+ASSET regression: 45.11 vs 49.26 for the base; difference interval [−5.26, −3.08]. Cutline copied 66 of 359 and truncated one. On a small additional diagnostic it returned five of eight wordy short passages unchanged and all six clean controls unchanged. It changed an explicit option in the notes task from `--ttl` to `--cache-ttl` and introduced `--cache`. Don't use this checkpoint to author arbitrary commands.
+
+Training took 154.8 seconds in the Halo trainer on an H200 (outside initialization, archival work or scoring), loss 0.473, development loss 0.3086. No reader votes are counted in these numbers. [Reproduction and private weights](REPRODUCE.md).
+
+With shuffled batches, SARI was 64.95 vs 53.60 (seed 43) and 65.05 vs 53.32 (seed 44). Counting the primary run, the three-run mean was 64.86 vs 53.46. All runs lost to base on real historical revisions. Shuffling changes left padding and batch peers under greedy decoding. This is not independent retraining.
+
+Comprehension diagnostic: Gemma and Qwen answered 59/60 correctly in both option orders for the raw sources, base Inkling and Cutline; each abstained on all 60 blank controls. Both missed the same question about Atlas and Finch even for the source. That test never queried the name of the cache option, and cannot rule out the observed fabrication.

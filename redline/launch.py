@@ -264,7 +264,7 @@ def edit(source: str, dest: str, run: str, mode: str = "edit"):
     from lessons import PRESS  # noqa: PLC0415
     from recast import NOTES, anchors, from_notes  # noqa: PLC0415
 
-    if mode in ("cutline", "notes", "copyedit", "safe"):
+    if mode in ("cutline", "notes", "copyedit", "safe", "retry"):
         from cutline import input_text  # noqa: PLC0415
 
         prompt = input_text("proof" if mode == "copyedit" else mode, original)
@@ -282,8 +282,23 @@ def edit(source: str, dest: str, run: str, mode: str = "edit"):
         prompt = (PRESS if mode == "press" else PROFILE) + "Edit this for a developer:\n\n" + original
     else:
         prompt = instructions[mode] + "\n\n" + original
-    request = {"prompts": [prompt], "params": {"max_tokens": {"tight": 180, "recast": 512}.get(mode, 600)}}
+    request = {
+        "prompts": [prompt],
+        "params": {"max_tokens": {"tight": 180, "recast": 512, "retry": 320}.get(mode, 600)},
+    }
     answer = json.loads(generate.remote(json.dumps(request), run))[0]
+    if mode == "retry":
+        from routes9 import choose, retry  # noqa: PLC0415
+
+        if retry(original, answer):
+            alternate = json.loads(generate.remote(json.dumps(request), "base"))[0]
+            answer, route = choose(original, answer, alternate)
+            logging.info("Second pass decision: %s", route)
+            if route == "original":
+                logging.warning("Withholding both edits; saving the original.")
+                with output.open("x") as out:
+                    out.write(original)
+                return
     if mode == "safe":
         from guard8 import risk  # noqa: PLC0415
 

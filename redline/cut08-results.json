@@ -1,0 +1,873 @@
+{
+  "primary": {
+    "all": {
+      "copy": {
+        "n": 300,
+        "copies": 300,
+        "exact": 60,
+        "incomplete": 0,
+        "literals": 0,
+        "cues": 101,
+        "input_words": 17805,
+        "output_words": 17805,
+        "reference_words": 14648
+      },
+      "base": {
+        "n": 300,
+        "copies": 46,
+        "exact": 47,
+        "incomplete": 0,
+        "literals": 12,
+        "cues": 103,
+        "input_words": 17805,
+        "output_words": 12479,
+        "reference_words": 14648
+      },
+      "baseno-ai-slop": {
+        "n": 300,
+        "copies": 43,
+        "exact": 42,
+        "incomplete": 2,
+        "literals": 17,
+        "cues": 111,
+        "input_words": 17805,
+        "output_words": 13612,
+        "reference_words": 14648
+      },
+      "basestop-slop": {
+        "n": 300,
+        "copies": 37,
+        "exact": 41,
+        "incomplete": 1,
+        "literals": 14,
+        "cues": 120,
+        "input_words": 17805,
+        "output_words": 12734,
+        "reference_words": 14648
+      },
+      "cadence": {
+        "n": 300,
+        "copies": 0,
+        "exact": 0,
+        "incomplete": 0,
+        "literals": 151,
+        "cues": 145,
+        "input_words": 17805,
+        "output_words": 19690,
+        "reference_words": 14648
+      },
+      "nemo": {
+        "n": 300,
+        "copies": 39,
+        "exact": 38,
+        "incomplete": 0,
+        "literals": 50,
+        "cues": 161,
+        "input_words": 17805,
+        "output_words": 10906,
+        "reference_words": 14648
+      },
+      "cut08": {
+        "n": 300,
+        "copies": 105,
+        "exact": 107,
+        "incomplete": 0,
+        "literals": 3,
+        "cues": 44,
+        "input_words": 17805,
+        "output_words": 15135,
+        "reference_words": 14648
+      }
+    },
+    "assistant": {
+      "copy": {
+        "n": 150,
+        "copies": 150,
+        "exact": 0,
+        "incomplete": 0,
+        "literals": 0,
+        "cues": 76,
+        "input_words": 9673,
+        "output_words": 9673,
+        "reference_words": 7040,
+        "sari": 23.535340338357397,
+        "operations": [
+          0.0,
+          70.60602101507219,
+          0.0
+        ]
+      },
+      "base": {
+        "n": 150,
+        "copies": 0,
+        "exact": 0,
+        "incomplete": 0,
+        "literals": 5,
+        "cues": 70,
+        "input_words": 9673,
+        "output_words": 5689,
+        "reference_words": 7040,
+        "sari": 53.46138371273642,
+        "operations": [
+          16.99549218790259,
+          68.96166630098493,
+          74.42699264932173
+        ]
+      },
+      "baseno-ai-slop": {
+        "n": 150,
+        "copies": 1,
+        "exact": 1,
+        "incomplete": 0,
+        "literals": 8,
+        "cues": 69,
+        "input_words": 9673,
+        "output_words": 5952,
+        "reference_words": 7040,
+        "sari": 55.149541526854705,
+        "operations": [
+          17.699034615732458,
+          72.21558530115738,
+          75.5340046636743
+        ]
+      },
+      "basestop-slop": {
+        "n": 150,
+        "copies": 0,
+        "exact": 2,
+        "incomplete": 0,
+        "literals": 4,
+        "cues": 77,
+        "input_words": 9673,
+        "output_words": 5525,
+        "reference_words": 7040,
+        "sari": 53.559144125856044,
+        "operations": [
+          18.285732199591383,
+          68.06732804741999,
+          74.32437213055675
+        ]
+      },
+      "cadence": {
+        "n": 150,
+        "copies": 0,
+        "exact": 0,
+        "incomplete": 0,
+        "literals": 77,
+        "cues": 79,
+        "input_words": 9673,
+        "output_words": 9653,
+        "reference_words": 7040,
+        "sari": 50.93225866583464,
+        "operations": [
+          16.25454645905834,
+          70.57648319985482,
+          65.96574633859075
+        ]
+      },
+      "nemo": {
+        "n": 150,
+        "copies": 0,
+        "exact": 0,
+        "incomplete": 0,
+        "literals": 26,
+        "cues": 99,
+        "input_words": 9673,
+        "output_words": 4692,
+        "reference_words": 7040,
+        "sari": 41.58516211955328,
+        "operations": [
+          7.787840518382087,
+          48.69215159142436,
+          68.27549424885339
+        ]
+      },
+      "cut08": {
+        "n": 150,
+        "copies": 17,
+        "exact": 1,
+        "incomplete": 0,
+        "literals": 2,
+        "cues": 35,
+        "input_words": 9673,
+        "output_words": 7490,
+        "reference_words": 7040,
+        "sari": 64.57302844789994,
+        "operations": [
+          33.896624215218345,
+          83.35246054038528,
+          76.47000058809618
+        ],
+        "vs": {
+          "base": {
+            "delta": 11.111644735163523,
+            "sentence95": [
+              8.446601352048443,
+              13.730846303316765
+            ],
+            "file95": [
+              8.531795153171975,
+              13.53317054321133
+            ]
+          },
+          "baseno-ai-slop": {
+            "delta": 9.423486921045239,
+            "sentence95": [
+              6.80055931385646,
+              11.985123905061386
+            ],
+            "file95": [
+              6.572551547197024,
+              11.977587885243578
+            ]
+          },
+          "basestop-slop": {
+            "delta": 11.0138843220439,
+            "sentence95": [
+              8.172175470137669,
+              13.820788891380953
+            ],
+            "file95": [
+              8.276449812960852,
+              13.596130301502606
+            ]
+          },
+          "cadence": {
+            "delta": 13.640769782065306,
+            "sentence95": [
+              11.027213441674505,
+              16.243991796532434
+            ],
+            "file95": [
+              10.595285372397335,
+              16.47236617223909
+            ]
+          },
+          "nemo": {
+            "delta": 22.987866328346662,
+            "sentence95": [
+              20.065910969006996,
+              25.90871079131901
+            ],
+            "file95": [
+              20.00241026009238,
+              25.8417642203012
+            ]
+          }
+        }
+      }
+    },
+    "clutter": {
+      "copy": {
+        "n": 60,
+        "copies": 60,
+        "exact": 0,
+        "incomplete": 0,
+        "literals": 0,
+        "cues": 20,
+        "input_words": 3603,
+        "output_words": 3603,
+        "reference_words": 3067
+      },
+      "base": {
+        "n": 60,
+        "copies": 0,
+        "exact": 1,
+        "incomplete": 0,
+        "literals": 4,
+        "cues": 23,
+        "input_words": 3603,
+        "output_words": 2453,
+        "reference_words": 3067
+      },
+      "baseno-ai-slop": {
+        "n": 60,
+        "copies": 0,
+        "exact": 2,
+        "incomplete": 0,
+        "literals": 4,
+        "cues": 23,
+        "input_words": 3603,
+        "output_words": 2686,
+        "reference_words": 3067
+      },
+      "basestop-slop": {
+        "n": 60,
+        "copies": 0,
+        "exact": 2,
+        "incomplete": 0,
+        "literals": 5,
+        "cues": 23,
+        "input_words": 3603,
+        "output_words": 2486,
+        "reference_words": 3067
+      },
+      "cadence": {
+        "n": 60,
+        "copies": 0,
+        "exact": 0,
+        "incomplete": 0,
+        "literals": 34,
+        "cues": 32,
+        "input_words": 3603,
+        "output_words": 3979,
+        "reference_words": 3067
+      },
+      "nemo": {
+        "n": 60,
+        "copies": 1,
+        "exact": 0,
+        "incomplete": 0,
+        "literals": 16,
+        "cues": 43,
+        "input_words": 3603,
+        "output_words": 1988,
+        "reference_words": 3067
+      },
+      "cut08": {
+        "n": 60,
+        "copies": 7,
+        "exact": 48,
+        "incomplete": 0,
+        "literals": 1,
+        "cues": 4,
+        "input_words": 3603,
+        "output_words": 3120,
+        "reference_words": 3067
+      }
+    },
+    "proof": {
+      "copy": {
+        "n": 60,
+        "copies": 60,
+        "exact": 60,
+        "incomplete": 0,
+        "literals": 0,
+        "cues": 0,
+        "input_words": 3589,
+        "output_words": 3589,
+        "reference_words": 3589
+      },
+      "base": {
+        "n": 60,
+        "copies": 46,
+        "exact": 46,
+        "incomplete": 0,
+        "literals": 3,
+        "cues": 0,
+        "input_words": 3589,
+        "output_words": 3591,
+        "reference_words": 3589
+      },
+      "baseno-ai-slop": {
+        "n": 60,
+        "copies": 39,
+        "exact": 39,
+        "incomplete": 2,
+        "literals": 5,
+        "cues": 8,
+        "input_words": 3589,
+        "output_words": 4184,
+        "reference_words": 3589
+      },
+      "basestop-slop": {
+        "n": 60,
+        "copies": 37,
+        "exact": 37,
+        "incomplete": 1,
+        "literals": 4,
+        "cues": 6,
+        "input_words": 3589,
+        "output_words": 3883,
+        "reference_words": 3589
+      },
+      "cadence": {
+        "n": 60,
+        "copies": 0,
+        "exact": 0,
+        "incomplete": 0,
+        "literals": 28,
+        "cues": 15,
+        "input_words": 3589,
+        "output_words": 3851,
+        "reference_words": 3589
+      },
+      "nemo": {
+        "n": 60,
+        "copies": 38,
+        "exact": 38,
+        "incomplete": 0,
+        "literals": 7,
+        "cues": 0,
+        "input_words": 3589,
+        "output_words": 3584,
+        "reference_words": 3589
+      },
+      "cut08": {
+        "n": 60,
+        "copies": 57,
+        "exact": 57,
+        "incomplete": 0,
+        "literals": 0,
+        "cues": 0,
+        "input_words": 3589,
+        "output_words": 3589,
+        "reference_words": 3589
+      }
+    },
+    "history": {
+      "copy": {
+        "n": 30,
+        "copies": 30,
+        "exact": 0,
+        "incomplete": 0,
+        "literals": 0,
+        "cues": 5,
+        "input_words": 940,
+        "output_words": 940,
+        "reference_words": 952,
+        "sari": 30.098426717951355,
+        "operations": [
+          0.0,
+          90.29528015385407,
+          0.0
+        ]
+      },
+      "base": {
+        "n": 30,
+        "copies": 0,
+        "exact": 0,
+        "incomplete": 0,
+        "literals": 0,
+        "cues": 10,
+        "input_words": 940,
+        "output_words": 746,
+        "reference_words": 952,
+        "sari": 41.27226158432959,
+        "operations": [
+          15.14979771217334,
+          72.42362119517007,
+          36.24336584564536
+        ]
+      },
+      "baseno-ai-slop": {
+        "n": 30,
+        "copies": 3,
+        "exact": 0,
+        "incomplete": 0,
+        "literals": 0,
+        "cues": 11,
+        "input_words": 940,
+        "output_words": 790,
+        "reference_words": 952,
+        "sari": 43.26813275084864,
+        "operations": [
+          15.801757453787294,
+          77.3614765090633,
+          36.641164289695325
+        ]
+      },
+      "basestop-slop": {
+        "n": 30,
+        "copies": 0,
+        "exact": 0,
+        "incomplete": 0,
+        "literals": 1,
+        "cues": 14,
+        "input_words": 940,
+        "output_words": 840,
+        "reference_words": 952,
+        "sari": 41.975326161542,
+        "operations": [
+          12.058815156655305,
+          76.2411898616611,
+          37.6259734663096
+        ]
+      },
+      "cadence": {
+        "n": 30,
+        "copies": 0,
+        "exact": 0,
+        "incomplete": 0,
+        "literals": 12,
+        "cues": 19,
+        "input_words": 940,
+        "output_words": 2207,
+        "reference_words": 952,
+        "sari": 35.63496667014627,
+        "operations": [
+          2.539946719895358,
+          80.94757864273711,
+          23.417374647806337
+        ]
+      },
+      "nemo": {
+        "n": 30,
+        "copies": 0,
+        "exact": 0,
+        "incomplete": 0,
+        "literals": 1,
+        "cues": 19,
+        "input_words": 940,
+        "output_words": 642,
+        "reference_words": 952,
+        "sari": 31.15458177384079,
+        "operations": [
+          7.3108578107047855,
+          52.587022896874316,
+          33.56586461394327
+        ]
+      },
+      "cut08": {
+        "n": 30,
+        "copies": 24,
+        "exact": 1,
+        "incomplete": 0,
+        "literals": 0,
+        "cues": 5,
+        "input_words": 940,
+        "output_words": 936,
+        "reference_words": 952,
+        "sari": 37.64344708737947,
+        "operations": [
+          9.959227297441647,
+          90.2685497078828,
+          12.702564256813972
+        ],
+        "vs": {
+          "base": {
+            "delta": -3.6288144969501204,
+            "sentence95": [
+              -11.071331872233364,
+              4.336159898684793
+            ],
+            "file95": [
+              -9.715933556977761,
+              6.227740728433614
+            ]
+          },
+          "baseno-ai-slop": {
+            "delta": -5.624685663469172,
+            "sentence95": [
+              -12.753279426021832,
+              1.9314068355274219
+            ],
+            "file95": [
+              -12.243305828084067,
+              2.9244093009905976
+            ]
+          },
+          "basestop-slop": {
+            "delta": -4.331879074162529,
+            "sentence95": [
+              -12.048108100149294,
+              3.9643595380477232
+            ],
+            "file95": [
+              -10.485429148500554,
+              4.619681785335803
+            ]
+          },
+          "cadence": {
+            "delta": 2.0084804172332014,
+            "sentence95": [
+              -4.552642533062699,
+              9.712578121272927
+            ],
+            "file95": [
+              -3.8569853653281547,
+              10.165823308642711
+            ]
+          },
+          "nemo": {
+            "delta": 6.488865313538682,
+            "sentence95": [
+              0.05056048135602006,
+              13.870847955810849
+            ],
+            "file95": [
+              1.9318051611903735,
+              13.153187403904617
+            ]
+          }
+        }
+      }
+    }
+  },
+  "gates": {
+    "positive_primary": true,
+    "positive_file": true,
+    "literals_primary": true,
+    "literals_total": true,
+    "restraint": true
+  },
+  "projects": {
+    "pallets/click": {
+      "count": 14,
+      "sari": {
+        "base": 53.78,
+        "baseno-ai-slop": 53.0,
+        "basestop-slop": 49.62,
+        "cadence": 49.56,
+        "nemo": 41.9,
+        "cut08": 60.22
+      }
+    },
+    "prometheus/docs": {
+      "count": 61,
+      "sari": {
+        "base": 49.78,
+        "baseno-ai-slop": 54.33,
+        "basestop-slop": 51.69,
+        "cadence": 51.52,
+        "nemo": 39.51,
+        "cut08": 62.48
+      }
+    },
+    "python/cpython": {
+      "count": 75,
+      "sari": {
+        "base": 55.9,
+        "baseno-ai-slop": 55.97,
+        "basestop-slop": 55.4,
+        "cadence": 50.79,
+        "nemo": 42.89,
+        "cut08": 66.82
+      }
+    }
+  },
+  "guarded": {
+    "base": {
+      "flags": {
+        "literal": 5,
+        "quantity count": 1
+      },
+      "breakdown": {
+        "abbreviation/option": 2,
+        "missing code": 1,
+        "surface only": 2
+      },
+      "guarded_sari": 53.27358338616517
+    },
+    "cut08": {
+      "flags": {
+        "literal": 2,
+        "quantity count": 1
+      },
+      "breakdown": {
+        "new code": 1,
+        "surface only": 1
+      },
+      "guarded_sari": 64.14651854037989
+    },
+    "baseno-ai-slop": {
+      "flags": {
+        "literal": 8,
+        "quantity count": 1
+      },
+      "breakdown": {
+        "surface only": 4,
+        "abbreviation/option": 3,
+        "number": 1
+      },
+      "guarded_sari": 54.4939180223923
+    },
+    "basestop-slop": {
+      "flags": {
+        "literal": 4,
+        "quantity count": 1
+      },
+      "breakdown": {
+        "surface only": 3,
+        "abbreviation/option": 1
+      },
+      "guarded_sari": 53.20570659611366
+    },
+    "cadence": {
+      "flags": {
+        "literal": 77
+      },
+      "breakdown": {
+        "surface only": 69,
+        "number": 5,
+        "abbreviation/option": 3
+      },
+      "guarded_sari": 42.93194279825951
+    },
+    "nemo": {
+      "flags": {
+        "literal": 26,
+        "quantity count": 1
+      },
+      "breakdown": {
+        "abbreviation/option": 9,
+        "missing code": 4,
+        "surface only": 12,
+        "new code": 1
+      },
+      "guarded_sari": 43.92204741178684
+    }
+  },
+  "repeats": {
+    "base": {
+      "42": {
+        "incomplete": 0,
+        "literals": 12,
+        "assistant": 53.46138371273641,
+        "history": 41.27226158432959,
+        "clutter": 1,
+        "proof": 46
+      },
+      "43": {
+        "incomplete": 0,
+        "literals": 12,
+        "assistant": 53.5974023441896,
+        "history": 41.72254139687056,
+        "clutter": 1,
+        "proof": 46
+      },
+      "44": {
+        "incomplete": 0,
+        "literals": 12,
+        "assistant": 53.322960031904245,
+        "history": 41.8451972084742,
+        "clutter": 1,
+        "proof": 47
+      }
+    },
+    "cut08": {
+      "42": {
+        "incomplete": 0,
+        "literals": 3,
+        "assistant": 64.57302844789994,
+        "history": 37.64344708737947,
+        "clutter": 48,
+        "proof": 57
+      },
+      "43": {
+        "incomplete": 0,
+        "literals": 4,
+        "assistant": 64.949759994198,
+        "history": 39.72656930842624,
+        "clutter": 48,
+        "proof": 57
+      },
+      "44": {
+        "incomplete": 0,
+        "literals": 2,
+        "assistant": 65.04747607323888,
+        "history": 39.72656930842624,
+        "clutter": 48,
+        "proof": 57
+      }
+    }
+  },
+  "asset": {
+    "copy": {
+      "copies": 359,
+      "incomplete": 0,
+      "complete_n": 321,
+      "complete_only": 20.639579996441057,
+      "add": 0.0,
+      "keep": 62.20147904061501,
+      "delete": 0.0,
+      "sari": 20.73382634687167
+    },
+    "base": {
+      "copies": 4,
+      "incomplete": 0,
+      "complete_n": 321,
+      "complete_only": 49.23793621488067,
+      "add": 17.241298330871327,
+      "keep": 62.10998158143527,
+      "delete": 68.4284236863342,
+      "sari": 49.25990119954693
+    },
+    "baseno-ai-slop": {
+      "copies": 11,
+      "incomplete": 1,
+      "complete_n": 321,
+      "complete_only": 48.22259535030771,
+      "add": 15.296483435413109,
+      "keep": 63.08344268190868,
+      "delete": 66.14781261019618,
+      "sari": 48.17591290917266
+    },
+    "basestop-slop": {
+      "copies": 8,
+      "incomplete": 0,
+      "complete_n": 321,
+      "complete_only": 48.638778238071886,
+      "add": 15.463395844536416,
+      "keep": 61.97922484745947,
+      "delete": 68.12504024385751,
+      "sari": 48.52255364528446
+    },
+    "cadence": {
+      "copies": 19,
+      "incomplete": 36,
+      "complete_n": 321,
+      "complete_only": 36.50334385852031,
+      "add": 5.5028388709279294,
+      "keep": 62.30227294555434,
+      "delete": 40.997659196005834,
+      "sari": 36.26759033749604
+    },
+    "nemo": {
+      "copies": 2,
+      "incomplete": 0,
+      "complete_n": 321,
+      "complete_only": 47.233147797226856,
+      "add": 15.269142151474492,
+      "keep": 55.33517782442336,
+      "delete": 71.30793824853123,
+      "sari": 47.304086074809696
+    },
+    "cut08": {
+      "copies": 66,
+      "incomplete": 1,
+      "complete_n": 321,
+      "complete_only": 45.31602039439829,
+      "add": 14.00656217729725,
+      "keep": 64.31858791816701,
+      "delete": 57.01963242953795,
+      "sari": 45.11492750833407,
+      "delta95": {
+        "base": [
+          -5.2580372928359935,
+          -3.077204828798984
+        ],
+        "baseno-ai-slop": [
+          -4.168984561061346,
+          -1.9788875907807568
+        ],
+        "basestop-slop": [
+          -4.562952272484169,
+          -2.343562395838717
+        ],
+        "cadence": [
+          7.433269634498239,
+          10.172838628049865
+        ],
+        "nemo": [
+          -3.545156575781134,
+          -0.9142177206860254
+        ]
+      }
+    }
+  },
+  "questions": {
+    "qwen": {
+      "source": 59,
+      "blank": 60,
+      "base": 59,
+      "cut08": 59
+    },
+    "gemma": {
+      "source": 59,
+      "blank": 60,
+      "base": 59,
+      "cut08": 59
+    }
+  }
+}
