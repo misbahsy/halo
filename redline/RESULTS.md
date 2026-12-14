@@ -103,3 +103,46 @@ The Cutline vs line09 difference alone was inconclusive (file interval for line0
 The external IteraTeR check scored 35.95 for both adapters vs 39.42 for Inkling. Grouping whitespace-normalized inputs by intent (198 distinct tasks with one or more references) gave 36.09, 36.13 and 40.10 respectively. Both adapters also lost to Inkling on ASSET.
 
 Exploratory paired diagnostic: send the same editing instruction on 270 archival originals and their wordy drafts, separately. Cutline left 240 originals unchanged, shortened 240 drafts and did both with the checked literal sets intact in 208 pairs. Line09 did both on 190 pairs, Inkling on 4, Nemotron and Cadence on 0. The guarded retry with plain Inkling did both on 11. Exact copying is not always preferable, and the additional diagnostic reuses earlier cases. See followup-results.json.
+
+## General editing and the rewrite panel
+
+Folio used 2,317 examples before the train/development split. Every target traces to a snapshot before November 2022; that filter does not prove authorship. The set included human sentence edits, aligned Wikipedia sentences, paragraph revisions and 290 artificial single-error repairs. Halo trained a rank-16 adapter from the original Inkling 2 Mini for one epoch, seed 42. See [the design](FOLIO.md) and [aggregate measurements](folio10-results.json).
+
+| Task | Plain Inkling | Cutline | Folio |
+|---|---:|---:|---:|
+| Clarity and fluency · IteraTeR, 265 | 39.42 | 35.95 | 35.86 |
+| Simplification · ASSET, 359 | 49.26 | 45.11 | 29.24 |
+| Correction · JFLEG, 732 | 65.36 | 58.44 | 55.55 |
+| Correction · same JFLEG rows, GLEU | 62.32 | 58.77 | 56.23 |
+| Technical drafts · 120 | 54.46 | 61.24 | 55.63 |
+
+Higher is better. Except where labeled GLEU, scores are corpus SARI, measuring agreement with reference edits on which words and phrases to add, keep or delete. Both metrics can penalize good paraphrases. None measures reader preference. JFLEG excludes 15 of 747 rows and uses a shared tokenizer, so the scores cannot be compared with leaderboard entries.
+
+The primary difference for Folio vs plain Inkling was −3.56 points (paired 95% interval by document −5.08 to −1.48). Against Cutline it was −0.09 (−0.45 to +0.69). Grouping repeated prompts into 198 distinct tasks did not reverse the result: 40.10 plain, 36.09 Cutline, 36.01 Folio. One IteraTeR reply per model, one ASSET reply for each adapter and two plain Inkling JFLEG replies were incomplete. We scored them all.
+
+Cutline looked stronger on fluency in isolation. Routing clarity to plain Inkling and fluency to Cutline scored 39.17 on the exploratory rows, then 40.90 on 258 unused development rows from 27 other documents. On those documents plain Inkling scored 42.90, Cutline 38.36 and Folio 36.98. The split lost 2.00 points to plain Inkling (95% document interval −3.89 to −0.06). We rejected this split.
+
+Desk uses plain Inkling first on the four sentence sets below. When output is incomplete or protected literals change it tries Cutline, then returns the input if neither passes. This is a post hoc replay of the CLI with saved responses. The checks can reject valid edits, miss meaning changes and do not prove that a sentence is correct.
+
+| Set | Desk SARI | Cutline alone | Plain Inkling alone | Retried | Both withheld |
+|---|---:|---:|---:|---:|---:|
+| IteraTeR test | 39.53 | 35.95 | 39.42 | 8 | 2 |
+| IteraTeR development | 42.19 | 38.36 | 42.90 | 9 | 4 |
+| ASSET | 49.19 | 45.11 | 49.26 | 7 | 2 |
+| JFLEG subset | 65.10 | 58.44 | 65.36 | 12 | 7 |
+
+For the original 30-draft prose panel, Folio copied 27 drafts unchanged. The second, exploratory panel tests Desk's explicit rewrite mode. It accepted two Folio outputs, used plain Inkling on 25 and kept the input on three. Neither the number of changed drafts nor a result from that panel would establish a win for Folio alone. No independent human votes at preparation time. The two panels have distinct private keys.
+
+## Blind reader study
+
+Use **redline-rewrite-panel.zip** for the editor with the retry enabled. Give three independent readers one different HTML each. They should not see the scorecard, discuss the drafts or consult the originals until they finish. Each reader sees all 30 drafts once, against ten outputs from each opponent. Across the panel, each prompt meets each opponent once. Each side appears equally often. Return one final downloaded JSON per reader. No names needed. Save progress before closing; the file works offline.
+
+Opponents: GPT-6.2 Astra, Claude Opus 5.5 and Gemini 4 Neon, as named by [Slashy](https://labs.slashy.com/prose-test.json). The answers are archived, not live API calls. We verified the same draft and user instruction. Providers' generation settings and serving details are unknown. The comparison is of a system which can retry against one published response per opponent. Treat these 30 prompts as exploratory: they informed development and the retry decision.
+
+The earlier **redline-blind-panel.zip** tests raw Folio. Keep that study separate, with different readers if run. The private key for each stays on the mini. Neither historical preferences, team pilot feedback, automated scores nor browser tests count as votes. Report wins, losses, ties, neither and coverage separately for each opponent. With three readers there is just one judgment per pairing. Do not treat the 90 judgments as 90 independent people.
+
+## General paragraph editing • ten development examples
+
+Two instructions, same base model, one batch. The general editor starts with the more direct instruction. If a response drops a detected qualification, changes a protected literal or stops early it tries the lighter instruction, then returns the input if both fail. The qualification check was added after seeing a tentative shipping recommendation become a command. It also blocked some useful changes, since words like “may” can be filler. This check cannot establish meaning preservation.
+
+On these ten hand-written examples, the final replay took 398 words to 280. Two drafts stayed exactly the same. No labelers scored these examples, brevity is not a quality score, and these examples shaped the design. The live service can differ from these batched outputs.

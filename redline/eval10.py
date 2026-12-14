@@ -15,8 +15,8 @@ MODELS = ("base", "cut08", "folio10")
 
 
 def tasks(folder, task):
-    if task == "itera":
-        return [dict(r, refs=[r["target"]]) for r in read(folder, "itera.key")]
+    if task in ("itera", "intent"):
+        return [dict(r, refs=[r["target"]]) for r in read(folder, task + ".key")]
     if task == "jf10":
         cases = read(folder, "jf10.key")
     elif task == "asset":

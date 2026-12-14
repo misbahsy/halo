@@ -1,0 +1,1340 @@
+{
+  "folio10.report": {
+    "itera": {
+      "base": {
+        "sari": 39.422160141002166,
+        "normalized_exact": 17,
+        "n": 265,
+        "copies": 3,
+        "incomplete": 1,
+        "input_words": 9090,
+        "output_words": 8873,
+        "delta": {
+          "cut08": {
+            "delta": 3.4711279459784095,
+            "sentence95": [
+              1.5747457207192144,
+              5.316614862565713
+            ],
+            "file95": [
+              1.2051579379566504,
+              5.300854020652612
+            ]
+          },
+          "folio10": {
+            "delta": 3.5624870482987703,
+            "sentence95": [
+              1.700392989117086,
+              5.3705256443733935
+            ],
+            "file95": [
+              1.48402981585753,
+              5.081681827962754
+            ]
+          }
+        }
+      },
+      "cut08": {
+        "sari": 35.95103219502376,
+        "normalized_exact": 25,
+        "n": 265,
+        "copies": 9,
+        "incomplete": 1,
+        "input_words": 9090,
+        "output_words": 8872,
+        "delta": {
+          "base": {
+            "delta": -3.4711279459784095,
+            "sentence95": [
+              -5.316614862565714,
+              -1.574745720719217
+            ],
+            "file95": [
+              -5.300854020652615,
+              -1.2051579379566524
+            ]
+          },
+          "folio10": {
+            "delta": 0.09135910232036082,
+            "sentence95": [
+              -0.7013649318851634,
+              1.0032825270028831
+            ],
+            "file95": [
+              -0.45403880575864636,
+              0.6871322263415993
+            ]
+          }
+        }
+      },
+      "folio10": {
+        "sari": 35.859673092703396,
+        "normalized_exact": 25,
+        "n": 265,
+        "copies": 12,
+        "incomplete": 1,
+        "input_words": 9090,
+        "output_words": 8928,
+        "delta": {
+          "base": {
+            "delta": -3.5624870482987703,
+            "sentence95": [
+              -5.3705256443733935,
+              -1.7003929891170877
+            ],
+            "file95": [
+              -5.081681827962754,
+              -1.48402981585753
+            ]
+          },
+          "cut08": {
+            "delta": -0.09135910232036082,
+            "sentence95": [
+              -1.0032825270028836,
+              0.7013649318851628
+            ],
+            "file95": [
+              -0.6871322263415995,
+              0.4540388057586462
+            ]
+          }
+        }
+      }
+    },
+    "asset": {
+      "base": {
+        "sari": 49.25990119954693,
+        "normalized_exact": 13,
+        "n": 359,
+        "copies": 4,
+        "incomplete": 0,
+        "input_words": 7078,
+        "output_words": 8238,
+        "delta": {
+          "cut08": {
+            "delta": 4.144973691212861,
+            "sentence95": [
+              3.077204828798984,
+              5.258037292835992
+            ],
+            "file95": [
+              3.053442104984232,
+              5.307464851540487
+            ]
+          },
+          "folio10": {
+            "delta": 20.015753083141323,
+            "sentence95": [
+              18.574744861548975,
+              21.410295339951603
+            ],
+            "file95": [
+              18.520534352532984,
+              21.41900538889683
+            ]
+          }
+        }
+      },
+      "cut08": {
+        "sari": 45.11492750833407,
+        "normalized_exact": 33,
+        "n": 359,
+        "copies": 66,
+        "incomplete": 1,
+        "input_words": 7078,
+        "output_words": 7445,
+        "delta": {
+          "base": {
+            "delta": -4.144973691212861,
+            "sentence95": [
+              -5.258037292835994,
+              -3.077204828798984
+            ],
+            "file95": [
+              -5.307464851540487,
+              -3.0534421049842324
+            ]
+          },
+          "folio10": {
+            "delta": 15.870779391928462,
+            "sentence95": [
+              14.37416310422823,
+              17.320594031678173
+            ],
+            "file95": [
+              14.333093545773052,
+              17.28111543248973
+            ]
+          }
+        }
+      },
+      "folio10": {
+        "sari": 29.244148116405608,
+        "normalized_exact": 38,
+        "n": 359,
+        "copies": 209,
+        "incomplete": 1,
+        "input_words": 7078,
+        "output_words": 7091,
+        "delta": {
+          "base": {
+            "delta": -20.015753083141323,
+            "sentence95": [
+              -21.410295339951603,
+              -18.574744861548975
+            ],
+            "file95": [
+              -21.419005388896835,
+              -18.520534352532984
+            ]
+          },
+          "cut08": {
+            "delta": -15.870779391928462,
+            "sentence95": [
+              -17.320594031678176,
+              -14.37416310422823
+            ],
+            "file95": [
+              -17.28111543248973,
+              -14.333093545773052
+            ]
+          }
+        }
+      }
+    },
+    "jf10": {
+      "base": {
+        "sari": 65.35785822605938,
+        "normalized_exact": 299,
+        "n": 732,
+        "copies": 0,
+        "incomplete": 2,
+        "input_words": 13755,
+        "output_words": 12572,
+        "delta": {
+          "cut08": {
+            "delta": 6.918878913728044,
+            "sentence95": [
+              5.825945900648244,
+              8.08803061289353
+            ],
+            "file95": [
+              5.788625533828169,
+              8.096975631532594
+            ]
+          },
+          "folio10": {
+            "delta": 9.808581979595239,
+            "sentence95": [
+              8.674866209197667,
+              11.004858911361646
+            ],
+            "file95": [
+              8.66291175429489,
+              10.961640706239226
+            ]
+          }
+        }
+      },
+      "cut08": {
+        "sari": 58.438979312331334,
+        "normalized_exact": 330,
+        "n": 732,
+        "copies": 4,
+        "incomplete": 0,
+        "input_words": 13755,
+        "output_words": 12426,
+        "delta": {
+          "base": {
+            "delta": -6.918878913728044,
+            "sentence95": [
+              -8.08803061289353,
+              -5.825945900648244
+            ],
+            "file95": [
+              -8.096975631532594,
+              -5.788625533828169
+            ]
+          },
+          "folio10": {
+            "delta": 2.889703065867195,
+            "sentence95": [
+              2.092991591523891,
+              3.677206066318691
+            ],
+            "file95": [
+              2.088501531726471,
+              3.693363877887523
+            ]
+          }
+        }
+      },
+      "folio10": {
+        "sari": 55.54927624646414,
+        "normalized_exact": 317,
+        "n": 732,
+        "copies": 4,
+        "incomplete": 0,
+        "input_words": 13755,
+        "output_words": 12440,
+        "delta": {
+          "base": {
+            "delta": -9.808581979595239,
+            "sentence95": [
+              -11.004858911361646,
+              -8.674866209197669
+            ],
+            "file95": [
+              -10.961640706239228,
+              -8.66291175429489
+            ]
+          },
+          "cut08": {
+            "delta": -2.889703065867195,
+            "sentence95": [
+              -3.677206066318691,
+              -2.092991591523891
+            ],
+            "file95": [
+              -3.693363877887523,
+              -2.0885015317264712
+            ]
+          }
+        }
+      }
+    },
+    "technical": {
+      "all": {
+        "copy": {
+          "n": 200,
+          "copies": 200,
+          "exact": 40,
+          "incomplete": 0,
+          "literals": 0,
+          "cues": 86,
+          "input_words": 12717,
+          "output_words": 12717,
+          "reference_words": 10087
+        },
+        "base": {
+          "n": 200,
+          "copies": 30,
+          "exact": 31,
+          "incomplete": 0,
+          "literals": 9,
+          "cues": 72,
+          "input_words": 12717,
+          "output_words": 8540,
+          "reference_words": 10087
+        },
+        "cut08": {
+          "n": 200,
+          "copies": 51,
+          "exact": 69,
+          "incomplete": 0,
+          "literals": 5,
+          "cues": 50,
+          "input_words": 12717,
+          "output_words": 10557,
+          "reference_words": 10087
+        },
+        "folio10": {
+          "n": 200,
+          "copies": 52,
+          "exact": 61,
+          "incomplete": 0,
+          "literals": 6,
+          "cues": 48,
+          "input_words": 12717,
+          "output_words": 10814,
+          "reference_words": 10087
+        }
+      },
+      "assistant": {
+        "copy": {
+          "n": 120,
+          "copies": 120,
+          "exact": 0,
+          "incomplete": 0,
+          "literals": 0,
+          "cues": 69,
+          "input_words": 8160,
+          "output_words": 8160,
+          "reference_words": 5876,
+          "sari": 23.44036542729725,
+          "operations": [
+            0.0,
+            70.32109628189176,
+            0.0
+          ]
+        },
+        "base": {
+          "n": 120,
+          "copies": 0,
+          "exact": 0,
+          "incomplete": 0,
+          "literals": 4,
+          "cues": 54,
+          "input_words": 8160,
+          "output_words": 4781,
+          "reference_words": 5876,
+          "sari": 54.46280864683333,
+          "operations": [
+            17.004826922738022,
+            70.53941865920694,
+            75.84418035855504
+          ]
+        },
+        "cut08": {
+          "n": 120,
+          "copies": 12,
+          "exact": 2,
+          "incomplete": 0,
+          "literals": 4,
+          "cues": 48,
+          "input_words": 8160,
+          "output_words": 6314,
+          "reference_words": 5876,
+          "sari": 61.24096442912759,
+          "operations": [
+            27.97105620812017,
+            81.86578722173553,
+            73.88604985752704
+          ],
+          "vs": {
+            "base": {
+              "delta": 6.778155782294256,
+              "sentence95": [
+                3.4009773652721327,
+                9.869516219602945
+              ],
+              "file95": [
+                3.1548194023298066,
+                9.996751456041668
+              ]
+            },
+            "folio10": {
+              "delta": 5.610541409707103,
+              "sentence95": [
+                2.312375247111507,
+                8.836925274274355
+              ],
+              "file95": [
+                2.253565084469593,
+                8.8500067296391
+              ]
+            }
+          }
+        },
+        "folio10": {
+          "n": 120,
+          "copies": 17,
+          "exact": 2,
+          "incomplete": 0,
+          "literals": 6,
+          "cues": 45,
+          "input_words": 8160,
+          "output_words": 6525,
+          "reference_words": 5876,
+          "sari": 55.63042301942048,
+          "operations": [
+            21.801271453965228,
+            79.59064408144096,
+            65.49935352285526
+          ],
+          "vs": {
+            "base": {
+              "delta": 1.1676143725871526,
+              "sentence95": [
+                -2.1739447627043345,
+                4.385025304059495
+              ],
+              "file95": [
+                -2.5087803560092805,
+                4.458450984698986
+              ]
+            },
+            "cut08": {
+              "delta": -5.610541409707103,
+              "sentence95": [
+                -8.836925274274355,
+                -2.312375247111513
+              ],
+              "file95": [
+                -8.850006729639105,
+                -2.253565084469595
+              ]
+            }
+          }
+        }
+      },
+      "clutter": {
+        "copy": {
+          "n": 40,
+          "copies": 40,
+          "exact": 0,
+          "incomplete": 0,
+          "literals": 0,
+          "cues": 17,
+          "input_words": 2529,
+          "output_words": 2529,
+          "reference_words": 2183
+        },
+        "base": {
+          "n": 40,
+          "copies": 0,
+          "exact": 1,
+          "incomplete": 0,
+          "literals": 4,
+          "cues": 16,
+          "input_words": 2529,
+          "output_words": 1729,
+          "reference_words": 2183
+        },
+        "cut08": {
+          "n": 40,
+          "copies": 3,
+          "exact": 31,
+          "incomplete": 0,
+          "literals": 1,
+          "cues": 1,
+          "input_words": 2529,
+          "output_words": 2195,
+          "reference_words": 2183
+        },
+        "folio10": {
+          "n": 40,
+          "copies": 5,
+          "exact": 29,
+          "incomplete": 0,
+          "literals": 0,
+          "cues": 1,
+          "input_words": 2529,
+          "output_words": 2224,
+          "reference_words": 2183
+        }
+      },
+      "proof": {
+        "copy": {
+          "n": 40,
+          "copies": 40,
+          "exact": 40,
+          "incomplete": 0,
+          "literals": 0,
+          "cues": 0,
+          "input_words": 2028,
+          "output_words": 2028,
+          "reference_words": 2028
+        },
+        "base": {
+          "n": 40,
+          "copies": 30,
+          "exact": 30,
+          "incomplete": 0,
+          "literals": 1,
+          "cues": 2,
+          "input_words": 2028,
+          "output_words": 2030,
+          "reference_words": 2028
+        },
+        "cut08": {
+          "n": 40,
+          "copies": 36,
+          "exact": 36,
+          "incomplete": 0,
+          "literals": 0,
+          "cues": 1,
+          "input_words": 2028,
+          "output_words": 2048,
+          "reference_words": 2028
+        },
+        "folio10": {
+          "n": 40,
+          "copies": 30,
+          "exact": 30,
+          "incomplete": 0,
+          "literals": 0,
+          "cues": 2,
+          "input_words": 2028,
+          "output_words": 2065,
+          "reference_words": 2028
+        }
+      }
+    }
+  },
+  "folio10.grouped": {
+    "all": {
+      "base": {
+        "sari": 40.09582962384269,
+        "n": 198,
+        "vs_base": {
+          "delta": 0.0,
+          "sentence95": [
+            0.0,
+            0.0
+          ],
+          "file95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "cut08": {
+        "sari": 36.08840510396416,
+        "n": 198,
+        "vs_base": {
+          "delta": -4.007424519878526,
+          "sentence95": [
+            -5.977729086400669,
+            -2.100524833205255
+          ],
+          "file95": [
+            -5.7404591329861,
+            -1.898908573022933
+          ]
+        }
+      },
+      "folio10": {
+        "sari": 36.005736465520755,
+        "n": 198,
+        "vs_base": {
+          "delta": -4.090093158321935,
+          "sentence95": [
+            -5.944447478289825,
+            -2.221752160017882
+          ],
+          "file95": [
+            -5.48934917345895,
+            -2.16917280641219
+          ]
+        }
+      }
+    },
+    "clarity": {
+      "base": {
+        "sari": 35.669845418912146,
+        "n": 131,
+        "vs_base": {
+          "delta": 0.0,
+          "sentence95": [
+            0.0,
+            0.0
+          ],
+          "file95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "cut08": {
+        "sari": 30.71506766035239,
+        "n": 131,
+        "vs_base": {
+          "delta": -4.954777758559757,
+          "sentence95": [
+            -6.779835371804697,
+            -3.193806460075455
+          ],
+          "file95": [
+            -6.93248901699986,
+            -2.9332840195097964
+          ]
+        }
+      },
+      "folio10": {
+        "sari": 30.896319195981246,
+        "n": 131,
+        "vs_base": {
+          "delta": -4.773526222930901,
+          "sentence95": [
+            -6.363367679706867,
+            -3.1897904770637755
+          ],
+          "file95": [
+            -6.28812114679812,
+            -3.205417149547152
+          ]
+        }
+      }
+    },
+    "fluency": {
+      "base": {
+        "sari": 56.69540097723479,
+        "n": 67,
+        "vs_base": {
+          "delta": 0.0,
+          "sentence95": [
+            0.0,
+            0.0
+          ],
+          "file95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "cut08": {
+        "sari": 60.52083873912836,
+        "n": 67,
+        "vs_base": {
+          "delta": 3.8254377618935678,
+          "sentence95": [
+            -2.7742832254783316,
+            8.985197534197324
+          ],
+          "file95": [
+            -2.900170237313828,
+            8.709586937210577
+          ]
+        }
+      },
+      "folio10": {
+        "sari": 59.67895211772929,
+        "n": 67,
+        "vs_base": {
+          "delta": 2.983551140494498,
+          "sentence95": [
+            -3.798864347216423,
+            8.317359309577691
+          ],
+          "file95": [
+            -4.071789881931238,
+            8.001535327103772
+          ]
+        }
+      }
+    }
+  },
+  "folio10.gleu": {
+    "copy": 40.8007,
+    "base": 62.3227,
+    "cut08": 58.7693,
+    "folio10": 56.225899999999996
+  },
+  "intent11.report": {
+    "itera": {
+      "all": {
+        "base": {
+          "n": 265,
+          "copies": 3,
+          "exact": 1,
+          "incomplete": 1,
+          "literals": 25,
+          "cues": 13,
+          "input_words": 9090,
+          "output_words": 8873,
+          "reference_words": 8694,
+          "sari": 39.422160141002166
+        },
+        "cut08": {
+          "n": 265,
+          "copies": 9,
+          "exact": 4,
+          "incomplete": 1,
+          "literals": 23,
+          "cues": 12,
+          "input_words": 9090,
+          "output_words": 8872,
+          "reference_words": 8694,
+          "sari": 35.951032195023764
+        },
+        "folio10": {
+          "n": 265,
+          "copies": 12,
+          "exact": 3,
+          "incomplete": 1,
+          "literals": 23,
+          "cues": 12,
+          "input_words": 9090,
+          "output_words": 8928,
+          "reference_words": 8694,
+          "sari": 35.859673092703396
+        },
+        "intent": {
+          "n": 265,
+          "copies": 5,
+          "exact": 4,
+          "incomplete": 1,
+          "literals": 26,
+          "cues": 14,
+          "input_words": 9090,
+          "output_words": 8877,
+          "reference_words": 8694,
+          "sari": 39.173281082452185,
+          "vs": {
+            "base": {
+              "delta": -0.24887905854998138,
+              "sentence95": [
+                -1.0489180925979442,
+                0.530456013165921
+              ],
+              "file95": [
+                -1.1316503509690796,
+                0.6528528253830553
+              ]
+            },
+            "cut08": {
+              "delta": 3.222248887428421,
+              "sentence95": [
+                1.4575610438712694,
+                4.95433448713596
+              ],
+              "file95": [
+                0.9893396470835365,
+                4.906095500730788
+              ]
+            },
+            "folio10": {
+              "delta": 3.313607989748789,
+              "sentence95": [
+                1.61335155639745,
+                4.98006208763046
+              ],
+              "file95": [
+                1.3896917061970582,
+                4.720119588559811
+              ]
+            }
+          }
+        }
+      },
+      "clarity": {
+        "base": {
+          "n": 181,
+          "copies": 3,
+          "exact": 0,
+          "incomplete": 1,
+          "literals": 24,
+          "cues": 12,
+          "input_words": 6464,
+          "output_words": 6291,
+          "reference_words": 6055,
+          "sari": 35.455249036350175
+        },
+        "cut08": {
+          "n": 181,
+          "copies": 7,
+          "exact": 0,
+          "incomplete": 1,
+          "literals": 21,
+          "cues": 10,
+          "input_words": 6464,
+          "output_words": 6286,
+          "reference_words": 6055,
+          "sari": 30.69837123916213
+        },
+        "folio10": {
+          "n": 181,
+          "copies": 10,
+          "exact": 0,
+          "incomplete": 1,
+          "literals": 21,
+          "cues": 10,
+          "input_words": 6464,
+          "output_words": 6326,
+          "reference_words": 6055,
+          "sari": 30.860030920311647
+        },
+        "intent": {
+          "n": 181,
+          "copies": 3,
+          "exact": 0,
+          "incomplete": 1,
+          "literals": 24,
+          "cues": 12,
+          "input_words": 6464,
+          "output_words": 6291,
+          "reference_words": 6055,
+          "sari": 35.455249036350175,
+          "vs": {
+            "base": {
+              "delta": 0.0,
+              "sentence95": [
+                0.0,
+                0.0
+              ],
+              "file95": [
+                0.0,
+                0.0
+              ]
+            },
+            "cut08": {
+              "delta": 4.756877797188043,
+              "sentence95": [
+                3.0299831260928243,
+                6.722572885743117
+              ],
+              "file95": [
+                2.747338602373429,
+                6.644547574060308
+              ]
+            },
+            "folio10": {
+              "delta": 4.595218116038527,
+              "sentence95": [
+                2.960973799905288,
+                6.319534648009859
+              ],
+              "file95": [
+                3.045170414716358,
+                6.0345211402951575
+              ]
+            }
+          }
+        }
+      },
+      "fluency": {
+        "base": {
+          "n": 84,
+          "copies": 0,
+          "exact": 1,
+          "incomplete": 0,
+          "literals": 1,
+          "cues": 1,
+          "input_words": 2626,
+          "output_words": 2582,
+          "reference_words": 2639,
+          "sari": 53.00956288957832
+        },
+        "cut08": {
+          "n": 84,
+          "copies": 2,
+          "exact": 4,
+          "incomplete": 0,
+          "literals": 2,
+          "cues": 2,
+          "input_words": 2626,
+          "output_words": 2586,
+          "reference_words": 2639,
+          "sari": 59.39792989806972
+        },
+        "folio10": {
+          "n": 84,
+          "copies": 2,
+          "exact": 3,
+          "incomplete": 0,
+          "literals": 2,
+          "cues": 2,
+          "input_words": 2626,
+          "output_words": 2602,
+          "reference_words": 2639,
+          "sari": 58.679585398567745
+        },
+        "intent": {
+          "n": 84,
+          "copies": 2,
+          "exact": 4,
+          "incomplete": 0,
+          "literals": 2,
+          "cues": 2,
+          "input_words": 2626,
+          "output_words": 2586,
+          "reference_words": 2639,
+          "sari": 59.39792989806972,
+          "vs": {
+            "base": {
+              "delta": 6.3883670084914,
+              "sentence95": [
+                0.6128429720950896,
+                11.603583270618014
+              ],
+              "file95": [
+                -1.3234863884248556,
+                11.683953972387885
+              ]
+            },
+            "cut08": {
+              "delta": 0.0,
+              "sentence95": [
+                0.0,
+                0.0
+              ],
+              "file95": [
+                0.0,
+                0.0
+              ]
+            },
+            "folio10": {
+              "delta": 0.7183444995019741,
+              "sentence95": [
+                -1.2551838832907285,
+                3.58828419907005
+              ],
+              "file95": [
+                -1.6189115670128444,
+                3.7168356954786703
+              ]
+            }
+          }
+        }
+      }
+    },
+    "intent": {
+      "all": {
+        "base": {
+          "n": 258,
+          "copies": 0,
+          "exact": 0,
+          "incomplete": 0,
+          "literals": 23,
+          "cues": 18,
+          "input_words": 7960,
+          "output_words": 7673,
+          "reference_words": 7678,
+          "sari": 42.90315239296061
+        },
+        "cut08": {
+          "n": 258,
+          "copies": 6,
+          "exact": 0,
+          "incomplete": 0,
+          "literals": 23,
+          "cues": 16,
+          "input_words": 7960,
+          "output_words": 7770,
+          "reference_words": 7678,
+          "sari": 38.358659818680785
+        },
+        "folio10": {
+          "n": 258,
+          "copies": 6,
+          "exact": 0,
+          "incomplete": 0,
+          "literals": 24,
+          "cues": 16,
+          "input_words": 7960,
+          "output_words": 7772,
+          "reference_words": 7678,
+          "sari": 36.98263275763132
+        },
+        "intent": {
+          "n": 258,
+          "copies": 1,
+          "exact": 0,
+          "incomplete": 0,
+          "literals": 24,
+          "cues": 18,
+          "input_words": 7960,
+          "output_words": 7688,
+          "reference_words": 7678,
+          "sari": 40.90350098750903,
+          "vs": {
+            "base": {
+              "delta": -1.99965140545158,
+              "sentence95": [
+                -3.602705437881542,
+                -0.5282442704509123
+              ],
+              "file95": [
+                -3.891265645441252,
+                -0.06157890392265136
+              ]
+            },
+            "cut08": {
+              "delta": 2.544841168828242,
+              "sentence95": [
+                0.9886067387535129,
+                4.189684360032374
+              ],
+              "file95": [
+                0.6607979406813973,
+                4.237834368582398
+              ]
+            },
+            "folio10": {
+              "delta": 3.920868229877705,
+              "sentence95": [
+                2.1454688433786626,
+                5.755883733875346
+              ],
+              "file95": [
+                2.0574941432410894,
+                5.582333615538931
+              ]
+            }
+          }
+        }
+      },
+      "clarity": {
+        "base": {
+          "n": 149,
+          "copies": 0,
+          "exact": 0,
+          "incomplete": 0,
+          "literals": 17,
+          "cues": 15,
+          "input_words": 4836,
+          "output_words": 4633,
+          "reference_words": 4542,
+          "sari": 36.49829407062971
+        },
+        "cut08": {
+          "n": 149,
+          "copies": 5,
+          "exact": 0,
+          "incomplete": 0,
+          "literals": 16,
+          "cues": 13,
+          "input_words": 4836,
+          "output_words": 4715,
+          "reference_words": 4542,
+          "sari": 31.74052474570696
+        },
+        "folio10": {
+          "n": 149,
+          "copies": 5,
+          "exact": 0,
+          "incomplete": 0,
+          "literals": 16,
+          "cues": 13,
+          "input_words": 4836,
+          "output_words": 4715,
+          "reference_words": 4542,
+          "sari": 31.60824431166014
+        },
+        "intent": {
+          "n": 149,
+          "copies": 0,
+          "exact": 0,
+          "incomplete": 0,
+          "literals": 17,
+          "cues": 15,
+          "input_words": 4836,
+          "output_words": 4633,
+          "reference_words": 4542,
+          "sari": 36.49829407062971,
+          "vs": {
+            "base": {
+              "delta": 0.0,
+              "sentence95": [
+                0.0,
+                0.0
+              ],
+              "file95": [
+                0.0,
+                0.0
+              ]
+            },
+            "cut08": {
+              "delta": 4.7577693249227515,
+              "sentence95": [
+                2.90404941790553,
+                6.726637126158076
+              ],
+              "file95": [
+                2.686481568132828,
+                6.6410760919911676
+              ]
+            },
+            "folio10": {
+              "delta": 4.890049758969571,
+              "sentence95": [
+                2.948937641000736,
+                6.906184329917951
+              ],
+              "file95": [
+                2.7865332883433336,
+                6.823170700646203
+              ]
+            }
+          }
+        }
+      },
+      "fluency": {
+        "base": {
+          "n": 109,
+          "copies": 0,
+          "exact": 0,
+          "incomplete": 0,
+          "literals": 6,
+          "cues": 3,
+          "input_words": 3124,
+          "output_words": 3040,
+          "reference_words": 3136,
+          "sari": 54.675405478551
+        },
+        "cut08": {
+          "n": 109,
+          "copies": 1,
+          "exact": 0,
+          "incomplete": 0,
+          "literals": 7,
+          "cues": 3,
+          "input_words": 3124,
+          "output_words": 3055,
+          "reference_words": 3136,
+          "sari": 52.104067292702915
+        },
+        "folio10": {
+          "n": 109,
+          "copies": 1,
+          "exact": 0,
+          "incomplete": 0,
+          "literals": 8,
+          "cues": 3,
+          "input_words": 3124,
+          "output_words": 3057,
+          "reference_words": 3136,
+          "sari": 48.261764615154085
+        },
+        "intent": {
+          "n": 109,
+          "copies": 1,
+          "exact": 0,
+          "incomplete": 0,
+          "literals": 7,
+          "cues": 3,
+          "input_words": 3124,
+          "output_words": 3055,
+          "reference_words": 3136,
+          "sari": 52.104067292702915,
+          "vs": {
+            "base": {
+              "delta": -2.5713381858480844,
+              "sentence95": [
+                -8.642890934114423,
+                3.120346727284327
+              ],
+              "file95": [
+                -8.247393070694518,
+                4.204225228254103
+              ]
+            },
+            "cut08": {
+              "delta": 0.0,
+              "sentence95": [
+                0.0,
+                0.0
+              ],
+              "file95": [
+                0.0,
+                0.0
+              ]
+            },
+            "folio10": {
+              "delta": 3.8423026775488296,
+              "sentence95": [
+                1.0118191872665407,
+                7.1747549481963375
+              ],
+              "file95": [
+                0.5476951381620367,
+                7.089520251215653
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "desk11.report": {
+    "itera": {
+      "sari": 39.53462869924956,
+      "normalized_exact": 17,
+      "n": 265,
+      "copies": 6,
+      "incomplete": 0,
+      "input_words": 9090,
+      "output_words": 8778,
+      "delta": {
+        "base": {
+          "delta": 0.11246855824739299,
+          "sentence95": [
+            -0.6166380658921181,
+            0.7359918567630676
+          ],
+          "file95": [
+            -0.3924780167559785,
+            0.7091710668216694
+          ]
+        }
+      },
+      "calls": {
+        "base": 265,
+        "cut08": 8
+      },
+      "withheld": 2
+    },
+    "intent": {
+      "sari": 42.18787702029198,
+      "normalized_exact": 18,
+      "n": 258,
+      "copies": 6,
+      "incomplete": 0,
+      "input_words": 7960,
+      "output_words": 7672,
+      "delta": {
+        "base": {
+          "delta": -0.7152753726686214,
+          "sentence95": [
+            -1.4954004648278854,
+            -0.06946027458701723
+          ],
+          "file95": [
+            -1.3709172473215834,
+            -0.1701470309515925
+          ]
+        }
+      },
+      "calls": {
+        "base": 258,
+        "cut08": 9
+      },
+      "withheld": 4
+    },
+    "asset": {
+      "sari": 49.19084999829422,
+      "normalized_exact": 13,
+      "n": 359,
+      "copies": 8,
+      "incomplete": 0,
+      "input_words": 7078,
+      "output_words": 8129,
+      "delta": {
+        "base": {
+          "delta": -0.06905120125271225,
+          "sentence95": [
+            -0.20061066766140473,
+            0.01663857374058395
+          ],
+          "file95": [
+            -0.1967108475003391,
+            0.017429971666781056
+          ]
+        }
+      },
+      "calls": {
+        "base": 359,
+        "cut08": 7
+      },
+      "withheld": 2
+    },
+    "jf10": {
+      "sari": 65.10153202598794,
+      "normalized_exact": 300,
+      "n": 732,
+      "copies": 7,
+      "incomplete": 0,
+      "input_words": 13755,
+      "output_words": 12427,
+      "delta": {
+        "base": {
+          "delta": -0.2563262000714417,
+          "sentence95": [
+            -0.6701398486263705,
+            0.10557587987964015
+          ],
+          "file95": [
+            -0.6808521681688049,
+            0.10178027359364382
+          ]
+        }
+      },
+      "calls": {
+        "base": 732,
+        "cut08": 12
+      },
+      "withheld": 7
+    }
+  }
+}

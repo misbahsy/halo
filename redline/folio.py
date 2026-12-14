@@ -7,6 +7,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from asset import TASK as TASK
 from mine import BAN, check, fingerprint
 from pairs import read_rows
 from reader import read

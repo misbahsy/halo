@@ -264,6 +264,13 @@ def edit(source: str, dest: str, run: str, mode: str = "edit"):
     from lessons import PRESS  # noqa: PLC0415
     from recast import NOTES, anchors, from_notes  # noqa: PLC0415
 
+    desk = run == "desk11"
+    if desk:
+        from desk11 import TASKS, general_risk  # noqa: PLC0415
+
+        if mode not in TASKS:
+            raise ValueError("Choose a Desk task: " + ", ".join(TASKS))
+        run = TASKS[mode]
     if mode in ("cutline", "notes", "copyedit", "safe", "retry"):
         from cutline import input_text  # noqa: PLC0415
 
@@ -297,8 +304,25 @@ def edit(source: str, dest: str, run: str, mode: str = "edit"):
         "prompts": [prompt],
         "params": {"max_tokens": {"tight": 180, "recast": 512, "retry": 320}.get(mode, 600)},
     }
+    if desk and mode == "general":
+        from plain11 import PLAIN  # noqa: PLC0415
+
+        request["prompts"] = [PLAIN + original]
+    if desk and mode in ("general", "natural"):
+        request["params"]["max_tokens"] = 512
     answer = json.loads(generate.remote(json.dumps(request), run))[0]
-    if mode == "retry":
+    if desk and mode == "general":
+        if general_risk(original, answer):
+            logging.info("Retrying with a lighter edit.")
+            request["prompts"] = [prompt]
+            answer = json.loads(generate.remote(json.dumps(request), "base"))[0]
+    elif desk and run == "base":
+        from guard8 import risk  # noqa: PLC0415
+
+        if risk(original, answer):
+            logging.info("Checking an alternative for an incomplete edit or changed literal.")
+            answer = json.loads(generate.remote(json.dumps(request), "cut08"))[0]
+    if mode == "retry" or (desk and mode == "natural"):
         from routes9 import choose, retry  # noqa: PLC0415
 
         if retry(original, answer):
@@ -310,10 +334,10 @@ def edit(source: str, dest: str, run: str, mode: str = "edit"):
                 with output.open("x") as out:
                     out.write(original)
                 return
-    if mode == "safe":
+    if mode == "safe" or desk:
         from guard8 import risk  # noqa: PLC0415
 
-        reason = risk(original, answer)
+        reason = general_risk(original, answer) if desk and mode == "general" else risk(original, answer)
         if reason:
             logging.warning("Edit withheld (%s); saving the original.", reason)
             with output.open("x") as out:

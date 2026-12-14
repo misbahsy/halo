@@ -51,7 +51,7 @@ def assign(seed):
     return plan
 
 
-def build(folder):
+def build(folder, candidate="folio10"):
     d = folder / "folio"
     study = d / "study"
     study.mkdir(exist_ok=True)
@@ -61,7 +61,7 @@ def build(folder):
             f.write(secrets.token_hex(32))
     seed = seed_file.read_text()
     tasks = check_sources(folder)
-    outputs = read(folder, "public.folio10")
+    outputs = read(folder, "public." + candidate)
     if len(outputs) != 30:
         raise ValueError("Missing output")
     key = {}
