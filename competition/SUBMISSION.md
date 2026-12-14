@@ -11,7 +11,7 @@ Our goal is to make Redline the best editor for AI-generated drafts, wherever th
 
 ## Result
 
-Mean corpus SARI on 150 reconstructed drafts: 53.460582 → 64.856755. Greedy bfloat16, reasoning off, batches of 32, up to 320 generated tokens. One H200 per evaluation. Three paired orderings of one model trained with seed 42, packed length 4096, batch 1, one epoch.
+Mean corpus SARI on 150 reconstructed drafts: 53.460582 → 64.856755. Greedy bfloat16, reasoning off, batches of 32, up to 320 generated tokens. One H200 per evaluation, timed with the release files cached. Three paired orderings of one model trained with seed 42, packed length 4096, batch 1, one epoch.
 
 | Seed | Draft SARI | Historical SARI | Exact repairs / 60 | Clean kept / 60 | Literal flags / 300 ↓ | Incomplete / 300 ↓ |
 |---|---:|---:|---:|---:|---:|---:|

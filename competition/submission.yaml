@@ -1,10 +1,10 @@
 schema: 1
-track: ft-inkling
+track: "ft-inkling"
 partner_tracks:
 - modal
 title: 'Redline: teach Inkling to cut filler from technical documentation'
 description: Our goal is to make Redline the best editor for AI-generated drafts, wherever they come from. We started with technical documentation because cutting filler is only useful if the instructions still work. We used Halo to train a LoRA on archived documentation, synthetic expansions, real edits and clean controls. On held-out projects it matched reference edits more closely on expanded drafts, with fewer literal mismatches. It lost on real revision histories.
-base_commit: d18283633f241412d888c2d9a3c3858698be38bd
+base_commit: "d18283633f241412d888c2d9a3c3858698be38bd"
 run:
   command: python -c "from huggingface_hub import hf_hub_download; import subprocess,sys; sys.exit(subprocess.call([sys.executable,hf_hub_download('misbahsy/redline-docs','redline.pyz',repo_type='dataset',revision='2c4bd4bf34e53fcf7ac63d396173050f7847888f',token=False),*sys.argv[1:]]))" --adapter cut08 --seed 42
   config: redline/cut08.yaml
@@ -108,7 +108,7 @@ builds_on:
 - 'Documentation contributors, projects and versions: https://huggingface.co/datasets/misbahsy/redline-docs/blob/main/SOURCES.md'
 - Xu et al. 2016, SARI; SacreBLEU 2.5.1 tokenizer
 - 'Comparison only: Cadence 9B, NVIDIA Nemotron 3.5 Lightning, petergyang/no-ai-slop, hardikpandya/stop-slop; references and settings in redline/engine.py and redline/launch.py'
-writeup: https://huggingface.co/spaces/misbahsy/redline
+writeup: "https://huggingface.co/spaces/misbahsy/redline"
 artifacts:
 - redline/artifacts/measurements.json
 - redline/cut08-results.json
