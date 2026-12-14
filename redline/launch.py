@@ -91,13 +91,13 @@ def inputs(folder: str):
     gpu="H200",
     cpu=8,
     memory=98304,
-    timeout=1800,
+    timeout=5400,
     max_containers=1,
     retries=0,
     volumes={"/mnt/redline": cache},
 )
 def fit(selected: str, name: str, method: str = "sft"):
-    if method not in ("sft", "smpo", "aligned"):
+    if method not in ("sft", "smpo", "aligned", "cutline"):
         raise ValueError(method)
     if not name.isalnum():
         raise ValueError("Use a short alphanumeric run name")
@@ -264,7 +264,11 @@ def edit(source: str, dest: str, run: str, mode: str = "edit"):
     from lessons import PRESS  # noqa: PLC0415
     from recast import NOTES, anchors, from_notes  # noqa: PLC0415
 
-    if mode == "recast":
+    if mode in ("cutline", "notes", "copyedit"):
+        from cutline import input_text  # noqa: PLC0415
+
+        prompt = input_text("proof" if mode == "copyedit" else mode, original)
+    elif mode == "recast":
         outline = {"prompts": [NOTES + original], "params": {"max_tokens": 512}}
         note = json.loads(generate.remote(json.dumps(outline), "base"))[0]
         prompt = from_notes(original, note)

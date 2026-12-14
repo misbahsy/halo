@@ -98,3 +98,19 @@ def inspect_edits(folder: str):
     for (name, i, role, claim), score in zip(keys, scores, strict=True):
         result[name][i][role].append({"text": claim, "support": score})
     (path / "claim-audit.json").write_text(json.dumps(result))
+
+
+@app.local_entrypoint()
+def edition(folder: str, split: str):
+    path = Path(folder) / "edition"
+    source = json.loads((path / f"{split}.pending.json").read_text())
+    pairs = []
+    for r in source:
+        a, b = r["rough"], r["target"]
+        pairs.extend([(a, b), (b, a)])
+    if not pairs:
+        raise ValueError("No candidates")
+    values = predict.remote(pairs)
+    for item, left, right in zip(source, values[::2], values[1::2], strict=True):
+        item.update(forward=left, backward=right)
+    (path / f"{split}.checked.json").write_text(json.dumps(source))

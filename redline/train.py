@@ -23,13 +23,16 @@ def train(source: Path, output: Path, method: str = "sft"):
     model = prepare()
     tokenizer = AutoTokenizer.from_pretrained(model)
     config = yaml.safe_load(RECIPE.read_text())
-    aligned = method == "aligned"
+    aligned = method in ("aligned", "cutline")
+    cutline = method == "cutline"
     rows = []
     for line in source.read_text().splitlines():
         row = json.loads(line)
         messages = row["messages"]
         if row["snapshot"] >= "2022-11-01" or row["project"] == "denoland/manual":
             raise ValueError("Out of window or evaluation document")
+        if cutline and row["project"] in {"prometheus/docs", "pallets/click", "python/cpython"}:
+            raise ValueError("Held-out project")
         if hashlib.sha256(messages[-1]["content"].encode()).hexdigest() != row["id"]:
             raise ValueError("Target changed")
         text = tokenizer.apply_chat_template(messages, tokenize=False, reasoning_effort="none" if aligned else None)
@@ -75,6 +78,15 @@ def train(source: Path, output: Path, method: str = "sft"):
     )
     if aligned:
         config.update(reasoning_effort_field="effort")
+    if cutline:
+        config.update(
+            max_length=4096,
+            per_device_train_batch_size=1,
+            gradient_accumulation_steps=1,
+            num_train_epochs=1,
+            learning_rate=0.000065,
+            warmup_steps=6,
+        )
     script = "scripts/training/sft.py"
     if method == "smpo":
         script = "scripts/training/preference/smpo.py"
