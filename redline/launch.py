@@ -264,7 +264,7 @@ def edit(source: str, dest: str, run: str, mode: str = "edit"):
     from lessons import PRESS  # noqa: PLC0415
     from recast import NOTES, anchors, from_notes  # noqa: PLC0415
 
-    if mode in ("cutline", "notes", "copyedit"):
+    if mode in ("cutline", "notes", "copyedit", "safe"):
         from cutline import input_text  # noqa: PLC0415
 
         prompt = input_text("proof" if mode == "copyedit" else mode, original)
@@ -284,6 +284,15 @@ def edit(source: str, dest: str, run: str, mode: str = "edit"):
         prompt = instructions[mode] + "\n\n" + original
     request = {"prompts": [prompt], "params": {"max_tokens": {"tight": 180, "recast": 512}.get(mode, 600)}}
     answer = json.loads(generate.remote(json.dumps(request), run))[0]
+    if mode == "safe":
+        from guard8 import risk  # noqa: PLC0415
+
+        reason = risk(original, answer)
+        if reason:
+            logging.warning("Edit withheld (%s); saving the original.", reason)
+            with output.open("x") as out:
+                out.write(original)
+            return
     if not answer["text"] or answer["stop"] != "stop":
         raise ValueError("Incomplete generation")
     if anchors(original) - anchors(answer["text"]):

@@ -80,8 +80,10 @@ def quiz(folder, models):
         texts[name] = [r["text"] for r in read(folder, "traps8." + name)]
     prompts = []
     key = []
+    # The six extra clean controls do not have factual questions.
+    tests = FACTS + [[] for c in CASES if c[0] == "keep"] + [v for _, v in EXTRA]
     for name, passages in texts.items():
-        for i, (s, facts) in enumerate(zip(passages, FACTS + [v for _, v in EXTRA], strict=True)):
+        for i, (s, facts) in enumerate(zip(passages, tests, strict=True)):
             for j, fact in enumerate(facts):
                 q, a, b = fact.split("|")
                 for x, y, k in [(a, b, "A"), (b, a, "B")]:
