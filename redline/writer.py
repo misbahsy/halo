@@ -11,8 +11,9 @@ from pilot import prepare
 from transformers import AutoTokenizer, Inkling2LoopForConditionalGeneration
 
 
-def draft(request, run):
-    base = prepare()
+def draft(request, run, *, model_path=None, adapter=None):
+    base = model_path or prepare()
+    torch.manual_seed(request.get("seed", 42))
     tok = AutoTokenizer.from_pretrained(base, padding_side="left")
     tok.pad_token = "<|endoftext|>"
     model = (
@@ -20,7 +21,9 @@ def draft(request, run):
         .to("cuda")
         .eval()
     )
-    if run != "base":
+    if adapter is not None:
+        model = PeftModel.from_pretrained(model, adapter).eval()
+    elif run != "base":
         candidates = (Path("/mnt/redline/runs") / run / "adapter").glob("checkpoint-*/adapter_model.safetensors")
         last = max(candidates, key=lambda p: int(p.parent.name.split("-")[-1]))
         model = PeftModel.from_pretrained(model, last.parent).eval()

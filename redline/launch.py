@@ -195,7 +195,7 @@ def skills(folder: str):
     timeout=1500,
     cpu=8,
     memory=98304,
-    max_containers=5,
+    max_containers=6,
     retries=0,
 )
 def generate(request: str, run: str):
@@ -299,3 +299,21 @@ def edit(source: str, dest: str, run: str, mode: str = "edit"):
         logging.warning("Check for omitted numbers, options or code before using the draft.")
     with output.open("x") as out:
         out.write(answer["text"] + "\n")
+
+
+@app.local_entrypoint()
+def matched(folder: str, run: str):
+    """Schedule control and adapter together for three seeded batch orderings."""
+    tasks = [queue(folder, f"rep{seed}", name) for seed in (42, 43, 44) for name in ("base", run)]
+    failures = []
+    for dest, job in tasks:
+        try:
+            data = job.get()
+            if len(json.loads(data)) != 300:
+                raise ValueError(dest)
+            with dest.open("x") as f:
+                f.write(data)
+        except Exception as exc:
+            failures.append(exc)
+    if failures:
+        raise ExceptionGroup("Matched study", failures)
