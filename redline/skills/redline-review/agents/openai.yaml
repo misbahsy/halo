@@ -1,0 +1,4 @@
+interface:
+  display_name: "Redline Review"
+  short_description: "Review a documentation diff for meaning changes"
+  default_prompt: "Use $redline-review to check my edited documentation against the original."

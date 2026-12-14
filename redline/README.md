@@ -1,4 +1,33 @@
-# Redline: one-GPU writing experiment
+# Redline
+
+Our goal is to make Redline the best editor for AI-generated drafts, wherever they come from. We started with technical documentation because cutting filler is only useful if the instructions still work.
+
+Redline is an attention LoRA for [Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini). The technical checkpoint is `cut08`. Across three batch orders it scored 64.86 vs 53.46 SARI on 150 reconstructed drafts; the original model won on 30 historical revisions, 41.61 vs 39.03. These are reference-based tests. We have not established a human preference win.
+
+[Explore the 300 cases](https://huggingface.co/spaces/misbahsy/redline) · [Model](https://huggingface.co/misbahsy/redline-inkling) · [Data and evaluator](https://huggingface.co/datasets/misbahsy/redline-docs) · [Results](RESULTS.md) · [Protocol](CUTLINE.md)
+
+## Agent skills
+
+Copy the folders in [skills](skills) to your Codex skills directory or your project's `.agents/skills/`. Alternatively, [download the zip](https://huggingface.co/spaces/misbahsy/redline/resolve/main/redline-skills.zip) and extract both folders there. Restart the agent to discover them.
+
+- `$redline-edit Shorten this README paragraph without changing the examples.` Uses the adapter on one H200 through your Modal account. For proofreading, ask it to use proof mode.
+- `$redline-review Check this documentation diff for lost conditions or changed defaults.` No GPU needed. The review compares claims rather than predicting a new paragraph.
+
+## Use the technical model
+
+From a stock Halo 1.3.0 Hopper image on one H200, with up to 250 words in draft.txt:
+
+```bash
+hf download misbahsy/redline-docs redline.pyz --repo-type dataset --revision 2c4bd4bf34e53fcf7ac63d396173050f7847888f --local-dir /tmp/redline
+python /tmp/redline/redline.pyz --source draft.txt --dest revised.txt --mode edit
+```
+
+The adapter is 15.5 MB; the first call also downloads the full Inkling 2 Mini model. Use a fresh destination. Mode `proof` requests minimal edits. Both modes keep the original on detected literal changes. Review conditions and responsibilities yourself; literal checks cannot guarantee factual accuracy.
+
+[Reproduce training and evaluation](REPRODUCE.md). Redline's separable code and configurations are Apache-2.0; Halo and third-party materials retain their licenses. See the [pinned sources and notices](https://huggingface.co/datasets/misbahsy/redline-docs/blob/main/SOURCES.md). The remainder documents development and additional experiments, not the competition score.
+
+## Earlier experiments
+
 
 Use Python 3.12 and Git for source preparation. Run from the root of the competition checkout. Use an empty data directory outside it. No login tokens are needed inside Modal: every input model is public and pinned. No code in the source repositories is executed.
 

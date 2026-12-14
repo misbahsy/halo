@@ -1,32 +1,22 @@
-## Run the technical editor on the mini
+# Redline | reproduce the submitted result
 
-Use the private workspace from its root. The named input goes to the team's Modal account, and the result gets a new path. Supply one English paragraph of up to 250 words. Use `--mode safe` to return the original on a detected literal regression, `--mode cutline` for raw model output, or `--mode copyedit` for proofing. This is not a fact checker. Avoid relying on cut08 to draft from notes: in one check it invented an option.
-
-```bash
-uvx --python 3.12 modal run redline/launch.py::edit --source ../draft.txt --dest ../revision.txt --mode safe --run cut08
-```
-
-The private adapter is [misbahsy/redline-cutline-inkling](https://huggingface.co/misbahsy/redline-cutline-inkling/tree/f59a3d24d9caac80754280c8bb53b86cc75add90). The supplied adapter_config.json pins Inkling. release.py rewrites the training volume location in this metadata; the actual tensors are unchanged.
-
-## Reproduce the single-epoch study
-
-Use the 1.3.0 Hopper Halo image and one H200 per process. Mount the project root as /workspace with PYTHONPATH=/workspace. These repositories currently require owner access. The prebuilt dataset avoids any dependence on the synthetic generator sampling or external Git histories. No extra Python packages are needed by repeat8.py on this image.
+Use Halo's `public.ecr.aws/whitecircle/halo:hopper-1.3.0` on one H200. The evaluation program is independent of the checked-out Halo commit. It contains ordinary Python source, no embedded predictions, weights or credentials. To inspect the code use `python -m zipfile -l /tmp/redline/redline.pyz`. To rebuild it in the work branch use `python redline/pack_redline.py /tmp/rebuilt.pyz` with Python 3.12. Release SHA-256: `b72fff19db9329e12db0c147dd0fd5dd46bb8248d2baf86744d036dfbad5c95e`.
 
 ```bash
-hf download misbahsy/redline-cutline --repo-type dataset --revision 574c9533dbe9784633d0196215b52f2d389034a2 --local-dir cutline
-hf download misbahsy/redline-cutline-inkling --revision f59a3d24d9caac80754280c8bb53b86cc75add90 --local-dir cutline/model
-python redline/repeat8.py --data cutline --adapter base --seed 42
-python redline/repeat8.py --data cutline --adapter cutline/model --seed 42
+hf download misbahsy/redline-docs --repo-type dataset --revision 2c4bd4bf34e53fcf7ac63d396173050f7847888f --local-dir /tmp/redline
+python /tmp/redline/redline.pyz --adapter base --seed 42
+python /tmp/redline/redline.pyz --adapter cut08 --seed 42
 ```
 
-Repeat both commands with seeds 43 and 44. The first trial uses original order and 32 prompts per batch. The other two change batch order and padding, **not** the deterministic generation policy. Report these as numerical stress checks rather than three training runs. The three controls and adapters share one Modal app via launch.py::matched. The standalone scorer uses a plain Python implementation of the English 13a tokenization conventions. Compare against score8.py with NumPy 2.2.6 and sacrebleu 2.5.1 for paired intervals.
+Repeat both scoring commands with seeds 43 and 44. The first trial uses original order and 32 prompts per batch. The other two change batch order and padding, **not** the deterministic generation policy. Report these as numerical stress checks rather than three training runs. The three controls and adapters share one Modal app via launch.py::matched. The standalone scorer uses a plain Python implementation of the English 13a tokenization conventions. Compare against score8.py with NumPy 2.2.6 and sacrebleu 2.5.1 for paired intervals.
 
 For retraining, train.jsonl in the dataset is byte-identical to the actual Halo input. The only changes in cut08.yaml from the executed recipe are the three paths for the input, output and base model. To pin the base rather than resolving its latest revision, use the snapshot below:
 
 ```bash
-hf download thinkingmachines/Inkling-2-Mini --revision 5703cc202c340ac1bfcaa761345d5fd4cfc1d21c --local-dir cutline/inkling
-sed 's|^model_name_or_path: .*|model_name_or_path: cutline/inkling|' redline/cut08.yaml > cutline/retrain.yaml
-python scripts/training/sft.py cutline/retrain.yaml
+hf download misbahsy/redline-docs --repo-type dataset --revision 2c4bd4bf34e53fcf7ac63d396173050f7847888f --local-dir redline-input
+hf download thinkingmachines/Inkling-2-Mini --revision 5703cc202c340ac1bfcaa761345d5fd4cfc1d21c --local-dir redline-input/inkling
+sed 's|^model_name_or_path: .*|model_name_or_path: redline-input/inkling|' redline/cut08.yaml > redline-input/retrain.yaml
+python scripts/training/sft.py redline-input/retrain.yaml
 ```
 
 The original job used `uvx --python 3.12 modal run redline/launch.py::train --folder ../redline-data/edition --name cut08 --method cutline`. For reruns, pick a new run name to avoid overwriting the checkpoint. train.py creates the same YAML with paths resolved to the private Modal volume. The job trained on 1,575 conversations; 66 were held back for development. The 300 evaluation items are separate.

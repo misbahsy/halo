@@ -1,0 +1,4 @@
+interface:
+  display_name: "Redline Edit"
+  short_description: "Edit technical prose with the Redline model"
+  default_prompt: "Use $redline-edit to shorten this README paragraph and preserve all flags and conditions."

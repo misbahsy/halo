@@ -64,7 +64,7 @@ The six exported adapter files were checked against their SHA-256 digests. Ruff 
 
 The Halo 1.3.0 Hopper image on Modal reported 725 passes, 26 failures, 19 errors and four skips in the conventions/Redline run. Issues included the container's kernel port range and missing /proc/self/clear_refs. A separate ARM Linux CPU environment on the mini reran the eleven affected Halo modules: 197 passed and three failed. We ran those three on untouched base d18283633f241412d888c2d9a3c3858698be38bd with public model configuration access. The two configuration fetches then passed. The gpt_oss case in test_ep_grad_scoring.py::test_routing_pinned_on_its_own_picks_changes_nothing still failed the >0.9999 cosine threshold for model.layers.0.self_attn.k_proj.bias, as it did in the Hopper image. There were no changes under halo/ or tests/. Do not describe the entire suite as green.
 
-## Cutline · single-pass technical editing
+## Redline · single-pass technical editing (internal checkpoint cut08)
 
 Protocol: [def300fe](CUTLINE.md). The first complete one-epoch candidate was cut08. This is a positive result on matching archival prose **for reconstructed assistant drafts**. It is not a win on real revision histories, ASSET simplification or demonstrated reader preference.
 
@@ -84,7 +84,7 @@ On 150 reconstructed drafts, the adapter reduced 9,673 words to 7,490. It copied
 
 ASSET regression: 45.11 vs 49.26 for the base; difference interval [−5.26, −3.08]. Cutline copied 66 of 359 and truncated one. On a small additional diagnostic it returned five of eight wordy short passages unchanged and all six clean controls unchanged. It changed an explicit option in the notes task from `--ttl` to `--cache-ttl` and introduced `--cache`. Don't use this checkpoint to author arbitrary commands.
 
-Training took 154.8 seconds in the Halo trainer on an H200 (outside initialization, archival work or scoring), loss 0.473, development loss 0.3086. No reader votes are counted in these numbers. [Reproduction and private weights](REPRODUCE.md).
+Training took 154.8 seconds in the Halo trainer on an H200 (outside initialization, archival work or scoring), loss 0.473, development loss 0.3086. No reader votes are counted in these numbers. [Reproduction and weights](REPRODUCE.md).
 
 With shuffled batches, SARI was 64.95 vs 53.60 (seed 43) and 65.05 vs 53.32 (seed 44). Counting the primary run, the three-run mean was 64.86 vs 53.46. All runs lost to base on real historical revisions. Shuffling changes left padding and batch peers under greedy decoding. This is not independent retraining.
 
