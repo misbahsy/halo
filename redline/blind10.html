@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>The reading desk · Independent review</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f4ea;margin:0 auto;max-width:1230px;padding:26px 4vw 52px;color:#162e27;font:16px/1.55 system-ui}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:2px solid #183d30;padding-bottom:17px}header b{font:italic bold 29px Georgia}small,h3{font:600 13px/1.4 monospace;letter-spacing:.06em;text-transform:uppercase;color:#8c3f2c}h1{font:normal clamp(31px,4.6vw,52px)/1.06 Georgia;letter-spacing:-.03em;margin:34px 0 16px}p{max-width:78ch}progress{display:block;width:100%;height:5px;accent-color:#256445;margin:0 0 17px}.copy{white-space:pre-wrap;overflow-wrap:anywhere;font:19px/1.56 Georgia}#draft{border-left:3px solid #9e6041;padding:5px 18px;margin:15px 0 10px;font:16px/1.52 system-ui}#by,footer,.hint{color:#535e56;font-size:14px}a{color:inherit}section{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0 18px}article{padding:21px;background:#fffefa;border:1px solid #cac9b8;border-radius:5px;min-width:0}h3{margin:0 0 13px}button,label.load{border:1px solid #aea996;border-radius:5px;background:#fffefa;color:#17382b;cursor:pointer;padding:11px 18px;font:600 15px system-ui}button:hover,button[aria-pressed=true],button.go,label.load:hover{background:#17543e;color:white}button:disabled{opacity:.42;cursor:default}textarea{font:inherit;width:100%;border:1px solid #bcb9ac;border-radius:4px;background:#fffefa;padding:8px}label{display:block;margin:16px 0 5px}nav{margin:18px 0}footer{border-top:1px solid #bcb9ac;padding-top:16px;margin-top:28px}#choices{display:flex;flex-wrap:wrap;gap:8px}#msg{min-height:24px}button:focus-visible,textarea:focus-visible{outline:3px solid #b06727;outline-offset:2px}#load{max-width:100%}[hidden]{display:none!important}@media(max-width:720px){section{grid-template-columns:1fr}article{padding:15px}button{padding:10px 13px}}
+</style>
+<header><b>The reading desk</b><small id=round></small></header>
+<main>
+<div id=intro><h1>Which edit would you publish?</h1>
+<p>Read one draft and two anonymous revisions. Choose the one that sounds natural, stays true to the draft and makes the point clearly. A rewrite that changes a material fact or invents an experience is worse, even if it reads smoothly.</p>
+<p>Use <b>Tie</b> for equally good edits or <b>Neither</b> if both need substantial work. There are 30 drafts. Work alone, use only your assigned file and save before closing. Your choices stay on this device.</p>
+<button class=go id=start>Start reading</button>
+<label for=load>Resume from a saved ballot</label><input type=file id=load accept=".json"></div>
+<div id=study hidden>
+<progress max=30 id=progress></progress>
+<div class=row><small id=step></small><button id=save>Save progress</button></div>
+<h1>Which edit would you publish?</h1>
+<p class=hint>Assignment: Humanize the draft below into natural prose.</p>
+<div id=draft class=copy></div><span id=by></span>
+<section><article><h3>Revision A</h3><div class=copy id=left></div></article><article><h3>Revision B</h3><div class=copy id=right></div></article></section>
+<div id=choices><button data-v=A>Prefer A</button><button data-v=B>Prefer B</button><button data-v=tie>Tie</button><button data-v=neither>Neither</button></div>
+<label for=note>Which change mattered most? <span class=hint>Optional</span></label>
+<textarea rows=2 id=note maxlength=1000></textarea>
+<nav><button id=prev>← Back</button><span id=done class=hint></span><button id=next class=go>Next →</button></nav>
+</div>
+<div id=finish hidden><h1>Review complete.</h1><p>Download the completed ballot and return only the JSON file to the person who invited you. This page does not upload your choices.</p><div id=exports><button id=download class=go>Download ballot</button> <button id=revise>Review choices</button></div></div>
+<p id=msg role=status></p>
+</main>
+<footer>Private reader study · Drafts adapted from Stack Exchange answers credited on each card. Archived comparison data from Slashy’s Prose study. No network connection required.</footer>
+<script>
+const data=DATA_HERE;
+const $=id=>document.getElementById(id), choices=Array.from(document.querySelectorAll('[data-v]'));
+const cards=data.cards;
+let votes=Object.fromEntries(cards.map(c=>[c.token,{vote:null,note:''}]));
+let i=0;
+$('round').textContent='Reader '+data.label+' · 30 drafts';
+function current(){return votes[cards[i].token]}
+function refresh(){
+ for(const b of choices)b.setAttribute('aria-pressed',String(b.dataset.v===current().vote));
+ $('next').disabled=current().vote===null;
+ const n=Object.values(votes).filter(x=>x.vote!==null).length;
+ $('progress').value=n;$('done').textContent=n+' rated';
+}
+function page(j){
+ i=j;$('intro').hidden=true;$('msg').textContent='';
+ $('study').hidden=i===cards.length;$('finish').hidden=i!==cards.length;
+ window.scrollTo(0,0);
+ if(i===cards.length)return;
+ const c=cards[i];$('draft').textContent=c.draft;
+ $('step').textContent='Draft '+(i+1)+' of '+cards.length;
+ $('left').textContent=c.answers[0];$('right').textContent=c.answers[1];
+ $('by').textContent='Source: '+c.by+' · '+c.license+' · '+c.url;
+ $('by').style.overflowWrap='anywhere';
+ $('note').value=current().note;
+ $('prev').disabled=i===0;$('next').textContent=i===cards.length-1?'Finish':'Next →';refresh()
+}
+for(const b of choices)b.onclick=()=>{current().vote=b.dataset.v;refresh()};
+$('note').oninput=()=>current().note=$('note').value;
+$('start').onclick=()=>page(0);$('prev').onclick=()=>page(i-1);
+$('next').onclick=()=>page(i+1);$('revise').onclick=()=>page(0);
+function save(){
+ const blob=new Blob([JSON.stringify({label:data.label,votes})],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='Reader-'+data.label+'-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+$('save').onclick=$('download').onclick=save;
+$('load').onchange=async()=>{
+ try{
+  const s=JSON.parse(await $('load').files[0].text());
+  if(s.label!==data.label||Object.keys(s.votes).length!==cards.length)throw Error();
+  for(const c of cards){
+   const v=s.votes[c.token];
+   if(!v||![null,'A','B','tie','neither'].includes(v.vote)||typeof v.note!=='string')throw Error()
+  }
+  votes=s.votes;
+  const j=cards.findIndex(c=>votes[c.token].vote===null);
+  page(j<0?cards.length:j)
+ }catch{$('msg').textContent='This save does not match your ballot. Select a JSON file from this round.'}
+}
+</script></html>

@@ -268,6 +268,17 @@ def edit(source: str, dest: str, run: str, mode: str = "edit"):
         from cutline import input_text  # noqa: PLC0415
 
         prompt = input_text("proof" if mode == "copyedit" else mode, original)
+    elif mode in ("general", "clarity", "fluency", "simplify", "correct", "natural"):
+        from folio import EDIT, FLUENT, RUBRIC, SLASH, TASK  # noqa: PLC0415
+
+        prompt = {
+            "general": EDIT,
+            "clarity": RUBRIC.format("clarity"),
+            "fluency": RUBRIC.format("fluency"),
+            "simplify": TASK,
+            "correct": FLUENT,
+            "natural": SLASH,
+        }[mode] + original
     elif mode == "recast":
         outline = {"prompts": [NOTES + original], "params": {"max_tokens": 512}}
         note = json.loads(generate.remote(json.dumps(outline), "base"))[0]
