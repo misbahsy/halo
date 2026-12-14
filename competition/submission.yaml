@@ -92,12 +92,12 @@ finetune:
   - 'Modal: MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli'
   eval_command: python -c "from huggingface_hub import hf_hub_download; import subprocess,sys; sys.exit(subprocess.call([sys.executable,hf_hub_download('misbahsy/redline-docs','redline.pyz',repo_type='dataset',revision='2c4bd4bf34e53fcf7ac63d396173050f7847888f',token=False),*sys.argv[1:]]))" --adapter cut08 --seed 42
   eval_data: https://huggingface.co/datasets/misbahsy/redline-docs/tree/ec04160d99fff6a5c17ef531c035323748bd4dad
-  post: ''
+  post: "https://x.com/MisbahSy/status/2132383690668044289"
 partner:
   used: 'Modal H200: one GPU for Halo SFT, then six one-GPU evaluations sharing cached weights. Other jobs generated inputs and screened examples. Interactive replay of all 300 cases and a Modal editing skill at the writeup URL.'
   url: https://huggingface.co/spaces/misbahsy/redline
   video: ''
-final_review: false
+final_review: true
 trajectories: []
 builds_on:
 - White Circle Halo (base_commit)

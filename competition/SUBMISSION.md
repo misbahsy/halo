@@ -4,6 +4,7 @@
 - Model: thinkingmachines/Inkling-2-Mini
 - Team lead: @misbahsy
 - Branch of the public fork that holds the final code: work
+- [Launch post on X](https://x.com/MisbahSy/status/2132383690668044289)
 
 ## What changed and why
 
